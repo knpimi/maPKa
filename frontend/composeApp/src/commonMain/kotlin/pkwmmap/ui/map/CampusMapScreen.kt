@@ -30,8 +30,7 @@ import pkwmmap.domain.model.GeoPoint
 import pkwmmap.domain.model.LocationSourceMode
 import pkwmmap.domain.model.MapDisplayMode
 import pkwmmap.domain.model.OsmBuilding
-import kotlin.math.abs
-import kotlin.math.roundToLong
+import pkwmmap.domain.navigation.ExternalNavigationUrlBuilder
 
 /**
  * Main map screen switching between the OpenStreetMap canvas and the indoor building placeholder.
@@ -44,7 +43,9 @@ fun CampusMapScreen(
     onRequestLocationPermission: () -> Unit,
     onEnterBuildingPreview: (OsmBuilding) -> Unit,
     onStepOutsideBuilding: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onDismissOutOfBoundsDialog: () -> Unit = {},
+    onOpenOutOfBoundsDialog: () -> Unit = {}
 ) {
     Column(
         modifier =
@@ -89,6 +90,16 @@ fun CampusMapScreen(
                     }
                 }
             }
+
+            if (uiState.isOutOfMapBounds) {
+                OutOfBoundsNoticeBanner(
+                    onClick = onOpenOutOfBoundsDialog,
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
+                )
+            }
         }
 
         if (uiState.mapMode is MapDisplayMode.OutdoorOsm && uiState.mapData != null) {
@@ -96,6 +107,48 @@ fun CampusMapScreen(
                 buildings = uiState.quickJumpBuildings,
                 userLocation = uiState.userLocation,
                 onBuildingSelect = onEnterBuildingPreview
+            )
+        }
+    }
+
+    if (uiState.showOutOfBoundsDialog && uiState.isOutOfMapBounds) {
+        OutOfBoundsNavigationDialog(
+            departure = uiState.userLocation,
+            arrival = uiState.arrivalPointSouthOfBuildingA,
+            onDismiss = onDismissOutOfBoundsDialog
+        )
+    }
+}
+
+@Composable
+private fun OutOfBoundsNoticeBanner(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = Color(0xFFFFF3E0),
+        shadowElevation = 4.dp
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "GPS poza granicami map.osm",
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = Color(0xFFE65100),
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = "Nawiguj do kampusu",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFFBF360C)
             )
         }
     }
@@ -242,11 +295,5 @@ private fun ErrorContent(
     }
 }
 
-internal fun formatGeoCoordinate(value: Double): String {
-    val scaled = (value * 1_000_000.0).roundToLong()
-    val sign = if (scaled < 0L) "-" else ""
-    val absScaled = abs(scaled)
-    val integerPart = absScaled / 1_000_000L
-    val fractionalPart = (absScaled % 1_000_000L).toString().padStart(6, '0')
-    return "$sign$integerPart.$fractionalPart"
-}
+internal fun formatGeoCoordinate(value: Double): String =
+    ExternalNavigationUrlBuilder.formatCoordinate(value)

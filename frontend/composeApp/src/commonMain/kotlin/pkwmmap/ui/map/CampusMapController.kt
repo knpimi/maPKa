@@ -18,6 +18,8 @@ import pkwmmap.domain.model.LocationSourceMode
 import pkwmmap.domain.model.MapDisplayMode
 import pkwmmap.domain.model.OsmBuilding
 import pkwmmap.domain.model.OsmMapData
+import pkwmmap.domain.navigation.CampusArrivalPoint
+import pkwmmap.domain.navigation.OutOfBoundsNavigationPolicy
 import pkwmmap.platform.location.LocationTracker
 
 data class CampusMapUiState(
@@ -27,6 +29,10 @@ data class CampusMapUiState(
     val userLocation: GeoPoint = DEFAULT_CAMPUS_OUTDOOR_LOCATION,
     val locationSource: LocationSourceMode = LocationSourceMode.SIMULATED,
     val hasLocationPermission: Boolean = false,
+    val hasGpsFix: Boolean = false,
+    val isOutOfMapBounds: Boolean = false,
+    val showOutOfBoundsDialog: Boolean = false,
+    val arrivalPointSouthOfBuildingA: GeoPoint = CampusArrivalPoint.FALLBACK_SOUTH_OF_BUILDING_A,
     val mapMode: MapDisplayMode = MapDisplayMode.OutdoorOsm
 ) {
     val quickJumpBuildings: List<OsmBuilding>
@@ -63,6 +69,7 @@ class CampusMapController(
     val uiState: StateFlow<CampusMapUiState> = _uiState.asStateFlow()
 
     private var gpsJob: Job? = null
+    private var dismissedOutOfBoundsPrompt: Boolean = false
 
     fun initialize() {
         if (_uiState.value.mapData != null) return
@@ -74,12 +81,14 @@ class CampusMapController(
                     OsmMapParser.parse(xml)
                 }
             }.onSuccess { parsed ->
+                val arrivalPoint = CampusArrivalPoint.southOfBuildingA(parsed.buildings)
                 _uiState.update { current ->
                     val mode = OsmBuildingDetector.resolveMapMode(current.userLocation, parsed.buildings)
                     current.copy(
                         isLoading = false,
                         mapData = parsed,
-                        mapMode = mode
+                        mapMode = mode,
+                        arrivalPointSouthOfBuildingA = arrivalPoint
                     )
                 }
             }.onFailure { error ->
@@ -101,12 +110,30 @@ class CampusMapController(
     }
 
     fun setLocationSource(source: LocationSourceMode) {
-        _uiState.update { it.copy(locationSource = source) }
         when (source) {
-            LocationSourceMode.SIMULATED -> stopGpsTracking()
+            LocationSourceMode.SIMULATED -> {
+                dismissedOutOfBoundsPrompt = false
+                _uiState.update {
+                    it.copy(
+                        locationSource = source,
+                        hasGpsFix = false,
+                        isOutOfMapBounds = false,
+                        showOutOfBoundsDialog = false
+                    )
+                }
+                stopGpsTracking()
+            }
             LocationSourceMode.GPS -> {
                 val permitted = locationTracker.hasLocationPermission()
-                _uiState.update { it.copy(hasLocationPermission = permitted) }
+                _uiState.update {
+                    it.copy(
+                        locationSource = source,
+                        hasLocationPermission = permitted,
+                        hasGpsFix = false,
+                        isOutOfMapBounds = false,
+                        showOutOfBoundsDialog = false
+                    )
+                }
                 if (permitted) {
                     startGpsTracking()
                 }
@@ -115,11 +142,15 @@ class CampusMapController(
     }
 
     fun updateSimulatedLocation(point: GeoPoint) {
+        dismissedOutOfBoundsPrompt = false
         _uiState.update { current ->
             val buildings = current.mapData?.buildings.orEmpty()
             current.copy(
                 locationSource = LocationSourceMode.SIMULATED,
                 userLocation = point,
+                hasGpsFix = false,
+                isOutOfMapBounds = false,
+                showOutOfBoundsDialog = false,
                 mapMode = OsmBuildingDetector.resolveMapMode(point, buildings)
             )
         }
@@ -144,10 +175,29 @@ class CampusMapController(
         _uiState.update { current ->
             if (current.locationSource != LocationSourceMode.GPS) return@update current
             val buildings = current.mapData?.buildings.orEmpty()
+            val outOfBounds = OutOfBoundsNavigationPolicy.isOutOfBounds(point, current.mapData?.bounds)
+            if (!outOfBounds) {
+                dismissedOutOfBoundsPrompt = false
+            }
+            val shouldShowDialog = outOfBounds && !dismissedOutOfBoundsPrompt
             current.copy(
                 userLocation = point,
+                hasGpsFix = true,
+                isOutOfMapBounds = outOfBounds,
+                showOutOfBoundsDialog = shouldShowDialog,
                 mapMode = OsmBuildingDetector.resolveMapMode(point, buildings)
             )
+        }
+    }
+
+    fun dismissOutOfBoundsDialog() {
+        dismissedOutOfBoundsPrompt = true
+        _uiState.update { it.copy(showOutOfBoundsDialog = false) }
+    }
+
+    fun openOutOfBoundsDialog() {
+        _uiState.update { current ->
+            if (current.isOutOfMapBounds) current.copy(showOutOfBoundsDialog = true) else current
         }
     }
 

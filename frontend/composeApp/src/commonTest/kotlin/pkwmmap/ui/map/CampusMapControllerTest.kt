@@ -14,7 +14,9 @@ import pkwmmap.domain.model.MapDisplayMode
 import pkwmmap.platform.location.LocationTracker
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 class CampusMapControllerTest {
     private val sampleOsm =
@@ -94,6 +96,54 @@ class CampusMapControllerTest {
 
             controller.updateGpsLocation(GeoPoint(lat = 50.07550, lon = 19.99680))
             assertIs<MapDisplayMode.OutdoorOsm>(controller.uiState.value.mapMode)
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `shows out of bounds popup when GPS is outside map bounds and respects dismiss until back inside`() {
+        runBlocking {
+            val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+            val controller =
+                CampusMapController(
+                    mapSource = FakeOsmMapSource(sampleOsm),
+                    locationTracker = FakeLocationTracker(),
+                    scope = scope,
+                    parseDispatcher = Dispatchers.Unconfined
+                )
+
+            controller.initialize()
+            controller.setLocationSource(LocationSourceMode.GPS)
+
+            val outOfBoundsPoint = GeoPoint(lat = 50.0670, lon = 19.9450)
+            controller.updateGpsLocation(outOfBoundsPoint)
+
+            assertTrue(controller.uiState.value.hasGpsFix)
+            assertTrue(controller.uiState.value.isOutOfMapBounds)
+            assertTrue(controller.uiState.value.showOutOfBoundsDialog)
+            assertTrue(controller.uiState.value.arrivalPointSouthOfBuildingA.lat < 50.0749)
+
+            // Dismissing suppresses automatic re-opening on subsequent out-of-bounds GPS updates.
+            controller.dismissOutOfBoundsDialog()
+            assertFalse(controller.uiState.value.showOutOfBoundsDialog)
+
+            controller.updateGpsLocation(GeoPoint(lat = 50.0675, lon = 19.9460))
+            assertTrue(controller.uiState.value.isOutOfMapBounds)
+            assertFalse(controller.uiState.value.showOutOfBoundsDialog)
+
+            // Explicit user tap can re-open the dialog while out of bounds.
+            controller.openOutOfBoundsDialog()
+            assertTrue(controller.uiState.value.showOutOfBoundsDialog)
+
+            // Returning inside map bounds clears out-of-bounds state and dismissal memory.
+            controller.updateGpsLocation(GeoPoint(lat = 50.07550, lon = 19.99680))
+            assertFalse(controller.uiState.value.isOutOfMapBounds)
+            assertFalse(controller.uiState.value.showOutOfBoundsDialog)
+
+            // Leaving bounds again shows the popup automatically.
+            controller.updateGpsLocation(outOfBoundsPoint)
+            assertTrue(controller.uiState.value.isOutOfMapBounds)
+            assertTrue(controller.uiState.value.showOutOfBoundsDialog)
             scope.cancel()
         }
     }
