@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -111,7 +110,7 @@ private fun MapModeHeader(
     val isIndoor = uiState.mapMode is MapDisplayMode.IndoorBuildingPlan
     val modeLabel =
         when (val mode = uiState.mapMode) {
-            MapDisplayMode.OutdoorOsm -> "OpenStreetMap (na zewnątrz)"
+            MapDisplayMode.OutdoorOsm -> "Mapa kampusu"
             is MapDisplayMode.IndoorBuildingPlan -> "Plan budynku: ${mode.building.displayName}"
         }
 
@@ -120,40 +119,15 @@ private fun MapModeHeader(
         color = if (isIndoor) Color(0xFF0D47A1) else Color(0xFF263238),
         shadowElevation = 4.dp
     ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp)
-        ) {
-            Text(
-                text = modeLabel,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                FilterChip(
-                    selected = uiState.locationSource == LocationSourceMode.SIMULATED,
-                    onClick = { onLocationSourceSelect(LocationSourceMode.SIMULATED) },
-                    label = { Text(text = "Symulacja") }
-                )
-                FilterChip(
-                    selected = uiState.locationSource == LocationSourceMode.GPS,
-                    onClick = {
-                        if (!uiState.hasLocationPermission) {
-                            onRequestLocationPermission()
-                        }
-                        onLocationSourceSelect(LocationSourceMode.GPS)
-                    },
-                    label = { Text(text = "GPS") }
-                )
-            }
-        }
+        Text(
+            text = modeLabel,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+        )
     }
 }
 

@@ -25,7 +25,7 @@ data class CampusMapUiState(
     val errorMessage: String? = null,
     val mapData: OsmMapData? = null,
     val userLocation: GeoPoint = DEFAULT_CAMPUS_OUTDOOR_LOCATION,
-    val locationSource: LocationSourceMode = LocationSourceMode.SIMULATED,
+    val locationSource: LocationSourceMode = LocationSourceMode.GPS,
     val hasLocationPermission: Boolean = false,
     val mapMode: MapDisplayMode = MapDisplayMode.OutdoorOsm
 ) {
@@ -82,6 +82,10 @@ class CampusMapController(
                         mapData = parsed,
                         mapMode = mode
                     )
+                }
+                if (_uiState.value.locationSource == LocationSourceMode.GPS &&
+                    _uiState.value.hasLocationPermission) {
+                    startGpsTracking()
                 }
             }.onFailure { error ->
                 _uiState.update {
