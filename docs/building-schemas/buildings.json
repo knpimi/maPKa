@@ -1,0 +1,5608 @@
+{
+  "_comment": "PKWMmap Building Registry — master dataset for backend seeding and mobile fallback. Coordinates are normalized (0.0..1.0) relative to the cropped floor plan image (top-left origin). Generated from docs/building-schemas/floors/*.png.",
+  "buildings": [
+    {
+      "id": "a",
+      "name": "Budynek A",
+      "code": "A",
+      "floors": [
+        {
+          "id": "a-f0",
+          "number": 0,
+          "name": "Parter",
+          "image_name": "building_a_f0.png",
+          "width_px": 221,
+          "height_px": 950,
+          "width_meters": 18.0,
+          "height_meters": 77.0,
+          "stairs": [
+            {
+              "id": "a-f0-stairs-main",
+              "x": 0.5,
+              "y": 0.35,
+              "connects_to_floor": "a-f1"
+            }
+          ],
+          "elevator": {
+            "id": "a-f0-elev",
+            "x": 0.35,
+            "y": 0.42
+          },
+          "entrances": [
+            {
+              "id": "a-f0-entrance-main",
+              "x": 0.5,
+              "y": 0.38,
+              "label": "Wejście główne"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "A07",
+              "name": "A07",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.06
+            },
+            {
+              "id": "A08",
+              "name": "A08",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.1
+            },
+            {
+              "id": "A04",
+              "name": "A04",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.14
+            },
+            {
+              "id": "A09",
+              "name": "A09",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.16
+            },
+            {
+              "id": "A03",
+              "name": "A03",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.2
+            },
+            {
+              "id": "A10",
+              "name": "A10",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.23
+            },
+            {
+              "id": "A11",
+              "name": "A11",
+              "type": "office",
+              "x": 0.9,
+              "y": 0.23
+            },
+            {
+              "id": "A02",
+              "name": "A02",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.27
+            },
+            {
+              "id": "A14",
+              "name": "A14",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.46
+            },
+            {
+              "id": "A15",
+              "name": "A15",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.5
+            },
+            {
+              "id": "A22",
+              "name": "A22",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.58
+            },
+            {
+              "id": "A20",
+              "name": "A20",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.68
+            },
+            {
+              "id": "A19",
+              "name": "A19",
+              "type": "office",
+              "x": 0.2,
+              "y": 0.76
+            },
+            {
+              "id": "A16",
+              "name": "A16",
+              "type": "office",
+              "x": 0.68,
+              "y": 0.8
+            },
+            {
+              "id": "A17",
+              "name": "A17",
+              "type": "office",
+              "x": 0.78,
+              "y": 0.8
+            },
+            {
+              "id": "A18",
+              "name": "A18",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.8
+            }
+          ],
+          "facilities": [
+            {
+              "id": "a-f0-wc-disabled",
+              "type": "wc",
+              "label": "WC (niepełnosprawni)",
+              "x": 0.3,
+              "y": 0.1
+            },
+            {
+              "id": "a-f0-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.3,
+              "y": 0.78
+            },
+            {
+              "id": "a-f0-shop",
+              "type": "other",
+              "label": "Sklep",
+              "x": 0.2,
+              "y": 0.33
+            }
+          ]
+        },
+        {
+          "id": "a-f1",
+          "number": 1,
+          "name": "Piętro I",
+          "image_name": "building_a_f1.png",
+          "width_px": 223,
+          "height_px": 931,
+          "width_meters": 18.0,
+          "height_meters": 75.0,
+          "stairs": [
+            {
+              "id": "a-f1-stairs-main",
+              "x": 0.45,
+              "y": 0.33,
+              "connects_to_floor": "a-f2"
+            }
+          ],
+          "elevator": {
+            "id": "a-f1-elev",
+            "x": 0.3,
+            "y": 0.42
+          },
+          "rooms": [
+            {
+              "id": "A109",
+              "name": "A109",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.05
+            },
+            {
+              "id": "A104",
+              "name": "A104",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.14
+            },
+            {
+              "id": "A111",
+              "name": "A111",
+              "type": "office",
+              "x": 0.72,
+              "y": 0.1
+            },
+            {
+              "id": "A112",
+              "name": "A112",
+              "type": "office",
+              "x": 0.82,
+              "y": 0.1
+            },
+            {
+              "id": "A103",
+              "name": "A103",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.2
+            },
+            {
+              "id": "A114",
+              "name": "A114",
+              "type": "office",
+              "x": 0.82,
+              "y": 0.17
+            },
+            {
+              "id": "A102",
+              "name": "A102",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.27
+            },
+            {
+              "id": "A115",
+              "name": "A115",
+              "type": "office",
+              "x": 0.82,
+              "y": 0.22
+            },
+            {
+              "id": "A116",
+              "name": "A116",
+              "type": "office",
+              "x": 0.82,
+              "y": 0.27
+            },
+            {
+              "id": "A117",
+              "name": "A117",
+              "type": "office",
+              "x": 0.82,
+              "y": 0.32
+            },
+            {
+              "id": "A118",
+              "name": "A118",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.39
+            },
+            {
+              "id": "A137",
+              "name": "A137",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.46
+            },
+            {
+              "id": "A119",
+              "name": "A119",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.46
+            },
+            {
+              "id": "A123",
+              "name": "A123 (Stołówka / Bufet)",
+              "type": "other",
+              "x": 0.4,
+              "y": 0.56
+            },
+            {
+              "id": "A124",
+              "name": "A124",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.72
+            },
+            {
+              "id": "A120",
+              "name": "A120 (Kawiarnia)",
+              "type": "other",
+              "x": 0.9,
+              "y": 0.9
+            }
+          ],
+          "facilities": [
+            {
+              "id": "a-f1-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.25,
+              "y": 0.09
+            },
+            {
+              "id": "a-f1-wc-men",
+              "type": "wc",
+              "label": "WC męski",
+              "x": 0.3,
+              "y": 0.84
+            }
+          ]
+        },
+        {
+          "id": "a-f2",
+          "number": 2,
+          "name": "Piętro II",
+          "image_name": "building_a_f2.png",
+          "width_px": 203,
+          "height_px": 952,
+          "width_meters": 16.5,
+          "height_meters": 77.0,
+          "stairs": [
+            {
+              "id": "a-f2-stairs-main",
+              "x": 0.45,
+              "y": 0.33,
+              "connects_to_floor": "a-f3"
+            }
+          ],
+          "elevator": {
+            "id": "a-f2-elev",
+            "x": 0.3,
+            "y": 0.42
+          },
+          "rooms": [
+            {
+              "id": "A209",
+              "name": "A209",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.05
+            },
+            {
+              "id": "A210",
+              "name": "A210",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.08
+            },
+            {
+              "id": "A204",
+              "name": "A204",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.14
+            },
+            {
+              "id": "A211",
+              "name": "A211",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.11
+            },
+            {
+              "id": "A212",
+              "name": "A212",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.14
+            },
+            {
+              "id": "A203",
+              "name": "A203",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.2
+            },
+            {
+              "id": "A213",
+              "name": "A213",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.17
+            },
+            {
+              "id": "A214",
+              "name": "A214",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.2
+            },
+            {
+              "id": "A202",
+              "name": "A202",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.27
+            },
+            {
+              "id": "A215",
+              "name": "A215",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.23
+            },
+            {
+              "id": "A216",
+              "name": "A216",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.27
+            },
+            {
+              "id": "A217",
+              "name": "A217",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.3
+            },
+            {
+              "id": "A218a",
+              "name": "A218a",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.34
+            },
+            {
+              "id": "A218b",
+              "name": "A218b",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.37
+            },
+            {
+              "id": "A219",
+              "name": "A219",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.4
+            },
+            {
+              "id": "A233",
+              "name": "A233",
+              "type": "office",
+              "x": 0.2,
+              "y": 0.44
+            },
+            {
+              "id": "A220",
+              "name": "A220",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.46
+            },
+            {
+              "id": "A221",
+              "name": "A221",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.5
+            },
+            {
+              "id": "A230",
+              "name": "A230",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.55
+            },
+            {
+              "id": "A222",
+              "name": "A222",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.55
+            },
+            {
+              "id": "A231",
+              "name": "A231",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.63
+            },
+            {
+              "id": "A223",
+              "name": "A223",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.6
+            },
+            {
+              "id": "A232",
+              "name": "A232",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.72
+            },
+            {
+              "id": "A224",
+              "name": "A224",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.68
+            },
+            {
+              "id": "A225",
+              "name": "A225",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.73
+            },
+            {
+              "id": "A226",
+              "name": "A226",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.78
+            },
+            {
+              "id": "A227",
+              "name": "A227",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.92
+            }
+          ],
+          "facilities": [
+            {
+              "id": "a-f2-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.2,
+              "y": 0.09
+            },
+            {
+              "id": "a-f2-wc-men",
+              "type": "wc",
+              "label": "WC męski",
+              "x": 0.2,
+              "y": 0.84
+            }
+          ]
+        },
+        {
+          "id": "a-f3",
+          "number": 3,
+          "name": "Piętro III",
+          "image_name": "building_a_f3.png",
+          "width_px": 192,
+          "height_px": 949,
+          "width_meters": 15.5,
+          "height_meters": 77.0,
+          "stairs": [
+            {
+              "id": "a-f3-stairs-main",
+              "x": 0.45,
+              "y": 0.3,
+              "connects_to_floor": "a-f4"
+            }
+          ],
+          "elevator": {
+            "id": "a-f3-elev",
+            "x": 0.3,
+            "y": 0.42
+          },
+          "rooms": [
+            {
+              "id": "A307",
+              "name": "A307",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.05
+            },
+            {
+              "id": "A308",
+              "name": "A308",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.09
+            },
+            {
+              "id": "A303",
+              "name": "A303",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.14
+            },
+            {
+              "id": "A309",
+              "name": "A309",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.12
+            },
+            {
+              "id": "A310",
+              "name": "A310",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.15
+            },
+            {
+              "id": "A302",
+              "name": "A302",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.24
+            },
+            {
+              "id": "A311",
+              "name": "A311",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.18
+            },
+            {
+              "id": "A312",
+              "name": "A312",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.21
+            },
+            {
+              "id": "A313",
+              "name": "A313",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.24
+            },
+            {
+              "id": "A314",
+              "name": "A314",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.27
+            },
+            {
+              "id": "A315",
+              "name": "A315",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.3
+            },
+            {
+              "id": "A317",
+              "name": "A317",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.36
+            },
+            {
+              "id": "A318",
+              "name": "A318",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.42
+            },
+            {
+              "id": "A340",
+              "name": "A340",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.44
+            },
+            {
+              "id": "A319",
+              "name": "A319",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.47
+            },
+            {
+              "id": "A338",
+              "name": "A338",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.52
+            },
+            {
+              "id": "A321",
+              "name": "A321",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.52
+            },
+            {
+              "id": "A337",
+              "name": "A337",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.58
+            },
+            {
+              "id": "A322",
+              "name": "A322",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.56
+            },
+            {
+              "id": "A336",
+              "name": "A336",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.64
+            },
+            {
+              "id": "A323",
+              "name": "A323",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.6
+            },
+            {
+              "id": "A324",
+              "name": "A324",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.63
+            },
+            {
+              "id": "A325",
+              "name": "A325",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.67
+            },
+            {
+              "id": "A326",
+              "name": "A326",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.7
+            },
+            {
+              "id": "A327",
+              "name": "A327",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.73
+            },
+            {
+              "id": "A328",
+              "name": "A328",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.77
+            },
+            {
+              "id": "A334",
+              "name": "A334",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.8
+            },
+            {
+              "id": "A329",
+              "name": "A329",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.82
+            },
+            {
+              "id": "A330",
+              "name": "A330",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.86
+            },
+            {
+              "id": "A331",
+              "name": "A331",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.93
+            }
+          ],
+          "facilities": [
+            {
+              "id": "a-f3-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.25,
+              "y": 0.09
+            },
+            {
+              "id": "a-f3-wc-men",
+              "type": "wc",
+              "label": "WC męski",
+              "x": 0.25,
+              "y": 0.8
+            }
+          ]
+        },
+        {
+          "id": "a-f4",
+          "number": 4,
+          "name": "Piętro IV",
+          "image_name": "building_a_f4.png",
+          "width_px": 189,
+          "height_px": 949,
+          "width_meters": 15.5,
+          "height_meters": 77.0,
+          "stairs": [
+            {
+              "id": "a-f4-stairs-main",
+              "x": 0.45,
+              "y": 0.3,
+              "connects_to_floor": "a-f5"
+            }
+          ],
+          "elevator": {
+            "id": "a-f4-elev",
+            "x": 0.3,
+            "y": 0.42
+          },
+          "rooms": [
+            {
+              "id": "A409",
+              "name": "A409",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.05
+            },
+            {
+              "id": "A410",
+              "name": "A410",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.08
+            },
+            {
+              "id": "A404",
+              "name": "A404",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.14
+            },
+            {
+              "id": "A411",
+              "name": "A411",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.11
+            },
+            {
+              "id": "A412",
+              "name": "A412",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.14
+            },
+            {
+              "id": "A403",
+              "name": "A403",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.2
+            },
+            {
+              "id": "A413",
+              "name": "A413",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.17
+            },
+            {
+              "id": "A414",
+              "name": "A414",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.2
+            },
+            {
+              "id": "A402",
+              "name": "A402",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.27
+            },
+            {
+              "id": "A415",
+              "name": "A415",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.23
+            },
+            {
+              "id": "A416",
+              "name": "A416",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.27
+            },
+            {
+              "id": "A417",
+              "name": "A417",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.3
+            },
+            {
+              "id": "A418",
+              "name": "A418",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.36
+            },
+            {
+              "id": "A419",
+              "name": "A419",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.41
+            },
+            {
+              "id": "A441",
+              "name": "A441",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.44
+            },
+            {
+              "id": "A420",
+              "name": "A420",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.46
+            },
+            {
+              "id": "A440",
+              "name": "A440",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.52
+            },
+            {
+              "id": "A421",
+              "name": "A421",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.49
+            },
+            {
+              "id": "A422",
+              "name": "A422",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.52
+            },
+            {
+              "id": "A439",
+              "name": "A439",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.58
+            },
+            {
+              "id": "A423",
+              "name": "A423",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.55
+            },
+            {
+              "id": "A437",
+              "name": "A437",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.64
+            },
+            {
+              "id": "A424",
+              "name": "A424",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.58
+            },
+            {
+              "id": "A425",
+              "name": "A425",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.62
+            },
+            {
+              "id": "A426",
+              "name": "A426",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.65
+            },
+            {
+              "id": "A427",
+              "name": "A427",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.68
+            },
+            {
+              "id": "A428",
+              "name": "A428",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.71
+            },
+            {
+              "id": "A429",
+              "name": "A429",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.74
+            },
+            {
+              "id": "A430",
+              "name": "A430",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.77
+            },
+            {
+              "id": "A436",
+              "name": "A436",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.8
+            },
+            {
+              "id": "A431",
+              "name": "A431",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.82
+            },
+            {
+              "id": "A432",
+              "name": "A432",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.86
+            },
+            {
+              "id": "A433",
+              "name": "A433",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.93
+            }
+          ],
+          "facilities": [
+            {
+              "id": "a-f4-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.25,
+              "y": 0.09
+            },
+            {
+              "id": "a-f4-wc-men",
+              "type": "wc",
+              "label": "WC męski",
+              "x": 0.25,
+              "y": 0.8
+            }
+          ]
+        },
+        {
+          "id": "a-f5",
+          "number": 5,
+          "name": "Piętro V",
+          "image_name": "building_a_f5.png",
+          "width_px": 189,
+          "height_px": 947,
+          "width_meters": 15.5,
+          "height_meters": 77.0,
+          "stairs": [
+            {
+              "id": "a-f5-stairs-main",
+              "x": 0.45,
+              "y": 0.3,
+              "connects_to_floor": "a-f6"
+            }
+          ],
+          "elevator": {
+            "id": "a-f5-elev",
+            "x": 0.3,
+            "y": 0.42
+          },
+          "rooms": [
+            {
+              "id": "A507",
+              "name": "A507",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.03
+            },
+            {
+              "id": "A507a",
+              "name": "A507a",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.03
+            },
+            {
+              "id": "A504",
+              "name": "A504",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.14
+            },
+            {
+              "id": "A508",
+              "name": "A508",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.09
+            },
+            {
+              "id": "A509",
+              "name": "A509",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.12
+            },
+            {
+              "id": "A510",
+              "name": "A510",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.14
+            },
+            {
+              "id": "A503",
+              "name": "A503",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.2
+            },
+            {
+              "id": "A511",
+              "name": "A511",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.17
+            },
+            {
+              "id": "A512",
+              "name": "A512",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.2
+            },
+            {
+              "id": "A502",
+              "name": "A502",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.27
+            },
+            {
+              "id": "A513",
+              "name": "A513",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.23
+            },
+            {
+              "id": "A514",
+              "name": "A514",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.27
+            },
+            {
+              "id": "A515",
+              "name": "A515",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.3
+            },
+            {
+              "id": "A540",
+              "name": "A540",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.35
+            },
+            {
+              "id": "A516",
+              "name": "A516",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.35
+            },
+            {
+              "id": "A517",
+              "name": "A517",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.39
+            },
+            {
+              "id": "A539",
+              "name": "A539",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.44
+            },
+            {
+              "id": "A518",
+              "name": "A518",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.43
+            },
+            {
+              "id": "A538",
+              "name": "A538",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.52
+            },
+            {
+              "id": "A519",
+              "name": "A519",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.47
+            },
+            {
+              "id": "A520",
+              "name": "A520",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.5
+            },
+            {
+              "id": "A537",
+              "name": "A537",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.58
+            },
+            {
+              "id": "A521",
+              "name": "A521",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.53
+            },
+            {
+              "id": "A535",
+              "name": "A535",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.64
+            },
+            {
+              "id": "A522",
+              "name": "A522",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.56
+            },
+            {
+              "id": "A523",
+              "name": "A523",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.6
+            },
+            {
+              "id": "A524",
+              "name": "A524",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.63
+            },
+            {
+              "id": "A525",
+              "name": "A525",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.67
+            },
+            {
+              "id": "A526",
+              "name": "A526",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.7
+            },
+            {
+              "id": "A527",
+              "name": "A527",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.73
+            },
+            {
+              "id": "A528",
+              "name": "A528",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.76
+            },
+            {
+              "id": "A534",
+              "name": "A534",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.8
+            },
+            {
+              "id": "A529",
+              "name": "A529",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.8
+            },
+            {
+              "id": "A530",
+              "name": "A530",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.84
+            },
+            {
+              "id": "A531",
+              "name": "A531",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.93
+            }
+          ],
+          "facilities": [
+            {
+              "id": "a-f5-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.25,
+              "y": 0.09
+            },
+            {
+              "id": "a-f5-wc-men",
+              "type": "wc",
+              "label": "WC męski",
+              "x": 0.25,
+              "y": 0.8
+            }
+          ]
+        },
+        {
+          "id": "a-f6",
+          "number": 6,
+          "name": "Piętro VI",
+          "image_name": "building_a_f6.png",
+          "width_px": 189,
+          "height_px": 949,
+          "width_meters": 15.5,
+          "height_meters": 77.0,
+          "rooms": [
+            {
+              "id": "A607",
+              "name": "A607",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.05
+            },
+            {
+              "id": "A608",
+              "name": "A608",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.08
+            },
+            {
+              "id": "A604",
+              "name": "A604",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.14
+            },
+            {
+              "id": "A609",
+              "name": "A609",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.11
+            },
+            {
+              "id": "A610",
+              "name": "A610",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.14
+            },
+            {
+              "id": "A611",
+              "name": "A611",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.17
+            },
+            {
+              "id": "A602",
+              "name": "A602",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.24
+            },
+            {
+              "id": "A612",
+              "name": "A612",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.2
+            },
+            {
+              "id": "A613",
+              "name": "A613",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.23
+            },
+            {
+              "id": "A614",
+              "name": "A614",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.26
+            },
+            {
+              "id": "A615",
+              "name": "A615",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.3
+            },
+            {
+              "id": "A616",
+              "name": "A616",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.34
+            },
+            {
+              "id": "A617",
+              "name": "A617",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.38
+            },
+            {
+              "id": "A640",
+              "name": "A640",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.42
+            },
+            {
+              "id": "A618",
+              "name": "A618",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.42
+            },
+            {
+              "id": "A619",
+              "name": "A619",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.46
+            },
+            {
+              "id": "A638",
+              "name": "A638",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.5
+            },
+            {
+              "id": "A620",
+              "name": "A620",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.49
+            },
+            {
+              "id": "A637",
+              "name": "A637",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.55
+            },
+            {
+              "id": "A621",
+              "name": "A621",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.52
+            },
+            {
+              "id": "A636",
+              "name": "A636",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.6
+            },
+            {
+              "id": "A622",
+              "name": "A622",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.55
+            },
+            {
+              "id": "A623",
+              "name": "A623",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.59
+            },
+            {
+              "id": "A635",
+              "name": "A635",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.66
+            },
+            {
+              "id": "A624",
+              "name": "A624",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.63
+            },
+            {
+              "id": "A625",
+              "name": "A625",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.66
+            },
+            {
+              "id": "A634",
+              "name": "A634",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.76
+            },
+            {
+              "id": "A626",
+              "name": "A626",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.7
+            },
+            {
+              "id": "A627",
+              "name": "A627",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.73
+            },
+            {
+              "id": "A628",
+              "name": "A628",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.76
+            },
+            {
+              "id": "A629",
+              "name": "A629",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.8
+            },
+            {
+              "id": "A630",
+              "name": "A630",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.84
+            },
+            {
+              "id": "A631a",
+              "name": "A631a",
+              "type": "office",
+              "x": 0.8,
+              "y": 0.93
+            },
+            {
+              "id": "A631b",
+              "name": "A631b",
+              "type": "office",
+              "x": 0.5,
+              "y": 0.93
+            }
+          ],
+          "facilities": [
+            {
+              "id": "a-f6-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.25,
+              "y": 0.09
+            },
+            {
+              "id": "a-f6-wc-men",
+              "type": "wc",
+              "label": "WC męski",
+              "x": 0.25,
+              "y": 0.76
+            }
+          ]
+        }
+      ],
+      "osm": {
+        "osm_way_id": 101318626,
+        "osm_name": "Bud. A",
+        "building_tag": "university",
+        "levels": 7,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0750874,
+          "lon": 19.9976478
+        },
+        "bounds": {
+          "min_lat": 50.0746494,
+          "min_lon": 19.9974745,
+          "max_lat": 50.0755253,
+          "max_lon": 19.9978211
+        },
+        "polygon": [
+          {
+            "lat": 50.0746494,
+            "lon": 19.997605
+          },
+          {
+            "lat": 50.0746629,
+            "lon": 19.9978211
+          },
+          {
+            "lat": 50.0750789,
+            "lon": 19.9977581
+          },
+          {
+            "lat": 50.0751488,
+            "lon": 19.9977475
+          },
+          {
+            "lat": 50.0752496,
+            "lon": 19.9977323
+          },
+          {
+            "lat": 50.0755253,
+            "lon": 19.9976906
+          },
+          {
+            "lat": 50.0755118,
+            "lon": 19.9974745
+          },
+          {
+            "lat": 50.075156,
+            "lon": 19.9975283
+          },
+          {
+            "lat": 50.0751366,
+            "lon": 19.9975312
+          },
+          {
+            "lat": 50.0751152,
+            "lon": 19.9975345
+          },
+          {
+            "lat": 50.0746817,
+            "lon": 19.9976001
+          },
+          {
+            "lat": 50.0746494,
+            "lon": 19.997605
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "name": "Budynek B",
+      "code": "B",
+      "floors": [
+        {
+          "id": "b-f0",
+          "number": 0,
+          "name": "Parter",
+          "image_name": "building_b_f0.png",
+          "width_px": 361,
+          "height_px": 782,
+          "width_meters": 25.0,
+          "height_meters": 55.0,
+          "stairs": [
+            {
+              "id": "b-f0-stairs",
+              "x": 0.55,
+              "y": 0.06,
+              "connects_to_floor": "b-f1"
+            }
+          ],
+          "entrances": [
+            {
+              "id": "b-f0-entrance-main",
+              "x": 0.72,
+              "y": 0.04,
+              "label": "Wejście główne"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "B02",
+              "name": "B02",
+              "type": "classroom",
+              "x": 0.68,
+              "y": 0.14
+            },
+            {
+              "id": "B03",
+              "name": "B03",
+              "type": "office",
+              "x": 0.22,
+              "y": 0.22
+            },
+            {
+              "id": "B04",
+              "name": "B04",
+              "type": "classroom",
+              "x": 0.68,
+              "y": 0.26
+            },
+            {
+              "id": "B05",
+              "name": "B05",
+              "type": "office",
+              "x": 0.22,
+              "y": 0.36
+            },
+            {
+              "id": "B06",
+              "name": "B06",
+              "type": "classroom",
+              "x": 0.68,
+              "y": 0.38
+            },
+            {
+              "id": "B07",
+              "name": "B07",
+              "type": "office",
+              "x": 0.22,
+              "y": 0.46
+            },
+            {
+              "id": "B08",
+              "name": "B08",
+              "type": "classroom",
+              "x": 0.68,
+              "y": 0.5
+            },
+            {
+              "id": "B09",
+              "name": "B09",
+              "type": "office",
+              "x": 0.22,
+              "y": 0.56
+            },
+            {
+              "id": "B10",
+              "name": "B10",
+              "type": "classroom",
+              "x": 0.68,
+              "y": 0.62
+            },
+            {
+              "id": "B11",
+              "name": "B11",
+              "type": "office",
+              "x": 0.22,
+              "y": 0.72
+            },
+            {
+              "id": "B12",
+              "name": "B12",
+              "type": "classroom",
+              "x": 0.68,
+              "y": 0.76
+            },
+            {
+              "id": "B13",
+              "name": "B13",
+              "type": "office",
+              "x": 0.22,
+              "y": 0.9
+            }
+          ],
+          "facilities": [
+            {
+              "id": "b-f0-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.25,
+              "y": 0.06
+            }
+          ]
+        },
+        {
+          "id": "b-f1",
+          "number": 1,
+          "name": "Piętro I (łącznik)",
+          "image_name": "building_b_f1.png",
+          "width_px": 558,
+          "height_px": 767,
+          "width_meters": 40.0,
+          "height_meters": 55.0,
+          "stairs": [
+            {
+              "id": "b-f1-stairs",
+              "x": 0.5,
+              "y": 0.1,
+              "connects_to_floor": "b-f2"
+            }
+          ],
+          "connector": {
+            "direction": "west",
+            "connects_to_building": "c",
+            "connects_to_floor": "c-f1"
+          },
+          "rooms": [
+            {
+              "id": "B101",
+              "name": "B101",
+              "type": "office",
+              "x": 0.6,
+              "y": 0.18
+            },
+            {
+              "id": "B102",
+              "name": "B102",
+              "type": "classroom",
+              "x": 0.82,
+              "y": 0.18
+            },
+            {
+              "id": "B103",
+              "name": "B103",
+              "type": "office",
+              "x": 0.6,
+              "y": 0.26
+            },
+            {
+              "id": "B104",
+              "name": "B104",
+              "type": "classroom",
+              "x": 0.82,
+              "y": 0.28
+            },
+            {
+              "id": "B105a",
+              "name": "B105a",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.34
+            },
+            {
+              "id": "B105b",
+              "name": "B105b",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.38
+            },
+            {
+              "id": "B106",
+              "name": "B106",
+              "type": "classroom",
+              "x": 0.82,
+              "y": 0.38
+            },
+            {
+              "id": "B107",
+              "name": "B107",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.46
+            },
+            {
+              "id": "B108a",
+              "name": "B108a",
+              "type": "office",
+              "x": 0.82,
+              "y": 0.46
+            },
+            {
+              "id": "B108b",
+              "name": "B108b",
+              "type": "office",
+              "x": 0.82,
+              "y": 0.5
+            },
+            {
+              "id": "B109a",
+              "name": "B109a",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.56
+            },
+            {
+              "id": "B109b",
+              "name": "B109b",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.6
+            },
+            {
+              "id": "B110",
+              "name": "B110",
+              "type": "classroom",
+              "x": 0.82,
+              "y": 0.58
+            },
+            {
+              "id": "B111a",
+              "name": "B111a",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.68
+            },
+            {
+              "id": "B111b",
+              "name": "B111b",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.72
+            },
+            {
+              "id": "B112",
+              "name": "B112",
+              "type": "classroom",
+              "x": 0.82,
+              "y": 0.72
+            },
+            {
+              "id": "B113",
+              "name": "B113",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.84
+            },
+            {
+              "id": "B114",
+              "name": "B114",
+              "type": "office",
+              "x": 0.56,
+              "y": 0.1
+            },
+            {
+              "id": "B115",
+              "name": "B115",
+              "type": "office",
+              "x": 0.42,
+              "y": 0.08
+            },
+            {
+              "id": "B116",
+              "name": "B116",
+              "type": "office",
+              "x": 0.36,
+              "y": 0.08
+            },
+            {
+              "id": "B117",
+              "name": "B117",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.08
+            },
+            {
+              "id": "B118",
+              "name": "B118",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.08
+            }
+          ],
+          "facilities": [
+            {
+              "id": "b-f1-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.56,
+              "y": 0.1
+            }
+          ]
+        },
+        {
+          "id": "b-f2",
+          "number": 2,
+          "name": "Piętro II",
+          "image_name": "building_b_f2.png",
+          "width_px": 276,
+          "height_px": 783,
+          "width_meters": 20.0,
+          "height_meters": 55.0,
+          "rooms": [
+            {
+              "id": "B201",
+              "name": "B201",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.04
+            },
+            {
+              "id": "B202",
+              "name": "B202",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.14
+            },
+            {
+              "id": "B203",
+              "name": "B203",
+              "type": "office",
+              "x": 0.22,
+              "y": 0.16
+            },
+            {
+              "id": "B204",
+              "name": "B204",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.24
+            },
+            {
+              "id": "B206",
+              "name": "B206",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.34
+            },
+            {
+              "id": "B207a",
+              "name": "B207a",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.34
+            },
+            {
+              "id": "B207b",
+              "name": "B207b",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.3
+            },
+            {
+              "id": "B208",
+              "name": "B208",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.42
+            },
+            {
+              "id": "B209",
+              "name": "B209",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.4
+            },
+            {
+              "id": "B210",
+              "name": "B210",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.52
+            },
+            {
+              "id": "B211",
+              "name": "B211",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.52
+            },
+            {
+              "id": "B212",
+              "name": "B212",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.64
+            },
+            {
+              "id": "B213",
+              "name": "B213",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.62
+            },
+            {
+              "id": "B214",
+              "name": "B214",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.74
+            },
+            {
+              "id": "B215",
+              "name": "B215",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.84
+            },
+            {
+              "id": "B216",
+              "name": "B216",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.9
+            }
+          ],
+          "facilities": [
+            {
+              "id": "b-f2-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.25,
+              "y": 0.06
+            }
+          ]
+        }
+      ],
+      "osm": {
+        "osm_way_id": 158296964,
+        "osm_name": "Bud. B",
+        "building_tag": "university",
+        "levels": 3,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.074871,
+          "lon": 19.9969056
+        },
+        "bounds": {
+          "min_lat": 50.0746198,
+          "min_lon": 19.9967594,
+          "max_lat": 50.0751222,
+          "max_lon": 19.9970519
+        },
+        "polygon": [
+          {
+            "lat": 50.0751098,
+            "lon": 19.9967594
+          },
+          {
+            "lat": 50.0751222,
+            "lon": 19.996987
+          },
+          {
+            "lat": 50.0751007,
+            "lon": 19.9969903
+          },
+          {
+            "lat": 50.0750814,
+            "lon": 19.9969932
+          },
+          {
+            "lat": 50.0750738,
+            "lon": 19.9969942
+          },
+          {
+            "lat": 50.0746817,
+            "lon": 19.9970453
+          },
+          {
+            "lat": 50.0746501,
+            "lon": 19.9970495
+          },
+          {
+            "lat": 50.0746322,
+            "lon": 19.9970519
+          },
+          {
+            "lat": 50.0746198,
+            "lon": 19.9968243
+          },
+          {
+            "lat": 50.07464,
+            "lon": 19.9968216
+          },
+          {
+            "lat": 50.0746693,
+            "lon": 19.9968177
+          },
+          {
+            "lat": 50.0750089,
+            "lon": 19.9967728
+          },
+          {
+            "lat": 50.0751098,
+            "lon": 19.9967594
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "name": "Budynek C",
+      "code": "C",
+      "floors": [
+        {
+          "id": "c-f0",
+          "number": 0,
+          "name": "Parter (Aula C)",
+          "image_name": "building_c_f0.png",
+          "width_px": 335,
+          "height_px": 813,
+          "width_meters": 24.0,
+          "height_meters": 58.0,
+          "stairs": [
+            {
+              "id": "c-f0-stairs",
+              "x": 0.65,
+              "y": 0.08,
+              "connects_to_floor": "c-f1"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "AulaC-parter",
+              "name": "Aula C",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.35
+            },
+            {
+              "id": "C01",
+              "name": "C01",
+              "type": "classroom",
+              "x": 0.4,
+              "y": 0.68
+            }
+          ],
+          "facilities": [
+            {
+              "id": "c-f0-wc-disabled",
+              "type": "wc",
+              "label": "WC (niepełnosprawni)",
+              "x": 0.4,
+              "y": 0.1
+            },
+            {
+              "id": "c-f0-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.65,
+              "y": 0.1
+            }
+          ]
+        },
+        {
+          "id": "c-f1",
+          "number": 1,
+          "name": "Piętro I (łącznik)",
+          "image_name": "building_c_f1.png",
+          "width_px": 286,
+          "height_px": 816,
+          "width_meters": 20.0,
+          "height_meters": 58.0,
+          "stairs": [
+            {
+              "id": "c-f1-stairs",
+              "x": 0.6,
+              "y": 0.08,
+              "connects_to_floor": "c-f2"
+            }
+          ],
+          "connector": {
+            "direction": "east",
+            "connects_to_building": "b",
+            "connects_to_floor": "b-f1"
+          },
+          "rooms": [
+            {
+              "id": "AulaC-p1",
+              "name": "Aula C (balkon)",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.28
+            },
+            {
+              "id": "C101a",
+              "name": "C101a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.5
+            },
+            {
+              "id": "C101b",
+              "name": "C101b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.55
+            },
+            {
+              "id": "C102",
+              "name": "C102",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.5
+            },
+            {
+              "id": "C102a",
+              "name": "C102a",
+              "type": "office",
+              "x": 0.72,
+              "y": 0.55
+            },
+            {
+              "id": "C103a",
+              "name": "C103a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.62
+            },
+            {
+              "id": "C103b",
+              "name": "C103b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.66
+            },
+            {
+              "id": "C104",
+              "name": "C104",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.64
+            },
+            {
+              "id": "C105a",
+              "name": "C105a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.72
+            },
+            {
+              "id": "C105b",
+              "name": "C105b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.76
+            },
+            {
+              "id": "C106",
+              "name": "C106",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.78
+            },
+            {
+              "id": "C107",
+              "name": "C107",
+              "type": "office",
+              "x": 0.35,
+              "y": 0.86
+            }
+          ],
+          "facilities": []
+        },
+        {
+          "id": "c-f2",
+          "number": 2,
+          "name": "Piętro II",
+          "image_name": "building_c_f2.png",
+          "width_px": 287,
+          "height_px": 813,
+          "width_meters": 20.0,
+          "height_meters": 58.0,
+          "rooms": [
+            {
+              "id": "C201",
+              "name": "C201",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.04
+            },
+            {
+              "id": "C202",
+              "name": "C202",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.14
+            },
+            {
+              "id": "C203",
+              "name": "C203",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.14
+            },
+            {
+              "id": "C204",
+              "name": "C204",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.24
+            },
+            {
+              "id": "C205a",
+              "name": "C205a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.26
+            },
+            {
+              "id": "C205b",
+              "name": "C205b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.24
+            },
+            {
+              "id": "C206",
+              "name": "C206",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.34
+            },
+            {
+              "id": "C207a",
+              "name": "C207a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.34
+            },
+            {
+              "id": "C207b",
+              "name": "C207b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.32
+            },
+            {
+              "id": "C208",
+              "name": "C208",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.44
+            },
+            {
+              "id": "C209a",
+              "name": "C209a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.42
+            },
+            {
+              "id": "C209b",
+              "name": "C209b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.4
+            },
+            {
+              "id": "C210a",
+              "name": "C210a",
+              "type": "office",
+              "x": 0.72,
+              "y": 0.52
+            },
+            {
+              "id": "C210b",
+              "name": "C210b",
+              "type": "office",
+              "x": 0.72,
+              "y": 0.55
+            },
+            {
+              "id": "C211a",
+              "name": "C211a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.52
+            },
+            {
+              "id": "C211b",
+              "name": "C211b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.5
+            },
+            {
+              "id": "C212",
+              "name": "C212",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.64
+            },
+            {
+              "id": "C213",
+              "name": "C213",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.62
+            },
+            {
+              "id": "C214",
+              "name": "C214",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.72
+            },
+            {
+              "id": "C215",
+              "name": "C215",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.86
+            },
+            {
+              "id": "C216",
+              "name": "C216",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.9
+            }
+          ],
+          "facilities": [
+            {
+              "id": "c-f2-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.25,
+              "y": 0.06
+            }
+          ]
+        }
+      ],
+      "osm": {
+        "osm_way_id": 158296961,
+        "osm_name": "Bud. C",
+        "building_tag": "university",
+        "levels": 3,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0748436,
+          "lon": 19.9964024
+        },
+        "bounds": {
+          "min_lat": 50.0745926,
+          "min_lon": 19.996259,
+          "max_lat": 50.0750946,
+          "max_lon": 19.9965459
+        },
+        "polygon": [
+          {
+            "lat": 50.0746421,
+            "lon": 19.9963173
+          },
+          {
+            "lat": 50.0749816,
+            "lon": 19.9962723
+          },
+          {
+            "lat": 50.0750825,
+            "lon": 19.996259
+          },
+          {
+            "lat": 50.0750946,
+            "lon": 19.996481
+          },
+          {
+            "lat": 50.0749937,
+            "lon": 19.9964944
+          },
+          {
+            "lat": 50.074884,
+            "lon": 19.9965089
+          },
+          {
+            "lat": 50.0746542,
+            "lon": 19.9965393
+          },
+          {
+            "lat": 50.0746261,
+            "lon": 19.996543
+          },
+          {
+            "lat": 50.0746047,
+            "lon": 19.9965459
+          },
+          {
+            "lat": 50.0745926,
+            "lon": 19.9963238
+          },
+          {
+            "lat": 50.0746135,
+            "lon": 19.996321
+          },
+          {
+            "lat": 50.0746421,
+            "lon": 19.9963173
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "name": "Budynek D",
+      "code": "D",
+      "floors": [
+        {
+          "id": "d-f0",
+          "number": 0,
+          "name": "Parter",
+          "image_name": "building_d_f0.png",
+          "width_px": 374,
+          "height_px": 822,
+          "width_meters": 27.0,
+          "height_meters": 59.0,
+          "stairs": [
+            {
+              "id": "d-f0-stairs",
+              "x": 0.55,
+              "y": 0.06,
+              "connects_to_floor": "d-f1"
+            }
+          ],
+          "entrances": [
+            {
+              "id": "d-f0-entrance-main",
+              "x": 0.15,
+              "y": 0.04,
+              "label": "Wejście główne"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "D01",
+              "name": "D01",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.14
+            },
+            {
+              "id": "D02a",
+              "name": "D02a",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.1
+            },
+            {
+              "id": "D02b",
+              "name": "D02b",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.2
+            },
+            {
+              "id": "D03",
+              "name": "D03",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.24
+            },
+            {
+              "id": "D04",
+              "name": "D04",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.32
+            },
+            {
+              "id": "D05",
+              "name": "D05",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.34
+            },
+            {
+              "id": "D05a",
+              "name": "D05a",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.38
+            },
+            {
+              "id": "D06",
+              "name": "D06",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.46
+            },
+            {
+              "id": "D07",
+              "name": "D07",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.48
+            },
+            {
+              "id": "D08",
+              "name": "D08",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.6
+            },
+            {
+              "id": "D09",
+              "name": "D09",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.6
+            },
+            {
+              "id": "D10",
+              "name": "D10",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.76
+            },
+            {
+              "id": "D11",
+              "name": "D11",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.72
+            },
+            {
+              "id": "D12",
+              "name": "D12",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.86
+            },
+            {
+              "id": "D12a",
+              "name": "D12a",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.82
+            }
+          ],
+          "facilities": [
+            {
+              "id": "d-f0-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.35,
+              "y": 0.06
+            }
+          ]
+        },
+        {
+          "id": "d-f1",
+          "number": 1,
+          "name": "Piętro I (łącznik)",
+          "image_name": "building_d_f1.png",
+          "width_px": 297,
+          "height_px": 823,
+          "width_meters": 21.0,
+          "height_meters": 59.0,
+          "stairs": [
+            {
+              "id": "d-f1-stairs",
+              "x": 0.55,
+              "y": 0.08,
+              "connects_to_floor": "d-f2"
+            }
+          ],
+          "connector": {
+            "direction": "south",
+            "connects_to_building": "j",
+            "connects_to_floor": "j-f1"
+          },
+          "rooms": [
+            {
+              "id": "D101a",
+              "name": "D101a",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.12
+            },
+            {
+              "id": "D101b",
+              "name": "D101b",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.16
+            },
+            {
+              "id": "D102",
+              "name": "D102",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.12
+            },
+            {
+              "id": "D103",
+              "name": "D103",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.24
+            },
+            {
+              "id": "D104",
+              "name": "D104",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.24
+            },
+            {
+              "id": "D105a",
+              "name": "D105a",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.32
+            },
+            {
+              "id": "D105b",
+              "name": "D105b",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.36
+            },
+            {
+              "id": "D106",
+              "name": "D106",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.36
+            },
+            {
+              "id": "D107a",
+              "name": "D107a",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.44
+            },
+            {
+              "id": "D107b",
+              "name": "D107b",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.48
+            },
+            {
+              "id": "D108",
+              "name": "D108",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.48
+            },
+            {
+              "id": "D109a",
+              "name": "D109a",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.56
+            },
+            {
+              "id": "D109b",
+              "name": "D109b",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.6
+            },
+            {
+              "id": "D110",
+              "name": "D110",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.58
+            },
+            {
+              "id": "D111",
+              "name": "D111",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.68
+            },
+            {
+              "id": "D112",
+              "name": "D112",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.72
+            },
+            {
+              "id": "D113a",
+              "name": "D113a",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.82
+            },
+            {
+              "id": "D113b",
+              "name": "D113b",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.86
+            }
+          ],
+          "facilities": [
+            {
+              "id": "d-f1-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.3,
+              "y": 0.06
+            }
+          ]
+        },
+        {
+          "id": "d-f2",
+          "number": 2,
+          "name": "Piętro II",
+          "image_name": "building_d_f2.png",
+          "width_px": 286,
+          "height_px": 824,
+          "width_meters": 20.0,
+          "height_meters": 59.0,
+          "rooms": [
+            {
+              "id": "D201",
+              "name": "D201",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.04
+            },
+            {
+              "id": "D202",
+              "name": "D202",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.14
+            },
+            {
+              "id": "D203",
+              "name": "D203",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.14
+            },
+            {
+              "id": "D204",
+              "name": "D204",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.24
+            },
+            {
+              "id": "D205",
+              "name": "D205",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.24
+            },
+            {
+              "id": "D206",
+              "name": "D206",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.34
+            },
+            {
+              "id": "D207",
+              "name": "D207",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.34
+            },
+            {
+              "id": "D208",
+              "name": "D208",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.44
+            },
+            {
+              "id": "D209",
+              "name": "D209",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.44
+            },
+            {
+              "id": "D210",
+              "name": "D210",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.56
+            },
+            {
+              "id": "D211",
+              "name": "D211",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.54
+            },
+            {
+              "id": "D212",
+              "name": "D212",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.68
+            },
+            {
+              "id": "D213",
+              "name": "D213",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.68
+            },
+            {
+              "id": "D214",
+              "name": "D214",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.78
+            },
+            {
+              "id": "D215",
+              "name": "D215",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.9
+            },
+            {
+              "id": "D216",
+              "name": "D216",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.9
+            }
+          ],
+          "facilities": [
+            {
+              "id": "d-f2-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.3,
+              "y": 0.06
+            }
+          ]
+        }
+      ],
+      "osm": {
+        "osm_way_id": 158296959,
+        "osm_name": "Bud. D",
+        "building_tag": "university",
+        "levels": 3,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0748157,
+          "lon": 19.9958919
+        },
+        "bounds": {
+          "min_lat": 50.0745647,
+          "min_lon": 19.9957485,
+          "max_lat": 50.0750668,
+          "max_lon": 19.9960353
+        },
+        "polygon": [
+          {
+            "lat": 50.0746142,
+            "lon": 19.9958068
+          },
+          {
+            "lat": 50.0750154,
+            "lon": 19.9957537
+          },
+          {
+            "lat": 50.0750547,
+            "lon": 19.9957485
+          },
+          {
+            "lat": 50.0750668,
+            "lon": 19.9959705
+          },
+          {
+            "lat": 50.0749659,
+            "lon": 19.9959838
+          },
+          {
+            "lat": 50.0746263,
+            "lon": 19.9960288
+          },
+          {
+            "lat": 50.0745999,
+            "lon": 19.9960323
+          },
+          {
+            "lat": 50.0745768,
+            "lon": 19.9960353
+          },
+          {
+            "lat": 50.0745647,
+            "lon": 19.9958133
+          },
+          {
+            "lat": 50.0745894,
+            "lon": 19.9958101
+          },
+          {
+            "lat": 50.0746142,
+            "lon": 19.9958068
+          }
+        ]
+      }
+    },
+    {
+      "id": "e",
+      "name": "Budynek E (Hala Laboratoryjna)",
+      "code": "E",
+      "floors": [
+        {
+          "id": "e-f0",
+          "number": 0,
+          "name": "Parter",
+          "image_name": "building_e_f0.png",
+          "width_px": 1467,
+          "height_px": 825,
+          "width_meters": 95.0,
+          "height_meters": 55.0,
+          "rooms": [
+            {
+              "id": "E01",
+              "name": "E01",
+              "type": "classroom",
+              "x": 0.13,
+              "y": 0.15
+            },
+            {
+              "id": "E02",
+              "name": "E02",
+              "type": "classroom",
+              "x": 0.04,
+              "y": 0.15
+            },
+            {
+              "id": "E03",
+              "name": "E03",
+              "type": "classroom",
+              "x": 0.13,
+              "y": 0.4
+            },
+            {
+              "id": "E03a",
+              "name": "E03a",
+              "type": "office",
+              "x": 0.04,
+              "y": 0.4
+            },
+            {
+              "id": "E04",
+              "name": "E04",
+              "type": "classroom",
+              "x": 0.13,
+              "y": 0.65
+            },
+            {
+              "id": "E04B",
+              "name": "E04B",
+              "type": "office",
+              "x": 0.03,
+              "y": 0.68
+            },
+            {
+              "id": "E04C",
+              "name": "E04C",
+              "type": "office",
+              "x": 0.13,
+              "y": 0.78
+            },
+            {
+              "id": "E06",
+              "name": "E06",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.68
+            },
+            {
+              "id": "E06a",
+              "name": "E06a",
+              "type": "office",
+              "x": 0.36,
+              "y": 0.68
+            },
+            {
+              "id": "E07",
+              "name": "E07",
+              "type": "office",
+              "x": 0.55,
+              "y": 0.1
+            },
+            {
+              "id": "E07a",
+              "name": "E07a",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.15
+            },
+            {
+              "id": "E07b",
+              "name": "E07b",
+              "type": "office",
+              "x": 0.55,
+              "y": 0.5
+            },
+            {
+              "id": "E07c",
+              "name": "E07c",
+              "type": "office",
+              "x": 0.44,
+              "y": 0.28
+            },
+            {
+              "id": "E07d",
+              "name": "E07d",
+              "type": "office",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "id": "E08",
+              "name": "E08",
+              "type": "classroom",
+              "x": 0.68,
+              "y": 0.15
+            },
+            {
+              "id": "E09",
+              "name": "E09",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.48
+            },
+            {
+              "id": "E09a",
+              "name": "E09a",
+              "type": "office",
+              "x": 0.62,
+              "y": 0.72
+            },
+            {
+              "id": "E09b",
+              "name": "E09b",
+              "type": "office",
+              "x": 0.68,
+              "y": 0.72
+            },
+            {
+              "id": "E09c",
+              "name": "E09c",
+              "type": "office",
+              "x": 0.74,
+              "y": 0.72
+            },
+            {
+              "id": "E10",
+              "name": "E10",
+              "type": "classroom",
+              "x": 0.88,
+              "y": 0.15
+            },
+            {
+              "id": "E11",
+              "name": "E11",
+              "type": "classroom",
+              "x": 0.88,
+              "y": 0.38
+            },
+            {
+              "id": "E12",
+              "name": "E12",
+              "type": "classroom",
+              "x": 0.88,
+              "y": 0.68
+            },
+            {
+              "id": "E12a",
+              "name": "E12a",
+              "type": "office",
+              "x": 0.88,
+              "y": 0.52
+            },
+            {
+              "id": "E14",
+              "name": "E14",
+              "type": "office",
+              "x": 0.68,
+              "y": 0.92
+            },
+            {
+              "id": "E14a",
+              "name": "E14a",
+              "type": "office",
+              "x": 0.62,
+              "y": 0.92
+            },
+            {
+              "id": "E15",
+              "name": "E15",
+              "type": "office",
+              "x": 0.57,
+              "y": 0.72
+            },
+            {
+              "id": "E91",
+              "name": "E91",
+              "type": "classroom",
+              "x": 0.26,
+              "y": 0.78
+            },
+            {
+              "id": "E92",
+              "name": "E92",
+              "type": "classroom",
+              "x": 0.26,
+              "y": 0.65
+            },
+            {
+              "id": "E93",
+              "name": "E93",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.4
+            },
+            {
+              "id": "E93a",
+              "name": "E93a",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.15
+            }
+          ],
+          "facilities": [
+            {
+              "id": "e-f0-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.56,
+              "y": 0.9
+            }
+          ]
+        }
+      ],
+      "osm": {
+        "osm_way_id": 463736819,
+        "osm_name": "Hala lab. E",
+        "building_tag": "university",
+        "levels": 2,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0752553,
+          "lon": 19.9963305
+        },
+        "bounds": {
+          "min_lat": 50.075053,
+          "min_lon": 19.995674,
+          "max_lat": 50.0754576,
+          "max_lon": 19.996987
+        },
+        "polygon": [
+          {
+            "lat": 50.0753885,
+            "lon": 19.995674
+          },
+          {
+            "lat": 50.075053,
+            "lon": 19.9957184
+          },
+          {
+            "lat": 50.0750547,
+            "lon": 19.9957485
+          },
+          {
+            "lat": 50.0750668,
+            "lon": 19.9959705
+          },
+          {
+            "lat": 50.0750825,
+            "lon": 19.996259
+          },
+          {
+            "lat": 50.0750946,
+            "lon": 19.996481
+          },
+          {
+            "lat": 50.0751098,
+            "lon": 19.9967594
+          },
+          {
+            "lat": 50.0751222,
+            "lon": 19.996987
+          },
+          {
+            "lat": 50.0754576,
+            "lon": 19.9969426
+          },
+          {
+            "lat": 50.0753885,
+            "lon": 19.995674
+          }
+        ]
+      }
+    },
+    {
+      "id": "g",
+      "name": "Budynek G",
+      "code": "G",
+      "floors": [
+        {
+          "id": "g-f0",
+          "number": 0,
+          "name": "Parter",
+          "image_name": "building_g_f0.png",
+          "width_px": 719,
+          "height_px": 810,
+          "width_meters": 50.0,
+          "height_meters": 56.0,
+          "stairs": [
+            {
+              "id": "g-f0-stairs",
+              "x": 0.8,
+              "y": 0.1,
+              "connects_to_floor": "g-f1"
+            }
+          ],
+          "entrances": [
+            {
+              "id": "g-f0-entrance-main",
+              "x": 0.85,
+              "y": 0.3,
+              "label": "Wejście główne"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "G18",
+              "name": "G18",
+              "type": "classroom",
+              "x": 0.42,
+              "y": 0.22
+            },
+            {
+              "id": "G19",
+              "name": "G19",
+              "type": "classroom",
+              "x": 0.1,
+              "y": 0.46
+            },
+            {
+              "id": "G23",
+              "name": "G23",
+              "type": "classroom",
+              "x": 0.42,
+              "y": 0.68
+            },
+            {
+              "id": "G25",
+              "name": "G25",
+              "type": "classroom",
+              "x": 0.8,
+              "y": 0.46
+            }
+          ],
+          "facilities": [
+            {
+              "id": "g-f0-wc-women",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.3,
+              "y": 0.46
+            },
+            {
+              "id": "g-f0-wc-men",
+              "type": "wc",
+              "label": "WC męski",
+              "x": 0.4,
+              "y": 0.46
+            },
+            {
+              "id": "g-f0-wc-disabled",
+              "type": "wc",
+              "label": "WC (niepełnosprawni)",
+              "x": 0.5,
+              "y": 0.46
+            }
+          ]
+        },
+        {
+          "id": "g-f1",
+          "number": 1,
+          "name": "Piętro I",
+          "image_name": "building_g_f1.png",
+          "width_px": 474,
+          "height_px": 829,
+          "width_meters": 34.0,
+          "height_meters": 59.0,
+          "rooms": [
+            {
+              "id": "G102",
+              "name": "G102",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.86
+            },
+            {
+              "id": "G103",
+              "name": "G103",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.8
+            },
+            {
+              "id": "G104",
+              "name": "G104",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.76
+            },
+            {
+              "id": "G105",
+              "name": "G105",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.72
+            },
+            {
+              "id": "G106",
+              "name": "G106",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.68
+            },
+            {
+              "id": "G107",
+              "name": "G107",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.62
+            },
+            {
+              "id": "G108",
+              "name": "G108",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.56
+            },
+            {
+              "id": "G109",
+              "name": "G109",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.48
+            },
+            {
+              "id": "G110",
+              "name": "G110",
+              "type": "classroom",
+              "x": 0.45,
+              "y": 0.62
+            },
+            {
+              "id": "G112",
+              "name": "G112",
+              "type": "office",
+              "x": 0.6,
+              "y": 0.62
+            },
+            {
+              "id": "G116",
+              "name": "G116",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.56
+            },
+            {
+              "id": "G117",
+              "name": "G117",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.68
+            },
+            {
+              "id": "G118",
+              "name": "G118",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.74
+            },
+            {
+              "id": "G119",
+              "name": "G119",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.8
+            },
+            {
+              "id": "G120",
+              "name": "G120",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.9
+            },
+            {
+              "id": "G121",
+              "name": "G121",
+              "type": "classroom",
+              "x": 0.6,
+              "y": 0.9
+            },
+            {
+              "id": "G122",
+              "name": "G122",
+              "type": "classroom",
+              "x": 0.42,
+              "y": 0.9
+            },
+            {
+              "id": "G123",
+              "name": "G123",
+              "type": "office",
+              "x": 0.28,
+              "y": 0.9
+            },
+            {
+              "id": "G124",
+              "name": "G124",
+              "type": "office",
+              "x": 0.1,
+              "y": 0.9
+            },
+            {
+              "id": "G125",
+              "name": "G125",
+              "type": "office",
+              "x": 0.35,
+              "y": 0.78
+            },
+            {
+              "id": "G127",
+              "name": "G127",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.48
+            },
+            {
+              "id": "G131",
+              "name": "G131",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.42
+            },
+            {
+              "id": "G132",
+              "name": "G132",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.36
+            },
+            {
+              "id": "G133",
+              "name": "G133",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.32
+            },
+            {
+              "id": "G134",
+              "name": "G134",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.28
+            },
+            {
+              "id": "G135",
+              "name": "G135",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.24
+            },
+            {
+              "id": "G136",
+              "name": "G136",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.2
+            },
+            {
+              "id": "G137",
+              "name": "G137",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.14
+            },
+            {
+              "id": "G139",
+              "name": "G139",
+              "type": "office",
+              "x": 0.35,
+              "y": 0.26
+            },
+            {
+              "id": "G140",
+              "name": "G140",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.22
+            },
+            {
+              "id": "G140a",
+              "name": "G140a",
+              "type": "office",
+              "x": 0.35,
+              "y": 0.22
+            },
+            {
+              "id": "G140c",
+              "name": "G140c",
+              "type": "office",
+              "x": 0.35,
+              "y": 0.16
+            },
+            {
+              "id": "G140d",
+              "name": "G140d",
+              "type": "office",
+              "x": 0.42,
+              "y": 0.14
+            },
+            {
+              "id": "G150",
+              "name": "G150",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.34
+            },
+            {
+              "id": "G151",
+              "name": "G151",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.3
+            },
+            {
+              "id": "G152",
+              "name": "G152",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.26
+            },
+            {
+              "id": "G153",
+              "name": "G153",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.22
+            },
+            {
+              "id": "G154",
+              "name": "G154",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.18
+            },
+            {
+              "id": "G155",
+              "name": "G155",
+              "type": "office",
+              "x": 0.85,
+              "y": 0.12
+            },
+            {
+              "id": "G159",
+              "name": "G159",
+              "type": "office",
+              "x": 0.72,
+              "y": 0.14
+            },
+            {
+              "id": "G160",
+              "name": "G160",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.06
+            }
+          ],
+          "facilities": [
+            {
+              "id": "g-f1-wc-upper",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.28,
+              "y": 0.18
+            },
+            {
+              "id": "g-f1-wc-lower",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.85,
+              "y": 0.48
+            }
+          ]
+        }
+      ],
+      "osm": {
+        "osm_way_id": 463736821,
+        "osm_name": "Bud. G",
+        "building_tag": "university",
+        "levels": 2,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0759821,
+          "lon": 19.9944533
+        },
+        "bounds": {
+          "min_lat": 50.0756646,
+          "min_lon": 19.9941577,
+          "max_lat": 50.0762996,
+          "max_lon": 19.9947489
+        },
+        "polygon": [
+          {
+            "lat": 50.0762719,
+            "lon": 19.9941577
+          },
+          {
+            "lat": 50.0756646,
+            "lon": 19.9942378
+          },
+          {
+            "lat": 50.0756923,
+            "lon": 19.9947489
+          },
+          {
+            "lat": 50.0757717,
+            "lon": 19.9947384
+          },
+          {
+            "lat": 50.0760391,
+            "lon": 19.9947032
+          },
+          {
+            "lat": 50.0761011,
+            "lon": 19.994695
+          },
+          {
+            "lat": 50.0762996,
+            "lon": 19.9946688
+          },
+          {
+            "lat": 50.0762719,
+            "lon": 19.9941577
+          }
+        ]
+      }
+    },
+    {
+      "id": "j",
+      "name": "Budynek J",
+      "code": "J",
+      "floors": [
+        {
+          "id": "j-f0",
+          "number": 0,
+          "name": "Parter",
+          "image_name": "building_j_f0.png",
+          "width_px": 700,
+          "height_px": 836,
+          "width_meters": 50.0,
+          "height_meters": 60.0,
+          "stairs": [
+            {
+              "id": "j-f0-stairs",
+              "x": 0.28,
+              "y": 0.06,
+              "connects_to_floor": "j-f1"
+            }
+          ],
+          "entrances": [
+            {
+              "id": "j-f0-entrance-main",
+              "x": 0.08,
+              "y": 0.04,
+              "label": "Wejście główne"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "J29",
+              "name": "J29",
+              "type": "classroom",
+              "x": 0.3,
+              "y": 0.16
+            },
+            {
+              "id": "J37",
+              "name": "J37",
+              "type": "classroom",
+              "x": 0.6,
+              "y": 0.1
+            },
+            {
+              "id": "J-RS",
+              "name": "J-RS",
+              "type": "other",
+              "x": 0.8,
+              "y": 0.1
+            },
+            {
+              "id": "J-T1",
+              "name": "J-T1",
+              "type": "other",
+              "x": 0.72,
+              "y": 0.14
+            },
+            {
+              "id": "J-T2",
+              "name": "J-T2",
+              "type": "other",
+              "x": 0.8,
+              "y": 0.14
+            },
+            {
+              "id": "ID:8",
+              "name": "ID:8",
+              "type": "classroom",
+              "x": 0.35,
+              "y": 0.3
+            },
+            {
+              "id": "ID:9",
+              "name": "ID:9",
+              "type": "classroom",
+              "x": 0.35,
+              "y": 0.42
+            },
+            {
+              "id": "ID:10",
+              "name": "ID:10",
+              "type": "classroom",
+              "x": 0.35,
+              "y": 0.52
+            },
+            {
+              "id": "ID:11",
+              "name": "ID:11",
+              "type": "classroom",
+              "x": 0.35,
+              "y": 0.62
+            },
+            {
+              "id": "ID:12",
+              "name": "ID:12",
+              "type": "classroom",
+              "x": 0.35,
+              "y": 0.74
+            },
+            {
+              "id": "ID:13",
+              "name": "ID:13",
+              "type": "classroom",
+              "x": 0.15,
+              "y": 0.86
+            },
+            {
+              "id": "ID:14",
+              "name": "ID:14",
+              "type": "office",
+              "x": 0.3,
+              "y": 0.9
+            },
+            {
+              "id": "ID:15",
+              "name": "ID:15",
+              "type": "office",
+              "x": 0.45,
+              "y": 0.9
+            }
+          ],
+          "facilities": [
+            {
+              "id": "j-f0-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.15,
+              "y": 0.06
+            }
+          ]
+        },
+        {
+          "id": "j-f1",
+          "number": 1,
+          "name": "Piętro I (łącznik)",
+          "image_name": "building_j_f1.png",
+          "width_px": 653,
+          "height_px": 860,
+          "width_meters": 47.0,
+          "height_meters": 62.0,
+          "stairs": [
+            {
+              "id": "j-f1-stairs",
+              "x": 0.28,
+              "y": 0.08,
+              "connects_to_floor": "j-f2"
+            }
+          ],
+          "connector": {
+            "direction": "north",
+            "connects_to_building": "d",
+            "connects_to_floor": "d-f1"
+          },
+          "rooms": [
+            {
+              "id": "J101",
+              "name": "J101",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.14
+            },
+            {
+              "id": "J101a",
+              "name": "J101a",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.18
+            },
+            {
+              "id": "J102",
+              "name": "J102",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.26
+            },
+            {
+              "id": "J102.1",
+              "name": "J102.1",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.34
+            },
+            {
+              "id": "J103.1",
+              "name": "J103.1",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.52
+            },
+            {
+              "id": "J103.2a",
+              "name": "J103.2a",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.46
+            },
+            {
+              "id": "J103.2b",
+              "name": "J103.2b",
+              "type": "office",
+              "x": 0.08,
+              "y": 0.42
+            },
+            {
+              "id": "J104",
+              "name": "J104",
+              "type": "classroom",
+              "x": 0.15,
+              "y": 0.9
+            },
+            {
+              "id": "J104.1",
+              "name": "J104.1",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.8
+            },
+            {
+              "id": "J104.2",
+              "name": "J104.2",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.74
+            },
+            {
+              "id": "J105",
+              "name": "J105",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.9
+            },
+            {
+              "id": "J106",
+              "name": "J106",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.68
+            },
+            {
+              "id": "J107.1",
+              "name": "J107.1",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.42
+            },
+            {
+              "id": "J107.2",
+              "name": "J107.2",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.52
+            },
+            {
+              "id": "J108.1",
+              "name": "J108.1",
+              "type": "classroom",
+              "x": 0.42,
+              "y": 0.14
+            },
+            {
+              "id": "J108.2",
+              "name": "J108.2",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.26
+            },
+            {
+              "id": "J113",
+              "name": "J113",
+              "type": "classroom",
+              "x": 0.72,
+              "y": 0.12
+            }
+          ],
+          "facilities": [
+            {
+              "id": "j-f1-wc",
+              "type": "wc",
+              "label": "WC damski",
+              "x": 0.08,
+              "y": 0.04
+            }
+          ]
+        },
+        {
+          "id": "j-f2",
+          "number": 2,
+          "name": "Piętro II",
+          "image_name": "building_j_f2.png",
+          "width_px": 277,
+          "height_px": 820,
+          "width_meters": 20.0,
+          "height_meters": 59.0,
+          "rooms": [
+            {
+              "id": "J201",
+              "name": "J201",
+              "type": "office",
+              "x": 0.2,
+              "y": 0.1
+            },
+            {
+              "id": "J201a",
+              "name": "J201a",
+              "type": "office",
+              "x": 0.2,
+              "y": 0.14
+            },
+            {
+              "id": "J202",
+              "name": "J202",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.24
+            },
+            {
+              "id": "J204.1",
+              "name": "J204.1",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.38
+            },
+            {
+              "id": "J204.2",
+              "name": "J204.2",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.44
+            },
+            {
+              "id": "J205",
+              "name": "J205",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.56
+            },
+            {
+              "id": "J206",
+              "name": "J206",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.68
+            },
+            {
+              "id": "J207.1",
+              "name": "J207.1",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.9
+            },
+            {
+              "id": "J208",
+              "name": "J208",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.68
+            },
+            {
+              "id": "J209",
+              "name": "J209",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.6
+            },
+            {
+              "id": "J210",
+              "name": "J210",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.5
+            },
+            {
+              "id": "J211",
+              "name": "J211",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.36
+            },
+            {
+              "id": "J212.1",
+              "name": "J212.1",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.22
+            },
+            {
+              "id": "J212.2",
+              "name": "J212.2",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.14
+            },
+            {
+              "id": "J213",
+              "name": "J213",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.04
+            }
+          ],
+          "facilities": [
+            {
+              "id": "j-f2-wc",
+              "type": "wc",
+              "label": "WC męski",
+              "x": 0.15,
+              "y": 0.04
+            }
+          ]
+        }
+      ],
+      "osm": {
+        "osm_way_id": 158296962,
+        "osm_name": "Bud. J",
+        "building_tag": "university",
+        "levels": 3,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0757895,
+          "lon": 19.9952626
+        },
+        "bounds": {
+          "min_lat": 50.0755662,
+          "min_lon": 19.9951268,
+          "max_lat": 50.0760128,
+          "max_lon": 19.9953984
+        },
+        "polygon": [
+          {
+            "lat": 50.0755778,
+            "lon": 19.9953984
+          },
+          {
+            "lat": 50.075572,
+            "lon": 19.9952914
+          },
+          {
+            "lat": 50.0755662,
+            "lon": 19.9951844
+          },
+          {
+            "lat": 50.0756953,
+            "lon": 19.9951673
+          },
+          {
+            "lat": 50.0758669,
+            "lon": 19.9951446
+          },
+          {
+            "lat": 50.0759204,
+            "lon": 19.9951375
+          },
+          {
+            "lat": 50.0759699,
+            "lon": 19.9951309
+          },
+          {
+            "lat": 50.0760011,
+            "lon": 19.9951268
+          },
+          {
+            "lat": 50.0760128,
+            "lon": 19.9953408
+          },
+          {
+            "lat": 50.0759107,
+            "lon": 19.9953544
+          },
+          {
+            "lat": 50.0758806,
+            "lon": 19.9953584
+          },
+          {
+            "lat": 50.0755778,
+            "lon": 19.9953984
+          }
+        ]
+      }
+    },
+    {
+      "id": "k",
+      "name": "Budynek K",
+      "code": "K",
+      "floors": [
+        {
+          "id": "k-f0",
+          "number": 0,
+          "name": "Parter",
+          "image_name": "building_k_f0.png",
+          "width_px": 652,
+          "height_px": 865,
+          "width_meters": 46.0,
+          "height_meters": 62.0,
+          "stairs": [
+            {
+              "id": "k-f0-stairs",
+              "x": 0.22,
+              "y": 0.08,
+              "connects_to_floor": "k-f1"
+            }
+          ],
+          "entrances": [
+            {
+              "id": "k-f0-entrance-main",
+              "x": 0.42,
+              "y": 0.96,
+              "label": "Wejście główne"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "1/21",
+              "name": "1/21",
+              "type": "classroom",
+              "x": 0.8,
+              "y": 0.06
+            },
+            {
+              "id": "1/23",
+              "name": "1/23",
+              "type": "classroom",
+              "x": 0.62,
+              "y": 0.06
+            },
+            {
+              "id": "1/24",
+              "name": "1/24",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.06
+            },
+            {
+              "id": "1/37a",
+              "name": "1/37a",
+              "type": "classroom",
+              "x": 0.42,
+              "y": 0.14
+            },
+            {
+              "id": "1/38a",
+              "name": "1/38a",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.14
+            },
+            {
+              "id": "K37",
+              "name": "K37",
+              "type": "classroom",
+              "x": 0.42,
+              "y": 0.22
+            },
+            {
+              "id": "K38",
+              "name": "K38",
+              "type": "office",
+              "x": 0.15,
+              "y": 0.22
+            },
+            {
+              "id": "ID:9-K",
+              "name": "ID:9",
+              "type": "classroom",
+              "x": 0.38,
+              "y": 0.38
+            },
+            {
+              "id": "ID:10-K",
+              "name": "ID:10",
+              "type": "classroom",
+              "x": 0.38,
+              "y": 0.52
+            },
+            {
+              "id": "ID:11-K",
+              "name": "ID:11",
+              "type": "classroom",
+              "x": 0.38,
+              "y": 0.64
+            },
+            {
+              "id": "K42",
+              "name": "K42",
+              "type": "office",
+              "x": 0.42,
+              "y": 0.78
+            },
+            {
+              "id": "M41",
+              "name": "M41",
+              "type": "other",
+              "x": 0.15,
+              "y": 0.86
+            }
+          ],
+          "facilities": [
+            {
+              "id": "k-f0-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.12,
+              "y": 0.06
+            }
+          ]
+        },
+        {
+          "id": "k-f1",
+          "number": 1,
+          "name": "Piętro I (łącznik)",
+          "image_name": "building_k_f1.png",
+          "width_px": 650,
+          "height_px": 906,
+          "width_meters": 46.0,
+          "height_meters": 65.0,
+          "stairs": [
+            {
+              "id": "k-f1-stairs",
+              "x": 0.22,
+              "y": 0.08,
+              "connects_to_floor": "k-f2"
+            }
+          ],
+          "connector": {
+            "direction": "north",
+            "connects_to_building": "j",
+            "connects_to_floor": "j-f1"
+          },
+          "rooms": [
+            {
+              "id": "K111",
+              "name": "K111",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.2
+            },
+            {
+              "id": "K112",
+              "name": "K112",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.28
+            },
+            {
+              "id": "K113",
+              "name": "K113",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.36
+            },
+            {
+              "id": "K114",
+              "name": "K114",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.44
+            },
+            {
+              "id": "K114a",
+              "name": "K114a",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.52
+            },
+            {
+              "id": "K115",
+              "name": "K115",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.6
+            },
+            {
+              "id": "K115a",
+              "name": "K115a",
+              "type": "office",
+              "x": 0.12,
+              "y": 0.72
+            },
+            {
+              "id": "K116",
+              "name": "K116",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.8
+            },
+            {
+              "id": "K117",
+              "name": "K117",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.6
+            },
+            {
+              "id": "K118",
+              "name": "K118",
+              "type": "classroom",
+              "x": 0.5,
+              "y": 0.42
+            },
+            {
+              "id": "K119a",
+              "name": "K119a",
+              "type": "office",
+              "x": 0.42,
+              "y": 0.16
+            },
+            {
+              "id": "K119b",
+              "name": "K119b",
+              "type": "office",
+              "x": 0.42,
+              "y": 0.22
+            },
+            {
+              "id": "K119c",
+              "name": "K119c",
+              "type": "office",
+              "x": 0.42,
+              "y": 0.26
+            },
+            {
+              "id": "K120",
+              "name": "K120",
+              "type": "classroom",
+              "x": 0.55,
+              "y": 0.06
+            },
+            {
+              "id": "ID:18",
+              "name": "ID:18",
+              "type": "classroom",
+              "x": 0.68,
+              "y": 0.06
+            },
+            {
+              "id": "ID:19",
+              "name": "ID:19",
+              "type": "classroom",
+              "x": 0.8,
+              "y": 0.06
+            },
+            {
+              "id": "2/20a",
+              "name": "2/20a",
+              "type": "office",
+              "x": 0.72,
+              "y": 0.02
+            }
+          ],
+          "facilities": [
+            {
+              "id": "k-f1-wc-1",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.08,
+              "y": 0.08
+            },
+            {
+              "id": "k-f1-wc-2",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.08,
+              "y": 0.12
+            }
+          ]
+        },
+        {
+          "id": "k-f2",
+          "number": 2,
+          "name": "Piętro II",
+          "image_name": "building_k_f2.png",
+          "width_px": 279,
+          "height_px": 829,
+          "width_meters": 20.0,
+          "height_meters": 59.0,
+          "rooms": [
+            {
+              "id": "K214",
+              "name": "K214",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.1
+            },
+            {
+              "id": "K215",
+              "name": "K215",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.18
+            },
+            {
+              "id": "K216",
+              "name": "K216",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.26
+            },
+            {
+              "id": "K217a",
+              "name": "K217a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.36
+            },
+            {
+              "id": "K217b",
+              "name": "K217b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.42
+            },
+            {
+              "id": "K218",
+              "name": "K218",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.5
+            },
+            {
+              "id": "K219",
+              "name": "K219",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.6
+            },
+            {
+              "id": "K220a",
+              "name": "K220a",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.72
+            },
+            {
+              "id": "K220b",
+              "name": "K220b",
+              "type": "office",
+              "x": 0.25,
+              "y": 0.9
+            },
+            {
+              "id": "K220c",
+              "name": "K220c",
+              "type": "office",
+              "x": 0.6,
+              "y": 0.9
+            },
+            {
+              "id": "K220d",
+              "name": "K220d",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.72
+            },
+            {
+              "id": "K221",
+              "name": "K221",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.62
+            },
+            {
+              "id": "K222a",
+              "name": "K222a",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.52
+            },
+            {
+              "id": "K222b",
+              "name": "K222b",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.44
+            },
+            {
+              "id": "K223",
+              "name": "K223",
+              "type": "classroom",
+              "x": 0.75,
+              "y": 0.36
+            },
+            {
+              "id": "K226a",
+              "name": "K226a",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.08
+            },
+            {
+              "id": "K226b",
+              "name": "K226b",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.12
+            },
+            {
+              "id": "K226c",
+              "name": "K226c",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.16
+            },
+            {
+              "id": "K226d",
+              "name": "K226d",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.2
+            },
+            {
+              "id": "K226e",
+              "name": "K226e",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.24
+            },
+            {
+              "id": "K226f",
+              "name": "K226f",
+              "type": "office",
+              "x": 0.75,
+              "y": 0.28
+            },
+            {
+              "id": "K227",
+              "name": "K227",
+              "type": "classroom",
+              "x": 0.6,
+              "y": 0.04
+            }
+          ],
+          "facilities": [
+            {
+              "id": "k-f2-wc",
+              "type": "wc",
+              "label": "WC",
+              "x": 0.25,
+              "y": 0.06
+            }
+          ]
+        }
+      ],
+      "osm": {
+        "osm_way_id": 158296965,
+        "osm_name": "Bud. K",
+        "building_tag": "university",
+        "levels": 3,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0758173,
+          "lon": 19.9957724
+        },
+        "bounds": {
+          "min_lat": 50.075594,
+          "min_lon": 19.9956366,
+          "max_lat": 50.0760405,
+          "max_lon": 19.9959081
+        },
+        "polygon": [
+          {
+            "lat": 50.075594,
+            "lon": 19.9956941
+          },
+          {
+            "lat": 50.0759183,
+            "lon": 19.9956512
+          },
+          {
+            "lat": 50.0759268,
+            "lon": 19.9956501
+          },
+          {
+            "lat": 50.0760289,
+            "lon": 19.9956366
+          },
+          {
+            "lat": 50.0760405,
+            "lon": 19.9958506
+          },
+          {
+            "lat": 50.0759624,
+            "lon": 19.9958609
+          },
+          {
+            "lat": 50.0756056,
+            "lon": 19.9959081
+          },
+          {
+            "lat": 50.0755998,
+            "lon": 19.9958011
+          },
+          {
+            "lat": 50.075594,
+            "lon": 19.9956941
+          }
+        ]
+      }
+    },
+    {
+      "id": "f",
+      "name": "Budynek F",
+      "code": "F",
+      "osm": {
+        "osm_way_id": 158296955,
+        "osm_name": "Bud. F",
+        "building_tag": "university",
+        "levels": 1,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0752255,
+          "lon": 19.9944818
+        },
+        "bounds": {
+          "min_lat": 50.0751575,
+          "min_lon": 19.9942594,
+          "max_lat": 50.0752936,
+          "max_lon": 19.9947042
+        },
+        "polygon": [
+          {
+            "lat": 50.0751801,
+            "lon": 19.9947042
+          },
+          {
+            "lat": 50.0751704,
+            "lon": 19.9945193
+          },
+          {
+            "lat": 50.0751583,
+            "lon": 19.9942896
+          },
+          {
+            "lat": 50.0751575,
+            "lon": 19.9942739
+          },
+          {
+            "lat": 50.075271,
+            "lon": 19.9942594
+          },
+          {
+            "lat": 50.0752864,
+            "lon": 19.9945522
+          },
+          {
+            "lat": 50.0752936,
+            "lon": 19.9946897
+          },
+          {
+            "lat": 50.0751801,
+            "lon": 19.9947042
+          }
+        ]
+      },
+      "floors": [],
+      "_note": "OSM footprint only — no floor plans available yet"
+    },
+    {
+      "id": "h",
+      "name": "Hala Sportowa H",
+      "code": "H",
+      "osm": {
+        "osm_way_id": 158296947,
+        "osm_name": "Hala Sport. H",
+        "building_tag": "university",
+        "levels": 2,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0761922,
+          "lon": 19.9955756
+        },
+        "bounds": {
+          "min_lat": 50.075998,
+          "min_lon": 19.9950398,
+          "max_lat": 50.0763864,
+          "max_lon": 19.9961115
+        },
+        "polygon": [
+          {
+            "lat": 50.0763299,
+            "lon": 19.9950398
+          },
+          {
+            "lat": 50.0763864,
+            "lon": 19.9960676
+          },
+          {
+            "lat": 50.0760548,
+            "lon": 19.9961115
+          },
+          {
+            "lat": 50.0760405,
+            "lon": 19.9958506
+          },
+          {
+            "lat": 50.0760289,
+            "lon": 19.9956366
+          },
+          {
+            "lat": 50.0760128,
+            "lon": 19.9953408
+          },
+          {
+            "lat": 50.0760011,
+            "lon": 19.9951268
+          },
+          {
+            "lat": 50.075998,
+            "lon": 19.995084
+          },
+          {
+            "lat": 50.0762015,
+            "lon": 19.9950569
+          },
+          {
+            "lat": 50.0763299,
+            "lon": 19.9950398
+          }
+        ]
+      },
+      "floors": [],
+      "_note": "OSM footprint only — no floor plans available yet"
+    },
+    {
+      "id": "l",
+      "name": "Budynek L",
+      "code": "L",
+      "osm": {
+        "osm_way_id": 509233290,
+        "osm_name": "Bud. L",
+        "building_tag": "university",
+        "levels": null,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0754015,
+          "lon": 20.0008918
+        },
+        "bounds": {
+          "min_lat": 50.0752891,
+          "min_lon": 20.0006429,
+          "max_lat": 50.075514,
+          "max_lon": 20.0011407
+        },
+        "polygon": [
+          {
+            "lat": 50.0754627,
+            "lon": 20.0006429
+          },
+          {
+            "lat": 50.0754733,
+            "lon": 20.000849
+          },
+          {
+            "lat": 50.0754997,
+            "lon": 20.0008457
+          },
+          {
+            "lat": 50.075514,
+            "lon": 20.0011245
+          },
+          {
+            "lat": 50.0753845,
+            "lon": 20.0011407
+          },
+          {
+            "lat": 50.0753774,
+            "lon": 20.0010026
+          },
+          {
+            "lat": 50.075307,
+            "lon": 20.0010114
+          },
+          {
+            "lat": 50.0752891,
+            "lon": 20.0006646
+          },
+          {
+            "lat": 50.0754627,
+            "lon": 20.0006429
+          }
+        ]
+      },
+      "floors": [],
+      "_note": "OSM footprint only — no floor plans available yet"
+    },
+    {
+      "id": "m",
+      "name": "Budynek M",
+      "code": "M",
+      "osm": {
+        "osm_way_id": 1241491453,
+        "osm_name": "Bud. M",
+        "building_tag": "university",
+        "levels": null,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0753799,
+          "lon": 19.9985053
+        },
+        "bounds": {
+          "min_lat": 50.075256,
+          "min_lon": 19.9983508,
+          "max_lat": 50.0755038,
+          "max_lon": 19.9986598
+        },
+        "polygon": [
+          {
+            "lat": 50.0754884,
+            "lon": 19.9983508
+          },
+          {
+            "lat": 50.0755038,
+            "lon": 19.9986289
+          },
+          {
+            "lat": 50.075271,
+            "lon": 19.9986598
+          },
+          {
+            "lat": 50.075256,
+            "lon": 19.9983823
+          },
+          {
+            "lat": 50.0754884,
+            "lon": 19.9983508
+          }
+        ]
+      },
+      "floors": [],
+      "_note": "OSM footprint only — no floor plans available yet"
+    },
+    {
+      "id": "o",
+      "name": "Budynek O",
+      "code": "O",
+      "osm": {
+        "osm_way_id": 1112120158,
+        "osm_name": "Bud. O",
+        "building_tag": "university",
+        "levels": 2,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0753532,
+          "lon": 19.9994641
+        },
+        "bounds": {
+          "min_lat": 50.0752363,
+          "min_lon": 19.999201,
+          "max_lat": 50.0754702,
+          "max_lon": 19.9997272
+        },
+        "polygon": [
+          {
+            "lat": 50.0754451,
+            "lon": 19.999201
+          },
+          {
+            "lat": 50.0754702,
+            "lon": 19.9997018
+          },
+          {
+            "lat": 50.0752614,
+            "lon": 19.9997272
+          },
+          {
+            "lat": 50.0752363,
+            "lon": 19.9992264
+          },
+          {
+            "lat": 50.0754451,
+            "lon": 19.999201
+          }
+        ]
+      },
+      "floors": [],
+      "_note": "OSM footprint only — no floor plans available yet"
+    },
+    {
+      "id": "t",
+      "name": "Budynek T",
+      "code": "T",
+      "osm": {
+        "osm_way_id": 60681298,
+        "osm_name": "Bud. T",
+        "building_tag": "yes",
+        "levels": 3,
+        "min_level": null,
+        "centroid": {
+          "lat": 50.0767143,
+          "lon": 19.9943479
+        },
+        "bounds": {
+          "min_lat": 50.0764283,
+          "min_lon": 19.9940487,
+          "max_lat": 50.0770002,
+          "max_lon": 19.9946471
+        },
+        "polygon": [
+          {
+            "lat": 50.0764552,
+            "lon": 19.9946471
+          },
+          {
+            "lat": 50.0770002,
+            "lon": 19.9945719
+          },
+          {
+            "lat": 50.077,
+            "lon": 19.994567
+          },
+          {
+            "lat": 50.0769919,
+            "lon": 19.994415
+          },
+          {
+            "lat": 50.0769916,
+            "lon": 19.9944104
+          },
+          {
+            "lat": 50.0769782,
+            "lon": 19.9944121
+          },
+          {
+            "lat": 50.0769737,
+            "lon": 19.9943245
+          },
+          {
+            "lat": 50.0769716,
+            "lon": 19.9942844
+          },
+          {
+            "lat": 50.0769848,
+            "lon": 19.9942824
+          },
+          {
+            "lat": 50.0769836,
+            "lon": 19.9942592
+          },
+          {
+            "lat": 50.0769827,
+            "lon": 19.9942415
+          },
+          {
+            "lat": 50.0769801,
+            "lon": 19.9941919
+          },
+          {
+            "lat": 50.0769729,
+            "lon": 19.994051
+          },
+          {
+            "lat": 50.0769727,
+            "lon": 19.9940487
+          },
+          {
+            "lat": 50.0769703,
+            "lon": 19.994049
+          },
+          {
+            "lat": 50.076963,
+            "lon": 19.99405
+          },
+          {
+            "lat": 50.0769632,
+            "lon": 19.994057
+          },
+          {
+            "lat": 50.0764918,
+            "lon": 19.9941249
+          },
+          {
+            "lat": 50.0764814,
+            "lon": 19.9941264
+          },
+          {
+            "lat": 50.0764799,
+            "lon": 19.9941266
+          },
+          {
+            "lat": 50.0764802,
+            "lon": 19.9941333
+          },
+          {
+            "lat": 50.07644,
+            "lon": 19.9941392
+          },
+          {
+            "lat": 50.0764391,
+            "lon": 19.9941254
+          },
+          {
+            "lat": 50.0764283,
+            "lon": 19.994127
+          },
+          {
+            "lat": 50.0764293,
+            "lon": 19.9941507
+          },
+          {
+            "lat": 50.0764344,
+            "lon": 19.9941503
+          },
+          {
+            "lat": 50.0764422,
+            "lon": 19.9943397
+          },
+          {
+            "lat": 50.0764372,
+            "lon": 19.9943401
+          },
+          {
+            "lat": 50.0764376,
+            "lon": 19.9943491
+          },
+          {
+            "lat": 50.0764381,
+            "lon": 19.9943586
+          },
+          {
+            "lat": 50.0766054,
+            "lon": 19.9943426
+          },
+          {
+            "lat": 50.0766092,
+            "lon": 19.9944139
+          },
+          {
+            "lat": 50.0764431,
+            "lon": 19.9944353
+          },
+          {
+            "lat": 50.0764434,
+            "lon": 19.99444
+          },
+          {
+            "lat": 50.0764552,
+            "lon": 19.9946471
+          }
+        ]
+      },
+      "floors": [],
+      "_note": "OSM footprint only — no floor plans available yet"
+    }
+  ],
+  "floor_detection_rules": {
+    "_comment": "Room number prefix encodes the floor. First digit(s) after the building letter = floor number. The app can derive the floor from a room ID using these patterns.",
+    "patterns": [
+      {
+        "building": "a",
+        "regex": "^A(\\d)\\d{2}",
+        "floor_digit_group": 1,
+        "note": "A0xx=parter, A1xx=I, A2xx=II, ... A6xx=VI"
+      },
+      {
+        "building": "b",
+        "regex": "^B(\\d)\\d{2}",
+        "floor_digit_group": 1,
+        "note": "B0x=parter, B1xx=I, B2xx=II"
+      },
+      {
+        "building": "c",
+        "regex": "^C(\\d)\\d{2}",
+        "floor_digit_group": 1,
+        "note": "C01=parter, C1xx=I, C2xx=II"
+      },
+      {
+        "building": "d",
+        "regex": "^D(\\d)\\d{2}",
+        "floor_digit_group": 1,
+        "note": "D0x=parter, D1xx=I, D2xx=II"
+      },
+      {
+        "building": "e",
+        "regex": "^E\\d+",
+        "floor_digit_group": 0,
+        "note": "All rooms on parter (single floor)"
+      },
+      {
+        "building": "g",
+        "regex": "^G(\\d)\\d{2}",
+        "floor_digit_group": 1,
+        "note": "G18/G19/G23/G25=parter, G1xx=I"
+      },
+      {
+        "building": "j",
+        "regex": "^J(\\d)\\d{2}",
+        "floor_digit_group": 1,
+        "note": "J29/ID:x=parter, J1xx=I, J2xx=II"
+      },
+      {
+        "building": "k",
+        "regex": "^K(\\d)\\d{2}",
+        "floor_digit_group": 1,
+        "note": "K37/K38/K42=parter, K1xx=I, K2xx=II"
+      }
+    ]
+  },
+  "connectors": {
+    "_comment": "Indoor 1st-floor corridors (łączniki) connecting buildings B-C-D-J-K without going outside.",
+    "links": [
+      {
+        "from_floor": "b-f1",
+        "to_floor": "c-f1",
+        "type": "connector",
+        "label": "Łącznik B↔C (Piętro I)"
+      },
+      {
+        "from_floor": "c-f1",
+        "to_floor": "d-f1",
+        "type": "connector",
+        "label": "Łącznik C↔D (Piętro I)"
+      },
+      {
+        "from_floor": "d-f1",
+        "to_floor": "j-f1",
+        "type": "connector",
+        "label": "Łącznik D↔J (Piętro I)"
+      },
+      {
+        "from_floor": "j-f1",
+        "to_floor": "k-f1",
+        "type": "connector",
+        "label": "Łącznik J↔K (Piętro I)"
+      }
+    ],
+    "osm_structures": [
+      {
+        "osm_way_id": 158296958,
+        "osm_name": "",
+        "building_tag": "university",
+        "levels": 2,
+        "min_level": 1,
+        "centroid": {
+          "lat": 50.0751187,
+          "lon": 19.9972608
+        },
+        "bounds": {
+          "min_lat": 50.0750814,
+          "min_lon": 19.996987,
+          "max_lat": 50.075156,
+          "max_lon": 19.9975345
+        },
+        "polygon": [
+          {
+            "lat": 50.0751222,
+            "lon": 19.996987
+          },
+          {
+            "lat": 50.0751373,
+            "lon": 19.997229
+          },
+          {
+            "lat": 50.0751504,
+            "lon": 19.9974384
+          },
+          {
+            "lat": 50.075156,
+            "lon": 19.9975283
+          },
+          {
+            "lat": 50.0751366,
+            "lon": 19.9975312
+          },
+          {
+            "lat": 50.0751152,
+            "lon": 19.9975345
+          },
+          {
+            "lat": 50.0751091,
+            "lon": 19.9974361
+          },
+          {
+            "lat": 50.0750993,
+            "lon": 19.9972798
+          },
+          {
+            "lat": 50.0750814,
+            "lon": 19.9969932
+          },
+          {
+            "lat": 50.0751007,
+            "lon": 19.9969903
+          },
+          {
+            "lat": 50.0751222,
+            "lon": 19.996987
+          }
+        ],
+        "_note": "Elevated university structure (łącznik/skybridge)"
+      },
+      {
+        "osm_way_id": 158296960,
+        "osm_name": "",
+        "building_tag": "university",
+        "levels": null,
+        "min_level": 3,
+        "centroid": {
+          "lat": 50.0755456,
+          "lon": 19.9952949
+        },
+        "bounds": {
+          "min_lat": 50.0755133,
+          "min_lon": 19.9951844,
+          "max_lat": 50.0755778,
+          "max_lon": 19.9954054
+        },
+        "polygon": [
+          {
+            "lat": 50.0755662,
+            "lon": 19.9951844
+          },
+          {
+            "lat": 50.075572,
+            "lon": 19.9952914
+          },
+          {
+            "lat": 50.0755778,
+            "lon": 19.9953984
+          },
+          {
+            "lat": 50.0755384,
+            "lon": 19.9954036
+          },
+          {
+            "lat": 50.075525,
+            "lon": 19.9954054
+          },
+          {
+            "lat": 50.0755133,
+            "lon": 19.9951914
+          },
+          {
+            "lat": 50.0755662,
+            "lon": 19.9951844
+          }
+        ],
+        "_note": "Elevated university structure (łącznik/skybridge)"
+      },
+      {
+        "osm_way_id": 158296963,
+        "osm_name": "",
+        "building_tag": "university",
+        "levels": null,
+        "min_level": 3,
+        "centroid": {
+          "lat": 50.0755733,
+          "lon": 19.9958046
+        },
+        "bounds": {
+          "min_lat": 50.0755411,
+          "min_lon": 19.9956941,
+          "max_lat": 50.0756056,
+          "max_lon": 19.9959151
+        },
+        "polygon": [
+          {
+            "lat": 50.0756056,
+            "lon": 19.9959081
+          },
+          {
+            "lat": 50.0755528,
+            "lon": 19.9959151
+          },
+          {
+            "lat": 50.0755411,
+            "lon": 19.9957011
+          },
+          {
+            "lat": 50.0755545,
+            "lon": 19.9956993
+          },
+          {
+            "lat": 50.075594,
+            "lon": 19.9956941
+          },
+          {
+            "lat": 50.0755998,
+            "lon": 19.9958011
+          },
+          {
+            "lat": 50.0756056,
+            "lon": 19.9959081
+          }
+        ],
+        "_note": "Elevated university structure (łącznik/skybridge)"
+      },
+      {
+        "osm_way_id": 158296966,
+        "osm_name": "",
+        "building_tag": "university",
+        "levels": 2,
+        "min_level": 1,
+        "centroid": {
+          "lat": 50.0755662,
+          "lon": 19.9955488
+        },
+        "bounds": {
+          "min_lat": 50.0755384,
+          "min_lon": 19.9953984,
+          "max_lat": 50.075594,
+          "max_lon": 19.9956993
+        },
+        "polygon": [
+          {
+            "lat": 50.0755778,
+            "lon": 19.9953984
+          },
+          {
+            "lat": 50.075594,
+            "lon": 19.9956941
+          },
+          {
+            "lat": 50.0755545,
+            "lon": 19.9956993
+          },
+          {
+            "lat": 50.0755384,
+            "lon": 19.9954036
+          },
+          {
+            "lat": 50.0755778,
+            "lon": 19.9953984
+          }
+        ],
+        "_note": "Elevated university structure (łącznik/skybridge)"
+      }
+    ]
+  }
+}

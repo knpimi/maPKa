@@ -63,6 +63,7 @@ class CampusMapController(
     val uiState: StateFlow<CampusMapUiState> = _uiState.asStateFlow()
 
     private var gpsJob: Job? = null
+    private var outsideTickCount = 0
 
     fun initialize() {
         if (_uiState.value.mapData != null) return
@@ -144,11 +145,31 @@ class CampusMapController(
         _uiState.update { current ->
             if (current.locationSource != LocationSourceMode.GPS) return@update current
             val buildings = current.mapData?.buildings.orEmpty()
-            current.copy(
-                userLocation = point,
-                mapMode = OsmBuildingDetector.resolveMapMode(point, buildings)
+            val activeBuilding = (current.mapMode as? MapDisplayMode.IndoorBuildingPlan)?.building
+
+            val candidateMode = OsmBuildingDetector.resolveMapModeSticky(
+                point, buildings, activeBuilding
             )
+
+            val newMode = if (activeBuilding != null && candidateMode is MapDisplayMode.OutdoorOsm) {
+                outsideTickCount++
+                if (outsideTickCount >= EXIT_BUILDING_TICKS) {
+                    outsideTickCount = 0
+                    candidateMode
+                } else {
+                    current.mapMode
+                }
+            } else {
+                outsideTickCount = 0
+                candidateMode
+            }
+
+            current.copy(userLocation = point, mapMode = newMode)
         }
+    }
+
+    companion object {
+        private const val EXIT_BUILDING_TICKS = 3
     }
 
     private fun startGpsTracking() {

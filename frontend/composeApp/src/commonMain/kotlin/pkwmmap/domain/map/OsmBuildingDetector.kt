@@ -2,6 +2,7 @@ package pkwmmap.domain.map
 
 import pkwmmap.domain.model.GeoPoint
 import pkwmmap.domain.model.MapDisplayMode
+import pkwmmap.domain.model.OsmBounds
 import pkwmmap.domain.model.OsmBuilding
 import kotlin.math.abs
 
@@ -11,6 +12,7 @@ import kotlin.math.abs
  */
 object OsmBuildingDetector {
     private const val BOUNDARY_EPSILON = 1e-10
+    private const val STICKY_BUFFER_DEG = 0.00018 // ~20 m hysteresis buffer
 
     /**
      * Resolves the active [MapDisplayMode] for [point] against parsed OSM [buildings].
@@ -29,6 +31,33 @@ object OsmBuildingDetector {
     }
 
     /**
+     * Like [resolveMapMode] but with hysteresis: when currently inside [activeBuilding],
+     * the user must move outside an expanded bounding box before switching to outdoor.
+     */
+    fun resolveMapModeSticky(
+        point: GeoPoint?,
+        buildings: List<OsmBuilding>,
+        activeBuilding: OsmBuilding?,
+        includeElevated: Boolean = false
+    ): MapDisplayMode {
+        if (point == null) return MapDisplayMode.OutdoorOsm
+
+        if (activeBuilding != null) {
+            val expandedBounds = OsmBounds(
+                minLat = activeBuilding.bounds.minLat - STICKY_BUFFER_DEG,
+                minLon = activeBuilding.bounds.minLon - STICKY_BUFFER_DEG,
+                maxLat = activeBuilding.bounds.maxLat + STICKY_BUFFER_DEG,
+                maxLon = activeBuilding.bounds.maxLon + STICKY_BUFFER_DEG
+            )
+            if (expandedBounds.contains(point)) {
+                return MapDisplayMode.IndoorBuildingPlan(activeBuilding)
+            }
+        }
+
+        return resolveMapMode(point, buildings, includeElevated)
+    }
+
+    /**
      * Returns the OSM building whose footprint polygon contains [point], or `null` if outdoors.
      * Elevated-only structures (`building:min_level > 0`, e.g. skybridges) are ignored at ground
      * level unless [includeElevated] is `true`.
@@ -44,8 +73,12 @@ object OsmBuildingDetector {
                     building.bounds.contains(point) &&
                     containsPoint(building.polygon, point)
             }
-        return matches.firstOrNull { !it.name.isNullOrBlank() } ?: matches.firstOrNull()
+        if (matches.size <= 1) return matches.firstOrNull()
+        return matches.minByOrNull { boundsArea(it.bounds) }
     }
+
+    private fun boundsArea(b: OsmBounds): Double =
+        (b.maxLat - b.minLat) * (b.maxLon - b.minLon)
 
     /**
      * Ray-casting point-in-polygon check (inclusive of polygon edges).
