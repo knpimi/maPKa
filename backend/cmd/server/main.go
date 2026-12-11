@@ -29,9 +29,17 @@ func main() {
 
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 
+	corsOriginsRaw, ok := os.LookupEnv("CORS_ALLOWED_ORIGINS")
+	if !ok {
+		corsOriginsRaw = "*"
+	}
+
 	srv := &http.Server{
-		Addr:              ":" + port,
-		Handler:           httpapi.NewHandler(),
+		Addr: ":" + port,
+		Handler: httpapi.NewHandlerWithOptions(httpapi.Options{
+			Logger:         logger,
+			AllowedOrigins: httpapi.ParseAllowedOrigins(corsOriginsRaw),
+		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      15 * time.Second,

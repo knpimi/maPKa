@@ -2,8 +2,15 @@ package httpapi
 
 import (
 	"encoding/json"
+	"log/slog"
 	"net/http"
 )
+
+// Options configures optional middleware dependencies for the HTTP handler.
+type Options struct {
+	Logger         *slog.Logger
+	AllowedOrigins []string
+}
 
 type errorEnvelope struct {
 	Error errorBody `json:"error"`
@@ -14,12 +21,19 @@ type errorBody struct {
 	Message string `json:"message"`
 }
 
-// NewHandler returns the root HTTP handler for the backend service.
+// NewHandler returns the root HTTP handler with default options.
 func NewHandler() http.Handler {
+	return NewHandlerWithOptions(Options{
+		AllowedOrigins: []string{"*"},
+	})
+}
+
+// NewHandlerWithOptions returns the root HTTP handler configured with CORS and request logging.
+func NewHandlerWithOptions(opts Options) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", handleHealth)
 
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	router := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h, pattern := mux.Handler(r)
 		if pattern != "" {
 			h.ServeHTTP(w, r)
@@ -38,6 +52,8 @@ func NewHandler() http.Handler {
 		}
 		WriteError(w, http.StatusNotFound, "NOT_FOUND", "route not found")
 	})
+
+	return RequestLogger(opts.Logger, CORSMiddleware(opts.AllowedOrigins, router))
 }
 
 type unmatchedRecorder struct {
