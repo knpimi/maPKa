@@ -1,0 +1,5 @@
+.git
+.golangci.yml
+docker-compose.yml
+AGENTS.md
+*.md
