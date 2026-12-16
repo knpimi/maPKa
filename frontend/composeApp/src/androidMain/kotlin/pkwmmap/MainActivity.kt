@@ -63,7 +63,9 @@ class MainActivity : ComponentActivity() {
                         )
                     },
                     onEnterBuildingPreview = controller::enterBuildingForPreview,
-                    onStepOutsideBuilding = controller::stepOutsideActiveBuilding
+                    onStepOutsideBuilding = controller::stepOutsideActiveBuilding,
+                    onDismissOutOfBoundsDialog = controller::dismissOutOfBoundsDialog,
+                    onOpenOutOfBoundsDialog = controller::openOutOfBoundsDialog
                 )
             }
         }

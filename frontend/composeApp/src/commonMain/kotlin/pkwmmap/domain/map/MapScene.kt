@@ -1,6 +1,8 @@
 package pkwmmap.domain.map
 
 import pkwmmap.domain.model.GeoBounds
+import pkwmmap.domain.model.GeoPoint
+import pkwmmap.domain.navigation.CampusArrivalPoint
 
 enum class FeatureKind {
     LandOther, Grass, Wood, Sand, Parking, Water,
@@ -30,6 +32,7 @@ class MapScene(
     val minY: Double,
     val maxX: Double,
     val maxY: Double,
+    val arrivalPoint: GeoPoint = CampusArrivalPoint.FALLBACK_SOUTH_OF_BUILDING_A,
 ) {
     val width: Double get() = maxX - minX
     val height: Double get() = maxY - minY
@@ -69,6 +72,7 @@ object MapSceneBuilder {
             minY = WebMercator.y(b.minLat),
             maxX = WebMercator.x(b.maxLon),
             maxY = WebMercator.y(b.maxLat),
+            arrivalPoint = CampusArrivalPoint.southOfBuildingA(data),
         )
     }
 

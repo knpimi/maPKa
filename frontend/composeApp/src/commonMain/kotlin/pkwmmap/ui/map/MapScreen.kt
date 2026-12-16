@@ -45,6 +45,7 @@ import pkwmmap.domain.map.FeatureKind
 import pkwmmap.domain.map.MapFeature
 import pkwmmap.domain.map.MapScene
 import pkwmmap.domain.map.WebMercator
+import pkwmmap.domain.navigation.OutOfBoundsNavigationPolicy
 import pkwmmap.platform.ble.FakeBleScanner
 import pkwmmap.platform.location.GeoLocation
 import pkwmmap.ui.ble.BleSensorsPanel
@@ -77,12 +78,36 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
     val stretch = WebMercator.groundToMercatorFactor(centerLat)
 
     val onMap = location?.point?.let { scene.bounds.contains(it, ON_MAP_MARGIN_DEG) } == true
+    val outOfBounds = location?.point?.let { OutOfBoundsNavigationPolicy.isOutOfBounds(it, scene.bounds) } == true
+    var showOutOfBoundsDialog by remember(scene) { mutableStateOf(false) }
+    var dismissedOutOfBounds by remember(scene) { mutableStateOf(false) }
+
+    LaunchedEffect(location, outOfBounds) {
+        if (outOfBounds) {
+            if (!dismissedOutOfBounds) {
+                showOutOfBoundsDialog = true
+            }
+        } else {
+            dismissedOutOfBounds = false
+            showOutOfBoundsDialog = false
+        }
+    }
+
     // Simulated beacons for now; swap FakeBleScanner for the Android/iOS scanner when it exists.
     val bleScanner = remember { FakeBleScanner() }
     val bleReadings by remember(bleScanner) { bleScanner.readings() }.collectAsState(emptyList())
     var bleExpanded by remember { mutableStateOf(false) }
     val sensors = buildList {
-        add(gpsChip(status, location, onMap, locationProvider::requestPermission))
+        add(
+            gpsChip(
+                status = status,
+                location = location,
+                onMap = onMap,
+                outOfBounds = outOfBounds,
+                onAsk = locationProvider::requestPermission,
+                onOutOfBoundsClick = { showOutOfBoundsDialog = true },
+            ),
+        )
         add(SensorChipState("BLE: ${bleReadings.size} (symulacja)", Tone.Warn) { bleExpanded = !bleExpanded })
     }
     val frameShape = RoundedCornerShape(20.dp)
@@ -215,16 +240,36 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
             modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
         )
     }
+
+    if (showOutOfBoundsDialog && outOfBounds) {
+        location?.let { currentLoc ->
+            OutOfBoundsNavigationDialog(
+                departure = currentLoc.point,
+                arrival = scene.arrivalPoint,
+                onDismiss = {
+                    showOutOfBoundsDialog = false
+                    dismissedOutOfBounds = true
+                },
+            )
+        }
+    }
 }
 
-private fun gpsChip(status: LocationStatus, location: GeoLocation?, onMap: Boolean, onAsk: () -> Unit): SensorChipState = when (status) {
+private fun gpsChip(
+    status: LocationStatus,
+    location: GeoLocation?,
+    onMap: Boolean,
+    outOfBounds: Boolean,
+    onAsk: () -> Unit,
+    onOutOfBoundsClick: () -> Unit,
+): SensorChipState = when (status) {
     LocationStatus.PermissionRequired -> SensorChipState("GPS: brak zgody – dotknij", Tone.Error, onAsk)
     LocationStatus.PermissionDenied -> SensorChipState("GPS: zgoda odrzucona – dotknij", Tone.Error, onAsk)
     LocationStatus.ServicesDisabled -> SensorChipState("GPS: włącz lokalizację w telefonie", Tone.Error)
     LocationStatus.Searching -> SensorChipState("GPS: szukam sygnału…", Tone.Warn)
     LocationStatus.Active -> when {
         location == null -> SensorChipState("GPS: szukam sygnału…", Tone.Warn)
-        !onMap -> SensorChipState("GPS: poza obszarem mapy", Tone.Warn)
+        !onMap || outOfBounds -> SensorChipState("GPS: poza obszarem mapy – nawiguj", Tone.Warn, onOutOfBoundsClick)
         location.accuracyMeters != null -> SensorChipState("GPS ±${location.accuracyMeters.roundToInt()} m", Tone.Ok)
         else -> SensorChipState("GPS", Tone.Ok)
     }
