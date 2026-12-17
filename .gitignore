@@ -1,0 +1,80 @@
+# =========================
+# IDEs & Editors
+# =========================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.fleet/
+*.swp
+*.swo
+*~
+
+# =========================
+# Operating Systems
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+.Trash-*
+
+# =========================
+# Kotlin Multiplatform / Gradle / Android
+# =========================
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jks
+*.keystore
+captures/
+.cxx/
+.externalNativeBuild/
+*.hprof
+hs_err_pid*
+
+# =========================
+# iOS / Xcode / CocoaPods / SwiftPM
+# =========================
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.xcuserstate
+*.ipa
+*.dSYM.zip
+*.dSYM
+Pods/
+.swiftpm/
+
+# =========================
+# Go (Backend)
+# =========================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.html
+bin/
+
+# =========================
+# Environment, Logs & Temp
+# =========================
+.env
+.env.local
+.env.*.local
+*.log
+tmp/
+*.tmp
