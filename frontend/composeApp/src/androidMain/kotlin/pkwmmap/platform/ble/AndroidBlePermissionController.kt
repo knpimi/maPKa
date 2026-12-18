@@ -7,6 +7,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.ComponentActivity
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -120,6 +123,28 @@ class AndroidBlePermissionController(
         val hostActivity = activity ?: return false
         return missing.any { permission ->
             ActivityCompat.shouldShowRequestPermissionRationale(hostActivity, permission)
+        }
+    }
+
+    companion object {
+        /**
+         * Creates and binds an [AndroidBlePermissionController] to [activity] via
+         * `registerForActivityResult`. Must be called before the activity reaches `STARTED`
+         * (e.g. inside `onCreate` or as a property initializer).
+         */
+        fun createWithActivity(
+            activity: ComponentActivity,
+            scanner: RealBleEddystoneScanner? = null
+        ): AndroidBlePermissionController {
+            val controller = AndroidBlePermissionController(context = activity, scanner = scanner)
+            val launcher: ActivityResultLauncher<Array<String>> =
+                activity.registerForActivityResult(
+                    ActivityResultContracts.RequestMultiplePermissions()
+                ) { results ->
+                    controller.onPermissionResults(results)
+                }
+            controller.bindLauncher { permissions -> launcher.launch(permissions) }
+            return controller
         }
     }
 }
