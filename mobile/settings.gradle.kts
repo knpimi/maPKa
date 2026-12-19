@@ -1,4 +1,4 @@
-rootProject.name = "PKWMmap"
+rootProject.name = "maPKa"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
@@ -27,5 +27,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
+
 
 include(":composeApp")

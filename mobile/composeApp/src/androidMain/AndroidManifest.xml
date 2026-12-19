@@ -15,7 +15,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="PKWMmap"
+        android:label="maPKa"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity

@@ -1,4 +1,4 @@
-# PKWMmap — Backend REST API Contract (MVP 1 – MVP 3)
+# maPKa — Backend REST API Contract (MVP 1 – MVP 3)
 
 This document defines the HTTP/JSON contract between the **KMP Mobile App (`frontend/`)**, future **Admin Tools**, and the **Go Backend (`backend/`)**.
 

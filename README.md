@@ -1,4 +1,4 @@
-# PKWMmap
+# maPKa
 
 System nawigacji wewnątrzbudynkowej i kampusowej dla **Wydziału Mechanicznego Politechniki Krakowskiej (PK WM)** oparty na sieci nadajników **iNode BLE (Bluetooth Low Energy)**.
 
@@ -23,7 +23,7 @@ Projekt jest zorganizowany jako monorepo składające się z trzech głównych c
 ## Struktura Repozytorium
 
 ```text
-pkwmmap/
+maPKa/
 ├── backend/                  # Backend w Go + konfiguracja Docker
 ├── frontend/                 # Panel administracyjny web (React + TypeScript + Vite)
 │   ├── src/                  # Kod źródłowy aplikacji webowej
@@ -52,21 +52,21 @@ pkwmmap/
 
 Szczegółowy zakres funkcjonalny znajduje się w [`documentation.md`](documentation.md), a pełny kontrakt endpointów i formatów JSON w [`docs/api-contract.md`](docs/api-contract.md).
 
-- **[MVP 1 — Lokalizacja BLE (iNode)](https://github.com/grupadotnet/PKWMmap/milestone/1)**
+- **[MVP 1 — Lokalizacja BLE (iNode)](https://github.com/knpimi/maPKa/milestone/1)**
   - Skanowanie pobliskich beaconów BLE i pokazywanie realnej lokalizacji użytkownika `(x, y)` na planie.
   - Endpointy backendu (`/api/v1`): `POST /api/v1/beacon`, `DELETE /api/v1/beacon?id=ID`, `GET /api/v1/beacon/place?id=ID`, `GET /api/v1/beacons`.
-- **[MVP 2 — Nawigacja w jednym budynku i dane pokoi](https://github.com/grupadotnet/PKWMmap/milestone/2)**
+- **[MVP 2 — Nawigacja w jednym budynku i dane pokoi](https://github.com/knpimi/maPKa/milestone/2)**
   - Prowadzenie użytkownika do wybranego pokoju w obrębie jednego budynku (`GET /api/v1/route`).
   - Dynamiczne plany pięter (`image_url` + lokalny fallback `image_name`) oraz fizyczna skala pięter w metrach (`width_meters`, `height_meters`).
   - Szczegóły pokoju po kliknięciu (`GET /api/v1/rooms/{id}`):
     - **Sala zajęciowa** – nazwa, typ sali
     - **Pokój / biuro** – osoby urzędujące w pokoju
     - **Inne** – godziny otwarcia
-- **[MVP 3 — Nawigacja międzybudynkowa i harmonogramy](https://github.com/grupadotnet/PKWMmap/milestone/3)**
+- **[MVP 3 — Nawigacja międzybudynkowa i harmonogramy](https://github.com/knpimi/maPKa/milestone/3)**
   - Nawigacja między budynkami kampusu (przez łączniki wewnątrzbudynkowe oraz przejścia zewnętrzne).
   - Rozszerzone dane pokoi: rozkład zajętości sal zajęciowych oraz godziny konsultacji pracowników (z możliwością masowego importu CSV/JSON po stronie admina).
   - Wyszukiwarka sal i prowadzących (`GET /api/v1/search?q=...`).
-- **[Extra — TTS i narzędzia administracyjne](https://github.com/grupadotnet/PKWMmap/milestone/4)**
+- **[Extra — TTS i narzędzia administracyjne](https://github.com/knpimi/maPKa/milestone/4)**
   - Głosowe komunikaty nawigacyjne (*Text-to-Speech*) dla osób ze znacznymi problemami wzrokowymi.
   - Webowy panel administracyjny (edytor mapy, beaconów, pokoi i grafu nawigacji) oraz tryb tras dostępnych (`accessible=true`).
 
