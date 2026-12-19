@@ -1,34 +1,81 @@
-# Gradle
-.gradle/
-**/build/
-!gradle/wrapper/gradle-wrapper.jar
-local.properties
-
-# Android / Kotlin Multiplatform
-*.apk
-*.aab
-*.ap_
-*.dex
-*.class
-*.hprof
-captures/
-.cxx/
-.kotlin/
-
-# iOS / Xcode
-*.xcuserstate
-*.xcworkspace/xcuserdata/
-*.xcodeproj/xcuserdata/
-DerivedData/
-Pods/
-
-# IDEs
+# =========================
+# IDEs & Editors
+# =========================
 .idea/
 *.iml
 *.ipr
 *.iws
 .vscode/
+.fleet/
+*.swp
+*.swo
+*~
 
-# OS
+# =========================
+# Operating Systems
+# =========================
 .DS_Store
+.AppleDouble
+.LSOverride
 Thumbs.db
+Desktop.ini
+.Trash-*
+
+# =========================
+# Kotlin Multiplatform / Gradle / Android
+# =========================
+.gradle/
+.kotlin/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jks
+*.keystore
+captures/
+.cxx/
+.externalNativeBuild/
+*.hprof
+hs_err_pid*
+
+# =========================
+# iOS / Xcode / CocoaPods / SwiftPM
+# =========================
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.xcuserstate
+*.ipa
+*.dSYM.zip
+*.dSYM
+Pods/
+.swiftpm/
+
+# =========================
+# Go (Backend)
+# =========================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.html
+bin/
+
+# =========================
+# Environment, Logs & Temp
+# =========================
+.env
+.env.local
+.env.*.local
+*.log
+tmp/
+*.tmp
