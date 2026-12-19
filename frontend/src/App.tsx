@@ -1,3 +1,3 @@
-function app(){
+function App(){
   return (<p>Gabrys pozdro</p>)
 }
