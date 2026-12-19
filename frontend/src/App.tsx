@@ -1,3 +1,3 @@
 function App(){
-  return (<p>Golab</p>)
+  return (<p>chuj nie Golab</p>)
 }
