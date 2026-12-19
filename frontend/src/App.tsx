@@ -1,5 +1,5 @@
-function App() {
+function app(){
   return (
-      <p>MooZeKMZK </p>
+      <p>Sylwek</p>
   )
 }
