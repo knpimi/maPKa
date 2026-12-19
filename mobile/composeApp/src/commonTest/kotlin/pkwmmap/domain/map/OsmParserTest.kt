@@ -7,7 +7,8 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class OsmParserTest {
-    private val xml = """
+    private val xml =
+        """
         <?xml version="1.0" encoding="UTF-8"?>
         <osm version="0.6">
          <bounds minlat="50.0" minlon="20.0" maxlat="50.1" maxlon="20.1"/>
@@ -22,7 +23,7 @@ class OsmParserTest {
          </way>
          <relation id="99"><member type="way" ref="10" role="outer"/><tag k="type" v="multipolygon"/></relation>
         </osm>
-    """.trimIndent()
+        """.trimIndent()
 
     @Test
     fun parsesBoundsWaysAndTags() {

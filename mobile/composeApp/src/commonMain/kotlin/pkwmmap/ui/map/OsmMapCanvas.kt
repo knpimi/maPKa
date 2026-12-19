@@ -254,7 +254,9 @@ private fun DrawScope.drawBuildingLabel(
 ) {
     val label = building.name ?: return
     val center = projection.toScreen(building.centroid)
-    if (center.x < -100f || center.x > size.width + 100f || center.y < -50f || center.y > size.height + 50f) {
+    val offscreenX = center.x < -100f || center.x > size.width + 100f
+    val offscreenY = center.y < -50f || center.y > size.height + 50f
+    if (offscreenX || offscreenY) {
         return
     }
     val measured = textMeasurer.measure(text = label, style = labelStyle)

@@ -8,7 +8,10 @@ import androidx.compose.runtime.Composable
  * route query parameters are not stripped by native App Link handlers.
  */
 fun interface ExternalNavigationLauncher {
-    fun open(url: String, preferBrowser: Boolean)
+    fun open(
+        url: String,
+        preferBrowser: Boolean
+    )
 }
 
 @Composable

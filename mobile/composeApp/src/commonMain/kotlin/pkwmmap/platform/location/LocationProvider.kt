@@ -15,8 +15,10 @@ enum class LocationStatus {
     /** Permission not requested/granted yet. */
     PermissionRequired,
     PermissionDenied,
+
     /** Location is switched off in system settings. */
     ServicesDisabled,
+
     /** Listening, no fix yet. */
     Searching,
     Active,

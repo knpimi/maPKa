@@ -139,37 +139,50 @@ object OsmMapParser {
         return id to GeoPoint(lat = lat, lon = lon)
     }
 
+    private class AttrScan(
+        val name: String?,
+        val value: String?,
+        val nextIndex: Int
+    )
+
     private fun readAttribute(
         tag: String,
         attrName: String
     ): String? {
         var i = 0
         val len = tag.length
-        while (i < len) {
-            while (i < len && !tag[i].isWhitespace()) i++
-            while (i < len && tag[i].isWhitespace()) i++
-            if (i >= len) break
-
-            val eqIdx = tag.indexOf('=', i)
-            if (eqIdx < 0) break
-            val name = tag.substring(i, eqIdx).trim()
-            var valStart = eqIdx + 1
-            while (valStart < len && tag[valStart].isWhitespace()) valStart++
-            if (valStart >= len) break
-
-            val quote = tag[valStart]
-            if (quote != '"' && quote != '\'') {
-                i = valStart + 1
-                continue
+        while (i in 0 until len) {
+            val scan = scanNextAttribute(tag, i, len)
+            if (scan.name == attrName && scan.value != null) {
+                return unescapeXml(scan.value)
             }
-            val valEnd = tag.indexOf(quote, valStart + 1)
-            if (valEnd < 0) break
-            if (name == attrName) {
-                return unescapeXml(tag.substring(valStart + 1, valEnd))
-            }
-            i = valEnd + 1
+            i = scan.nextIndex
         }
         return null
+    }
+
+    private fun scanNextAttribute(
+        tag: String,
+        start: Int,
+        len: Int
+    ): AttrScan {
+        var i = start
+        while (i < len && !tag[i].isWhitespace()) i++
+        while (i < len && tag[i].isWhitespace()) i++
+        if (i >= len) return AttrScan(null, null, -1)
+
+        val eqIdx = tag.indexOf('=', i)
+        if (eqIdx < 0) return AttrScan(null, null, -1)
+        val name = tag.substring(i, eqIdx).trim()
+        var valStart = eqIdx + 1
+        while (valStart < len && tag[valStart].isWhitespace()) valStart++
+        if (valStart >= len) return AttrScan(null, null, -1)
+
+        val quote = tag[valStart]
+        if (quote != '"' && quote != '\'') return AttrScan(null, null, valStart + 1)
+        val valEnd = tag.indexOf(quote, valStart + 1)
+        if (valEnd < 0) return AttrScan(null, null, -1)
+        return AttrScan(name, tag.substring(valStart + 1, valEnd), valEnd + 1)
     }
 
     private fun unescapeXml(raw: String): String {

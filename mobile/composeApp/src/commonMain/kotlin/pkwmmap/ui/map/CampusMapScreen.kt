@@ -295,5 +295,4 @@ private fun ErrorContent(
     }
 }
 
-internal fun formatGeoCoordinate(value: Double): String =
-    ExternalNavigationUrlBuilder.formatCoordinate(value)
+internal fun formatGeoCoordinate(value: Double): String = ExternalNavigationUrlBuilder.formatCoordinate(value)

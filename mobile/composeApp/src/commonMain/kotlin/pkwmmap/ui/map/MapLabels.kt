@@ -14,15 +14,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import pkwmmap.domain.map.FeatureKind
+import pkwmmap.domain.map.MapFeature
+import pkwmmap.domain.map.MapScene
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
-import pkwmmap.domain.map.FeatureKind
-import pkwmmap.domain.map.MapFeature
-import pkwmmap.domain.map.MapScene
 
 private val labelKinds = setOf(FeatureKind.Building, FeatureKind.RoadMajor, FeatureKind.RoadMinor, FeatureKind.Service)
 
@@ -31,7 +31,12 @@ private val labelKinds = setOf(FeatureKind.Building, FeatureKind.RoadMajor, Feat
  * `name` tag. Labels that do not fit their feature or collide with an already placed label are skipped,
  * so more of them appear as the user zooms in.
  */
-internal fun DrawScope.drawLabels(scene: MapScene, camera: MapCamera, measurer: TextMeasurer, fontFamily: FontFamily) {
+internal fun DrawScope.drawLabels(
+    scene: MapScene,
+    camera: MapCamera,
+    measurer: TextMeasurer,
+    fontFamily: FontFamily
+) {
     val w = size.width
     val h = size.height
     val viewport = Rect(0f, 0f, w, h)
@@ -39,49 +44,117 @@ internal fun DrawScope.drawLabels(scene: MapScene, camera: MapCamera, measurer: 
     val halfH = h / 2.0 / camera.scale
     val placed = ArrayList<Rect>()
 
-    val buildingStyle = TextStyle(fontFamily = fontFamily, fontSize = 12.sp, color = Color(0xFF4A3B30), textAlign = TextAlign.Center)
+    val buildingStyle =
+        TextStyle(
+            fontFamily = fontFamily,
+            fontSize = 12.sp,
+            color = Color(0xFF4A3B30),
+            textAlign = TextAlign.Center
+        )
     val roadStyle = TextStyle(fontFamily = fontFamily, fontSize = 11.sp, color = Color(0xFF2B2B2B))
     val maxBuildingLabelWidth = 110.dp.toPx().toInt()
-
+    val minBuildingWidthPx = 24.dp.toPx()
 
     // scene.features is sorted by kind, so buildings are labeled before major roads, then minor ones.
     for (f in scene.features) {
         val name = f.name ?: continue
-        if (f.kind !in labelKinds) continue
-        if (f.maxX < camera.centerX - halfW || f.minX > camera.centerX + halfW ||
-            f.maxY < camera.centerY - halfH || f.minY > camera.centerY + halfH
-        ) continue
-
-        if (f.kind == FeatureKind.Building) {
-            val bw = ((f.maxX - f.minX) * camera.scale).toFloat()
-            val bh = ((f.maxY - f.minY) * camera.scale).toFloat()
-            if (bw < 24.dp.toPx()) continue
-            val layout = measurer.measure(name, buildingStyle, constraints = Constraints(maxWidth = maxBuildingLabelWidth))
-            val fits = layout.size.width <= bw * 1.1f && layout.size.height <= bh * 1.1f
-            if (!fits && camera.scale < 3.0) continue
-            val (cx, cy) = centroid(f)
-            val center = Offset(camera.toScreenX(cx, w), camera.toScreenY(cy, h))
-            val rect = Rect(
-                center.x - layout.size.width / 2f, center.y - layout.size.height / 2f,
-                center.x + layout.size.width / 2f, center.y + layout.size.height / 2f,
-            )
-            if (!viewport.contains(rect.center) || placed.any { it.overlaps(rect) }) continue
-            placed += rect
-            val topLeft = rect.topLeft
-            drawHalo(measurer.measure(name, buildingStyle.copy(color = Color.White), constraints = Constraints(maxWidth = maxBuildingLabelWidth)), topLeft)
-            drawText(layout, topLeft = topLeft)
-        } else {
-            val layout = measurer.measure(name, roadStyle, maxLines = 1)
-            val seg = longestVisibleSegment(f, camera, w, h) ?: continue
-            if (seg.length < layout.size.width * 1.15f) continue
-            drawAlongRoad(layout, measurer.measure(name, roadStyle.copy(color = Color.White), maxLines = 1), seg, placed)
+        val visible = f.kind in labelKinds && !f.isOutsideViewport(camera, halfW, halfH)
+        if (visible) {
+            if (f.kind == FeatureKind.Building) {
+                drawBuildingLabel(
+                    feature = f,
+                    name = name,
+                    camera = camera,
+                    viewport = viewport,
+                    measurer = measurer,
+                    buildingStyle = buildingStyle,
+                    maxWidth = maxBuildingLabelWidth,
+                    minBuildingWidthPx = minBuildingWidthPx,
+                    placed = placed
+                )
+            } else {
+                drawRoadLabel(f, name, camera, measurer, roadStyle, placed)
+            }
         }
     }
 }
 
-private class Segment(val mid: Offset, val angleDeg: Float, val length: Float)
+private fun MapFeature.isOutsideViewport(
+    camera: MapCamera,
+    halfW: Double,
+    halfH: Double
+): Boolean {
+    val outsideX = maxX < camera.centerX - halfW || minX > camera.centerX + halfW
+    val outsideY = maxY < camera.centerY - halfH || minY > camera.centerY + halfH
+    return outsideX || outsideY
+}
 
-private fun longestVisibleSegment(f: MapFeature, camera: MapCamera, w: Float, h: Float): Segment? {
+private fun DrawScope.drawBuildingLabel(
+    feature: MapFeature,
+    name: String,
+    camera: MapCamera,
+    viewport: Rect,
+    measurer: TextMeasurer,
+    buildingStyle: TextStyle,
+    maxWidth: Int,
+    minBuildingWidthPx: Float,
+    placed: MutableList<Rect>
+) {
+    val bw = ((feature.maxX - feature.minX) * camera.scale).toFloat()
+    val bh = ((feature.maxY - feature.minY) * camera.scale).toFloat()
+    if (bw < minBuildingWidthPx) return
+    val layout = measurer.measure(name, buildingStyle, constraints = Constraints(maxWidth = maxWidth))
+    val fits = layout.size.width <= bw * 1.1f && layout.size.height <= bh * 1.1f
+    if (!fits && camera.scale < 3.0) return
+    val (cx, cy) = centroid(feature)
+    val center = Offset(camera.toScreenX(cx, size.width), camera.toScreenY(cy, size.height))
+    val rect =
+        Rect(
+            center.x - layout.size.width / 2f,
+            center.y - layout.size.height / 2f,
+            center.x + layout.size.width / 2f,
+            center.y + layout.size.height / 2f
+        )
+    if (!viewport.contains(rect.center) || placed.any { it.overlaps(rect) }) return
+    placed += rect
+    val topLeft = rect.topLeft
+    val haloLayout =
+        measurer.measure(
+            name,
+            buildingStyle.copy(color = Color.White),
+            constraints = Constraints(maxWidth = maxWidth)
+        )
+    drawHalo(haloLayout, topLeft)
+    drawText(layout, topLeft = topLeft)
+}
+
+private fun DrawScope.drawRoadLabel(
+    feature: MapFeature,
+    name: String,
+    camera: MapCamera,
+    measurer: TextMeasurer,
+    roadStyle: TextStyle,
+    placed: MutableList<Rect>
+) {
+    val layout = measurer.measure(name, roadStyle, maxLines = 1)
+    val seg = longestVisibleSegment(feature, camera, size.width, size.height) ?: return
+    if (seg.length < layout.size.width * 1.15f) return
+    val haloLayout = measurer.measure(name, roadStyle.copy(color = Color.White), maxLines = 1)
+    drawAlongRoad(layout, haloLayout, seg, placed)
+}
+
+private class Segment(
+    val mid: Offset,
+    val angleDeg: Float,
+    val length: Float
+)
+
+private fun longestVisibleSegment(
+    f: MapFeature,
+    camera: MapCamera,
+    w: Float,
+    h: Float
+): Segment? {
     var best: Segment? = null
     val c = f.coords
     var i = 0
@@ -94,9 +167,15 @@ private fun longestVisibleSegment(f: MapFeature, camera: MapCamera, w: Float, h:
         val mx = (px + x) / 2
         val my = (py + y) / 2
         val len = hypot(x - px, y - py)
-        if (mx in 0f..w && my in 0f..h && (best == null || len > best.length)) {
+        val inViewport = mx in 0f..w && my in 0f..h
+        val isLonger = best == null || len > best.length
+        if (inViewport && isLonger) {
             var deg = (atan2((y - py).toDouble(), (x - px).toDouble()) * 180 / PI).toFloat()
-            if (deg > 90f) deg -= 180f else if (deg < -90f) deg += 180f // keep text upright
+            if (deg > 90f) {
+                deg -= 180f
+            } else if (deg < -90f) {
+                deg += 180f // keep text upright
+            }
             best = Segment(Offset(mx, my), deg, len)
         }
         px = x
@@ -150,11 +229,22 @@ private fun centroid(f: MapFeature): Pair<Double, Double> {
 }
 
 /** White outline made of 8 copies of the (white) text shifted by ~1.3dp around the original. */
-private fun DrawScope.drawHalo(white: TextLayoutResult, topLeft: Offset) {
+private fun DrawScope.drawHalo(
+    white: TextLayoutResult,
+    topLeft: Offset
+) {
     val d = 1.3.dp.toPx()
     for ((dx, dy) in HALO_OFFSETS) drawText(white, topLeft = Offset(topLeft.x + dx * d, topLeft.y + dy * d))
 }
 
-private val HALO_OFFSETS = listOf(
-    -1f to -1f, 0f to -1f, 1f to -1f, -1f to 0f, 1f to 0f, -1f to 1f, 0f to 1f, 1f to 1f,
-)
+private val HALO_OFFSETS =
+    listOf(
+        -1f to -1f,
+        0f to -1f,
+        1f to -1f,
+        -1f to 0f,
+        1f to 0f,
+        -1f to 1f,
+        0f to 1f,
+        1f to 1f,
+    )

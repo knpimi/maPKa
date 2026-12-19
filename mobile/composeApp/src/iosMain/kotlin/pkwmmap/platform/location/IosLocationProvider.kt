@@ -10,6 +10,7 @@ import kotlinx.cinterop.useContents
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import pkwmmap.domain.model.GeoPoint
 import platform.CoreLocation.CLAuthorizationStatus
 import platform.CoreLocation.CLLocation
 import platform.CoreLocation.CLLocationManager
@@ -23,14 +24,15 @@ import platform.CoreLocation.kCLLocationAccuracyBest
 import platform.Foundation.NSError
 import platform.Foundation.timeIntervalSince1970
 import platform.darwin.NSObject
-import pkwmmap.domain.model.GeoPoint
 
 /**
  * CoreLocation-backed provider (WGS84). Requires `NSLocationWhenInUseUsageDescription`
  * in the iosApp Info.plist.
  */
-internal class IosLocationProvider : NSObject(), LocationProvider, CLLocationManagerDelegateProtocol {
-
+internal class IosLocationProvider :
+    NSObject(),
+    LocationProvider,
+    CLLocationManagerDelegateProtocol {
     private val manager = CLLocationManager()
     private val _location = MutableStateFlow<GeoLocation?>(null)
     private val _status = MutableStateFlow(LocationStatus.PermissionRequired)
@@ -75,19 +77,26 @@ internal class IosLocationProvider : NSObject(), LocationProvider, CLLocationMan
         applyAuthorization(manager.authorizationStatus)
     }
 
-    override fun locationManager(manager: CLLocationManager, didUpdateLocations: List<*>) {
+    override fun locationManager(
+        manager: CLLocationManager,
+        didUpdateLocations: List<*>
+    ) {
         val fix = didUpdateLocations.lastOrNull() as? CLLocation ?: return
         if (fix.horizontalAccuracy < 0) return // invalid fix
         val (lat, lon) = fix.coordinate.useContents { latitude to longitude }
-        _location.value = GeoLocation(
-            point = GeoPoint(lat, lon),
-            accuracyMeters = fix.horizontalAccuracy.toFloat(),
-            timestampMillis = (fix.timestamp.timeIntervalSince1970 * 1000).toLong(),
-        )
+        _location.value =
+            GeoLocation(
+                point = GeoPoint(lat, lon),
+                accuracyMeters = fix.horizontalAccuracy.toFloat(),
+                timestampMillis = (fix.timestamp.timeIntervalSince1970 * 1000).toLong(),
+            )
         _status.value = LocationStatus.Active
     }
 
-    override fun locationManager(manager: CLLocationManager, didFailWithError: NSError) {
+    override fun locationManager(
+        manager: CLLocationManager,
+        didFailWithError: NSError
+    ) {
         if (_location.value == null) _status.value = LocationStatus.Searching
     }
 }

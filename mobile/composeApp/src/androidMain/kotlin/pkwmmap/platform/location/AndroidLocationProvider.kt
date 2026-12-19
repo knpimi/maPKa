@@ -24,17 +24,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import pkwmmap.domain.model.GeoPoint
 
-private val LOCATION_PERMISSIONS = arrayOf(
-    Manifest.permission.ACCESS_FINE_LOCATION,
-    Manifest.permission.ACCESS_COARSE_LOCATION,
-)
+private val LOCATION_PERMISSIONS =
+    arrayOf(
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+    )
 
 /**
  * Uses the platform [LocationManager] (GPS + network providers, no Google Play Services needed).
  * Fixes are WGS84 - the same datum as the OSM data - so they can be projected onto the map directly.
  */
-internal class AndroidLocationProvider(private val context: Context) : LocationProvider {
-
+internal class AndroidLocationProvider(
+    private val context: Context
+) : LocationProvider {
     private val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     private val _location = MutableStateFlow<GeoLocation?>(null)
     private val _status = MutableStateFlow(LocationStatus.PermissionRequired)
@@ -48,21 +50,31 @@ internal class AndroidLocationProvider(private val context: Context) : LocationP
     private var listening = false
     private var lastRaw: Location? = null
 
-    private val listener = object : LocationListener {
-        override fun onLocationChanged(location: Location) = onFix(location)
-        override fun onProviderEnabled(provider: String) = updateStatus()
-        override fun onProviderDisabled(provider: String) = updateStatus()
+    private val listener =
+        object : LocationListener {
+            override fun onLocationChanged(location: Location) = onFix(location)
 
-        @Deprecated("Deprecated in Java")
-        override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
-    }
+            override fun onProviderEnabled(provider: String) = updateStatus()
 
-    private fun hasPermission() = LOCATION_PERMISSIONS.any {
-        ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
-    }
+            override fun onProviderDisabled(provider: String) = updateStatus()
+
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(
+                provider: String?,
+                status: Int,
+                extras: Bundle?
+            ) = Unit
+        }
+
+    private fun hasPermission() =
+        LOCATION_PERMISSIONS.any {
+            ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
+        }
 
     override fun requestPermission() {
-        if (hasPermission()) start() else {
+        if (hasPermission()) {
+            start()
+        } else {
             permissionAsked = true
             permissionLauncher()
         }
@@ -105,30 +117,36 @@ internal class AndroidLocationProvider(private val context: Context) : LocationP
 
     private fun updateStatus() {
         if (!hasPermission()) return
-        val anyEnabled = runCatching {
-            manager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
-                manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
-        }.getOrDefault(false)
-        _status.value = when {
-            !anyEnabled -> LocationStatus.ServicesDisabled
-            _location.value != null -> LocationStatus.Active
-            else -> LocationStatus.Searching
-        }
+        val anyEnabled =
+            runCatching {
+                manager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
+                    manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+            }.getOrDefault(false)
+        _status.value =
+            when {
+                !anyEnabled -> LocationStatus.ServicesDisabled
+                _location.value != null -> LocationStatus.Active
+                else -> LocationStatus.Searching
+            }
     }
 
     private fun onFix(fix: Location) {
         if (!isBetterFix(fix, lastRaw)) return
         lastRaw = fix
-        _location.value = GeoLocation(
-            point = GeoPoint(fix.latitude, fix.longitude),
-            accuracyMeters = if (fix.hasAccuracy()) fix.accuracy else null,
-            timestampMillis = fix.time,
-        )
+        _location.value =
+            GeoLocation(
+                point = GeoPoint(fix.latitude, fix.longitude),
+                accuracyMeters = if (fix.hasAccuracy()) fix.accuracy else null,
+                timestampMillis = fix.time,
+            )
         updateStatus()
     }
 
     /** Classic "is this fix better than the current one" heuristic (prefers fresh and accurate fixes). */
-    private fun isBetterFix(new: Location, current: Location?): Boolean {
+    private fun isBetterFix(
+        new: Location,
+        current: Location?
+    ): Boolean {
         if (current == null) return true
         val ageDeltaMs = (new.elapsedRealtimeNanos - current.elapsedRealtimeNanos) / 1_000_000
         if (ageDeltaMs > TWO_MINUTES_MS) return true
@@ -152,20 +170,22 @@ internal class AndroidLocationProvider(private val context: Context) : LocationP
 actual fun rememberLocationProvider(): LocationProvider {
     val context = LocalContext.current.applicationContext
     val provider = remember { AndroidLocationProvider(context) }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        provider.onPermissionResult()
-    }
+    val launcher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            provider.onPermissionResult()
+        }
     provider.permissionLauncher = { launcher.launch(LOCATION_PERMISSIONS) }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner, provider) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_START -> provider.start()
-                Lifecycle.Event.ON_STOP -> provider.stop()
-                else -> Unit
+        val observer =
+            LifecycleEventObserver { _, event ->
+                when (event) {
+                    Lifecycle.Event.ON_START -> provider.start()
+                    Lifecycle.Event.ON_STOP -> provider.stop()
+                    else -> Unit
+                }
             }
-        }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)

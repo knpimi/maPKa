@@ -1,14 +1,14 @@
 package pkwmmap.domain.navigation
 
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import pkwmmap.domain.map.OsmMapParser
 import pkwmmap.domain.map.OsmParser
 import pkwmmap.domain.model.GeoBounds
 import pkwmmap.domain.model.GeoPoint
 import pkwmmap.domain.model.OsmBounds
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class ExternalNavigationTest {
     private val sampleOsm =

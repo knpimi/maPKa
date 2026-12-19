@@ -30,10 +30,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import kotlin.math.roundToInt
 import pkwmmap.platform.ble.BleReading
 import pkwmmap.ui.theme.AppColors
+import kotlin.math.roundToInt
 
 /**
  * Collapsible panel under the map listing the iNode beacons in range, strongest first.
@@ -63,7 +62,14 @@ fun BleSensorsPanel(
                     Column(Modifier.heightIn(max = 210.dp).verticalScroll(rememberScrollState())) {
                         readings.forEachIndexed { i, r ->
                             BeaconRow(r, strongest = i == 0)
-                            if (i < readings.lastIndex) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                            if (i <
+                                readings.lastIndex
+                            ) {
+                                HorizontalDivider(
+                                    Modifier.padding(horizontal = 16.dp),
+                                    color = MaterialTheme.colorScheme.outlineVariant
+                                )
+                            }
                         }
                     }
                 }
@@ -73,15 +79,35 @@ fun BleSensorsPanel(
 }
 
 @Composable
-private fun Header(readings: List<BleReading>, simulated: Boolean, expanded: Boolean, onToggle: () -> Unit) {
+private fun Header(
+    readings: List<BleReading>,
+    simulated: Boolean,
+    expanded: Boolean,
+    onToggle: () -> Unit
+) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(Modifier.size(9.dp).background(if (readings.isEmpty()) AppColors.Idle else if (simulated) AppColors.Warn else AppColors.Ok, CircleShape))
+        Box(
+            Modifier.size(9.dp).background(
+                if (readings.isEmpty()) {
+                    AppColors.Idle
+                } else if (simulated) {
+                    AppColors.Warn
+                } else {
+                    AppColors.Ok
+                },
+                CircleShape
+            )
+        )
         Column(Modifier.weight(1f)) {
-            Text("Czujniki BLE (${readings.size})" + if (simulated) " · symulacja" else "", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            Text(
+                "Czujniki BLE (${readings.size})" + if (simulated) " · symulacja" else "",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
             val best = readings.firstOrNull()
             Text(
                 if (best == null) "Skanowanie…" else "Najsilniejszy: ${best.id}, ${best.rssi} dBm",
@@ -91,17 +117,40 @@ private fun Header(readings: List<BleReading>, simulated: Boolean, expanded: Boo
         }
         val tint = MaterialTheme.colorScheme.onSurfaceVariant
         Canvas(Modifier.size(14.dp)) {
-            val p = Path().apply {
-                if (expanded) { moveTo(0f, size.height * 0.35f); lineTo(size.width / 2, size.height * 0.75f); lineTo(size.width, size.height * 0.35f) }
-                else { moveTo(0f, size.height * 0.75f); lineTo(size.width / 2, size.height * 0.35f); lineTo(size.width, size.height * 0.75f) }
-            }
-            drawPath(p, tint, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+            val p =
+                Path().apply {
+                    if (expanded) {
+                        moveTo(0f, size.height * 0.35f)
+                        lineTo(size.width / 2, size.height * 0.75f)
+                        lineTo(
+                            size.width,
+                            size.height * 0.35f
+                        )
+                    } else {
+                        moveTo(0f, size.height * 0.75f)
+                        lineTo(size.width / 2, size.height * 0.35f)
+                        lineTo(size.width, size.height * 0.75f)
+                    }
+                }
+            drawPath(
+                p,
+                tint,
+                style =
+                    androidx.compose.ui.graphics.drawscope.Stroke(
+                        2.dp.toPx(),
+                        cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                        join = androidx.compose.ui.graphics.StrokeJoin.Round
+                    )
+            )
         }
     }
 }
 
 @Composable
-private fun BeaconRow(r: BleReading, strongest: Boolean) {
+private fun BeaconRow(
+    r: BleReading,
+    strongest: Boolean
+) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -109,10 +158,20 @@ private fun BeaconRow(r: BleReading, strongest: Boolean) {
     ) {
         SignalBars(r.rssi)
         Text(r.id, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-        Text("${r.rssi} dBm", Modifier.width(72.dp), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.End,
-            color = if (strongest) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-        Text("~" + formatMeters(r.approxDistanceMeters), Modifier.width(64.dp), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.End,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            "${r.rssi} dBm",
+            Modifier.width(72.dp),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.End,
+            color = if (strongest) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            "~" + formatMeters(r.approxDistanceMeters),
+            Modifier.width(64.dp),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.End,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
@@ -124,13 +183,21 @@ private fun formatMeters(m: Double): String {
 /** 4-bar signal indicator: -55 dBm and above = full, -90 and below = one bar. */
 @Composable
 private fun SignalBars(rssi: Int) {
-    val level = when {
-        rssi >= -60 -> 4
-        rssi >= -70 -> 3
-        rssi >= -80 -> 2
-        else -> 1
-    }
-    val on = if (level >= 3) AppColors.Ok else if (level == 2) AppColors.Warn else AppColors.Error
+    val level =
+        when {
+            rssi >= -60 -> 4
+            rssi >= -70 -> 3
+            rssi >= -80 -> 2
+            else -> 1
+        }
+    val on =
+        if (level >= 3) {
+            AppColors.Ok
+        } else if (level == 2) {
+            AppColors.Warn
+        } else {
+            AppColors.Error
+        }
     val off = Color(0xFFDADCE0)
     Canvas(Modifier.size(width = 22.dp, height = 16.dp)) {
         val bw = size.width / 4.6f

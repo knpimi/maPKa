@@ -2,19 +2,17 @@ package pkwmmap.ui.map
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +24,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -39,8 +39,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import kotlin.math.max
-import kotlin.math.roundToInt
 import pkwmmap.domain.map.FeatureKind
 import pkwmmap.domain.map.MapFeature
 import pkwmmap.domain.map.MapScene
@@ -48,20 +46,25 @@ import pkwmmap.domain.map.WebMercator
 import pkwmmap.domain.navigation.OutOfBoundsNavigationPolicy
 import pkwmmap.platform.ble.FakeBleScanner
 import pkwmmap.platform.location.GeoLocation
-import pkwmmap.ui.ble.BleSensorsPanel
 import pkwmmap.platform.location.LocationProvider
 import pkwmmap.platform.location.LocationStatus
 import pkwmmap.platform.location.rememberLocationProvider
+import pkwmmap.ui.ble.BleSensorsPanel
 import pkwmmap.ui.theme.appFontFamily
+import kotlin.math.max
+import kotlin.math.roundToInt
 
 /** Margin (degrees, ~110 m) around the OSM bounds in which a fix is still considered "on the map". */
 private const val ON_MAP_MARGIN_DEG = 0.001
 
 @Composable
-fun MapScreen(viewModel: MapViewModel = viewModel { MapViewModel() }) {
+fun MapScreen(
+    modifier: Modifier = Modifier,
+    viewModel: MapViewModel = viewModel { MapViewModel() }
+) {
     val locationProvider = rememberLocationProvider()
     val state by viewModel.state.collectAsState()
-    Box(Modifier.fillMaxSize().background(MapStyle.background)) {
+    Box(modifier.fillMaxSize().background(MapStyle.background)) {
         when (val s = state) {
             MapUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
             is MapUiState.Error -> Text(s.message, Modifier.align(Alignment.Center).padding(24.dp))
@@ -71,7 +74,10 @@ fun MapScreen(viewModel: MapViewModel = viewModel { MapViewModel() }) {
 }
 
 @Composable
-private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
+private fun MapContent(
+    scene: MapScene,
+    locationProvider: LocationProvider
+) {
     val location by locationProvider.location.collectAsState()
     val status by locationProvider.status.collectAsState()
     val centerLat = (scene.bounds.minLat + scene.bounds.maxLat) / 2
@@ -97,19 +103,20 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
     val bleScanner = remember { FakeBleScanner() }
     val bleReadings by remember(bleScanner) { bleScanner.readings() }.collectAsState(emptyList())
     var bleExpanded by remember { mutableStateOf(false) }
-    val sensors = buildList {
-        add(
-            gpsChip(
-                status = status,
-                location = location,
-                onMap = onMap,
-                outOfBounds = outOfBounds,
-                onAsk = locationProvider::requestPermission,
-                onOutOfBoundsClick = { showOutOfBoundsDialog = true },
-            ),
-        )
-        add(SensorChipState("BLE: ${bleReadings.size} (symulacja)", Tone.Warn) { bleExpanded = !bleExpanded })
-    }
+    val sensors =
+        buildList {
+            add(
+                gpsChip(
+                    status = status,
+                    location = location,
+                    onMap = onMap,
+                    outOfBounds = outOfBounds,
+                    onAsk = locationProvider::requestPermission,
+                    onOutOfBoundsClick = { showOutOfBoundsDialog = true },
+                ),
+            )
+            add(SensorChipState("BLE: ${bleReadings.size} (symulacja)", Tone.Warn) { bleExpanded = !bleExpanded })
+        }
     val frameShape = RoundedCornerShape(20.dp)
 
     // Fixed screen layout: header on top, a map "window" below it. Only the content inside the window
@@ -119,9 +126,50 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
             SearchBarPlaceholder()
             SensorStatusRow(sensors, Modifier.padding(top = 10.dp))
         }
+        MapViewport(
+            scene = scene,
+            location = location,
+            locationProvider = locationProvider,
+            onMap = onMap,
+            stretch = stretch,
+            frameShape = frameShape,
+            modifier = Modifier.weight(1f)
+        )
+        BleSensorsPanel(
+            readings = bleReadings,
+            simulated = true,
+            expanded = bleExpanded,
+            onToggle = { bleExpanded = !bleExpanded },
+            modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+        )
+    }
+
+    if (showOutOfBoundsDialog && outOfBounds) {
+        location?.let { currentLoc ->
+            OutOfBoundsNavigationDialog(
+                departure = currentLoc.point,
+                arrival = scene.arrivalPoint,
+                onDismiss = {
+                    showOutOfBoundsDialog = false
+                    dismissedOutOfBounds = true
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun MapViewport(
+    scene: MapScene,
+    location: GeoLocation?,
+    locationProvider: LocationProvider,
+    onMap: Boolean,
+    stretch: Double,
+    frameShape: RoundedCornerShape,
+    modifier: Modifier = Modifier
+) {
     BoxWithConstraints(
-        Modifier
-            .weight(1f)
+        modifier
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp)
             .shadow(6.dp, frameShape)
@@ -136,7 +184,13 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
         // Cover scale: the data always fills the whole window, so no cut-off edge is ever visible.
         val coverScale = max(widthPx / scene.width, heightPx / scene.height)
         var camera by remember(scene) {
-            mutableStateOf(MapCamera((scene.minX + scene.maxX) / 2, (scene.minY + scene.maxY) / 2, coverScale.coerceAtMost(8.0)))
+            mutableStateOf(
+                MapCamera(
+                    (scene.minX + scene.maxX) / 2,
+                    (scene.minY + scene.maxY) / 2,
+                    coverScale.coerceAtMost(8.0)
+                )
+            )
         }
         var centeredOnFirstFix by remember(scene) { mutableStateOf(false) }
         var following by remember { mutableStateOf(false) }
@@ -148,10 +202,11 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
         LaunchedEffect(location, following) {
             val loc = location ?: return@LaunchedEffect
             if (following && onMap) {
-                camera = camera.copy(
-                    centerX = WebMercator.x(loc.point.lon),
-                    centerY = WebMercator.y(loc.point.lat),
-                )
+                camera =
+                    camera.copy(
+                        centerX = WebMercator.x(loc.point.lon),
+                        centerY = WebMercator.y(loc.point.lat),
+                    )
             }
         }
 
@@ -159,16 +214,20 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
             val loc = location ?: return@LaunchedEffect
             if (!centeredOnFirstFix && onMap) {
                 centeredOnFirstFix = true
-                camera = MapCamera(
-                    centerX = WebMercator.x(loc.point.lon),
-                    centerY = WebMercator.y(loc.point.lat),
-                    scale = (widthPx / (250.0 * stretch)).coerceIn(minScale, maxScale),
-                ).clampedTo(scene, widthPx, heightPx)
+                camera =
+                    MapCamera(
+                        centerX = WebMercator.x(loc.point.lon),
+                        centerY = WebMercator.y(loc.point.lat),
+                        scale = (widthPx / (250.0 * stretch)).coerceIn(minScale, maxScale),
+                    ).clampedTo(scene, widthPx, heightPx)
             }
         }
 
         fun zoomBy(factor: Double) {
-            camera = camera.zoomed(factor, widthPx / 2, heightPx / 2, widthPx, heightPx, minScale, maxScale).clampedTo(scene, widthPx, heightPx)
+            camera =
+                camera
+                    .zoomed(factor, widthPx / 2, heightPx / 2, widthPx, heightPx, minScale, maxScale)
+                    .clampedTo(scene, widthPx, heightPx)
         }
 
         val textMeasurer = rememberTextMeasurer(cacheSize = 256)
@@ -180,14 +239,21 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
                     detectTapGestures { tap ->
                         selected = scene.buildingAt(camera, tap, size.width.toFloat(), size.height.toFloat())
                     }
-                }
-                .pointerInput(scene) {
+                }.pointerInput(scene) {
                     detectTransformGestures { centroid, pan, zoom, _ ->
                         following = false
-                        camera = camera
-                            .zoomed(zoom.toDouble(), centroid.x, centroid.y, size.width.toFloat(), size.height.toFloat(), minScale, maxScale)
-                            .panned(pan.x, pan.y)
-                            .clampedTo(scene, size.width.toFloat(), size.height.toFloat())
+                        camera =
+                            camera
+                                .zoomed(
+                                    zoom.toDouble(),
+                                    centroid.x,
+                                    centroid.y,
+                                    size.width.toFloat(),
+                                    size.height.toFloat(),
+                                    minScale,
+                                    maxScale
+                                ).panned(pan.x, pan.y)
+                                .clampedTo(scene, size.width.toFloat(), size.height.toFloat())
                     }
                 },
         ) {
@@ -212,11 +278,12 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
                         onMap -> {
                             following = true
                             val targetScale = (widthPx / (200.0 * stretch)).coerceIn(minScale, maxScale)
-                            camera = MapCamera(
-                                centerX = WebMercator.x(loc.point.lon),
-                                centerY = WebMercator.y(loc.point.lat),
-                                scale = max(camera.scale, targetScale),
-                            )
+                            camera =
+                                MapCamera(
+                                    centerX = WebMercator.x(loc.point.lon),
+                                    centerY = WebMercator.y(loc.point.lat),
+                                    scale = max(camera.scale, targetScale),
+                                )
                         }
                     }
                 },
@@ -232,27 +299,6 @@ private fun MapContent(scene: MapScene, locationProvider: LocationProvider) {
             Attribution(Modifier.align(Alignment.Start).padding(top = 6.dp))
         }
     }
-        BleSensorsPanel(
-            readings = bleReadings,
-            simulated = true,
-            expanded = bleExpanded,
-            onToggle = { bleExpanded = !bleExpanded },
-            modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
-        )
-    }
-
-    if (showOutOfBoundsDialog && outOfBounds) {
-        location?.let { currentLoc ->
-            OutOfBoundsNavigationDialog(
-                departure = currentLoc.point,
-                arrival = scene.arrivalPoint,
-                onDismiss = {
-                    showOutOfBoundsDialog = false
-                    dismissedOutOfBounds = true
-                },
-            )
-        }
-    }
 }
 
 private fun gpsChip(
@@ -262,30 +308,45 @@ private fun gpsChip(
     outOfBounds: Boolean,
     onAsk: () -> Unit,
     onOutOfBoundsClick: () -> Unit,
-): SensorChipState = when (status) {
-    LocationStatus.PermissionRequired -> SensorChipState("GPS: brak zgody – dotknij", Tone.Error, onAsk)
-    LocationStatus.PermissionDenied -> SensorChipState("GPS: zgoda odrzucona – dotknij", Tone.Error, onAsk)
-    LocationStatus.ServicesDisabled -> SensorChipState("GPS: włącz lokalizację w telefonie", Tone.Error)
-    LocationStatus.Searching -> SensorChipState("GPS: szukam sygnału…", Tone.Warn)
-    LocationStatus.Active -> when {
-        location == null -> SensorChipState("GPS: szukam sygnału…", Tone.Warn)
-        !onMap || outOfBounds -> SensorChipState("GPS: poza obszarem mapy – nawiguj", Tone.Warn, onOutOfBoundsClick)
-        location.accuracyMeters != null -> SensorChipState("GPS ±${location.accuracyMeters.roundToInt()} m", Tone.Ok)
-        else -> SensorChipState("GPS", Tone.Ok)
+): SensorChipState =
+    when (status) {
+        LocationStatus.PermissionRequired -> SensorChipState("GPS: brak zgody – dotknij", Tone.Error, onAsk)
+        LocationStatus.PermissionDenied -> SensorChipState("GPS: zgoda odrzucona – dotknij", Tone.Error, onAsk)
+        LocationStatus.ServicesDisabled -> SensorChipState("GPS: włącz lokalizację w telefonie", Tone.Error)
+        LocationStatus.Searching -> SensorChipState("GPS: szukam sygnału…", Tone.Warn)
+        LocationStatus.Active ->
+            when {
+                location == null -> SensorChipState("GPS: szukam sygnału…", Tone.Warn)
+                !onMap || outOfBounds -> SensorChipState("GPS: poza obszarem mapy – nawiguj", Tone.Warn, onOutOfBoundsClick)
+                location.accuracyMeters != null -> SensorChipState("GPS ±${location.accuracyMeters.roundToInt()} m", Tone.Ok)
+                else -> SensorChipState("GPS", Tone.Ok)
+            }
     }
-}
 
 /** Topmost building under a screen point (point-in-polygon in Web Mercator space). */
-private fun MapScene.buildingAt(camera: MapCamera, tap: Offset, w: Float, h: Float): MapFeature? {
+private fun MapScene.buildingAt(
+    camera: MapCamera,
+    tap: Offset,
+    w: Float,
+    h: Float
+): MapFeature? {
     val wx = camera.centerX + (tap.x - w / 2) / camera.scale
     val wy = camera.centerY - (tap.y - h / 2) / camera.scale
     return features.lastOrNull { f ->
-        f.kind == FeatureKind.Building && wx >= f.minX && wx <= f.maxX && wy >= f.minY && wy <= f.maxY &&
+        f.kind == FeatureKind.Building &&
+            wx >= f.minX &&
+            wx <= f.maxX &&
+            wy >= f.minY &&
+            wy <= f.maxY &&
             pointInPolygon(f.coords, wx, wy)
     }
 }
 
-private fun pointInPolygon(c: DoubleArray, x: Double, y: Double): Boolean {
+private fun pointInPolygon(
+    c: DoubleArray,
+    x: Double,
+    y: Double
+): Boolean {
     var inside = false
     val n = c.size / 2
     var j = n - 1
@@ -300,7 +361,12 @@ private fun pointInPolygon(c: DoubleArray, x: Double, y: Double): Boolean {
     return inside
 }
 
-private fun DrawScope.drawScene(scene: MapScene, camera: MapCamera, stretch: Double, selectedId: Long?) {
+private fun DrawScope.drawScene(
+    scene: MapScene,
+    camera: MapCamera,
+    stretch: Double,
+    selectedId: Long?
+) {
     val w = size.width
     val h = size.height
     val halfW = w / 2.0 / camera.scale
@@ -314,25 +380,12 @@ private fun DrawScope.drawScene(scene: MapScene, camera: MapCamera, stretch: Dou
     val dashes = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 3.dp.toPx()))
 
     // Pass 1: filled areas. Pass 2 (below, per kind order) lines are drawn casing-first by kind group.
-    val lineKinds = HashMap<FeatureKind, MutableList<pkwmmap.domain.map.MapFeature>>()
+    val lineKinds = HashMap<FeatureKind, MutableList<MapFeature>>()
 
     for (f in scene.features) {
-        if (f.maxX < viewMinX || f.minX > viewMaxX || f.maxY < viewMinY || f.minY > viewMaxY) continue
+        if (!f.isInViewport(viewMinX, viewMaxX, viewMinY, viewMaxY)) continue
         if (f.isArea) {
-            val fill = MapStyle.fill(f.kind) ?: continue
-            buildPath(path, f.coords, camera, w, h, close = true)
-            drawPath(path, fill)
-            when (f.kind) {
-                FeatureKind.Building ->
-                    if (f.id == selectedId) {
-                        drawPath(path, MapStyle.selectedFill)
-                        drawPath(path, MapStyle.selected, style = Stroke(2.5.dp.toPx(), join = StrokeJoin.Round))
-                    } else {
-                        drawPath(path, MapStyle.buildingOutline, style = Stroke(1.dp.toPx()))
-                    }
-                FeatureKind.Parking -> drawPath(path, MapStyle.parkingOutline, style = Stroke(1.dp.toPx()))
-                else -> Unit
-            }
+            drawAreaFeature(f, path, camera, selectedId)
         } else {
             lineKinds.getOrPut(f.kind) { ArrayList() }.add(f)
         }
@@ -340,33 +393,91 @@ private fun DrawScope.drawScene(scene: MapScene, camera: MapCamera, stretch: Dou
 
     // Lines in layer (enum) order; casings of one kind are drawn before its fills.
     for (kind in FeatureKind.entries) {
-        val feats = lineKinds[kind] ?: continue
-        val line = MapStyle.line(kind) ?: continue
-        val fillPx = max(line.minDp.dp.toPx(), (line.meters * stretch * camera.scale).toFloat())
-        if (line.casing != null) {
-            val casingPx = fillPx + 2.dp.toPx()
-            for (f in feats) {
-                buildPath(path, f.coords, camera, w, h, close = false)
-                drawPath(path, line.casing, style = Stroke(casingPx, cap = StrokeCap.Round, join = StrokeJoin.Round))
-            }
-        }
-        for (f in feats) {
-            buildPath(path, f.coords, camera, w, h, close = false)
-            drawPath(
-                path,
-                line.color,
-                style = Stroke(
-                    width = fillPx,
-                    cap = if (line.dashed) StrokeCap.Butt else StrokeCap.Round,
-                    join = StrokeJoin.Round,
-                    pathEffect = if (line.dashed) dashes else null,
-                ),
-            )
+        val feats = lineKinds[kind]
+        val line = MapStyle.line(kind)
+        if (feats != null && line != null) {
+            drawLineGroup(feats, line, path, camera, stretch, dashes)
         }
     }
 }
 
-private fun buildPath(path: Path, coords: DoubleArray, camera: MapCamera, w: Float, h: Float, close: Boolean) {
+private fun MapFeature.isInViewport(
+    viewMinX: Double,
+    viewMaxX: Double,
+    viewMinY: Double,
+    viewMaxY: Double
+): Boolean {
+    val overlapsX = maxX >= viewMinX && minX <= viewMaxX
+    val overlapsY = maxY >= viewMinY && minY <= viewMaxY
+    return overlapsX && overlapsY
+}
+
+private fun DrawScope.drawAreaFeature(
+    feature: MapFeature,
+    path: Path,
+    camera: MapCamera,
+    selectedId: Long?
+) {
+    val fill = MapStyle.fill(feature.kind) ?: return
+    buildPath(path, feature.coords, camera, size.width, size.height, close = true)
+    drawPath(path, fill)
+    when (feature.kind) {
+        FeatureKind.Building -> drawBuildingOutline(feature, path, selectedId)
+        FeatureKind.Parking -> drawPath(path, MapStyle.parkingOutline, style = Stroke(1.dp.toPx()))
+        else -> Unit
+    }
+}
+
+private fun DrawScope.drawBuildingOutline(
+    feature: MapFeature,
+    path: Path,
+    selectedId: Long?
+) {
+    if (feature.id == selectedId) {
+        drawPath(path, MapStyle.selectedFill)
+        drawPath(path, MapStyle.selected, style = Stroke(2.5.dp.toPx(), join = StrokeJoin.Round))
+    } else {
+        drawPath(path, MapStyle.buildingOutline, style = Stroke(1.dp.toPx()))
+    }
+}
+
+private fun DrawScope.drawLineGroup(
+    feats: List<MapFeature>,
+    line: MapStyle.Line,
+    path: Path,
+    camera: MapCamera,
+    stretch: Double,
+    dashes: PathEffect
+) {
+    val fillPx = max(line.minDp.dp.toPx(), (line.meters * stretch * camera.scale).toFloat())
+    if (line.casing != null) {
+        val casingPx = fillPx + 2.dp.toPx()
+        for (f in feats) {
+            buildPath(path, f.coords, camera, size.width, size.height, close = false)
+            drawPath(path, line.casing, style = Stroke(casingPx, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+    }
+    val stroke =
+        Stroke(
+            width = fillPx,
+            cap = if (line.dashed) StrokeCap.Butt else StrokeCap.Round,
+            join = StrokeJoin.Round,
+            pathEffect = if (line.dashed) dashes else null,
+        )
+    for (f in feats) {
+        buildPath(path, f.coords, camera, size.width, size.height, close = false)
+        drawPath(path, line.color, style = stroke)
+    }
+}
+
+private fun buildPath(
+    path: Path,
+    coords: DoubleArray,
+    camera: MapCamera,
+    w: Float,
+    h: Float,
+    close: Boolean
+) {
     path.rewind()
     var i = 0
     while (i < coords.size) {
@@ -378,11 +489,16 @@ private fun buildPath(path: Path, coords: DoubleArray, camera: MapCamera, w: Flo
     if (close) path.close()
 }
 
-private fun DrawScope.drawUser(location: GeoLocation, camera: MapCamera, stretch: Double) {
-    val center = Offset(
-        camera.toScreenX(WebMercator.x(location.point.lon), size.width),
-        camera.toScreenY(WebMercator.y(location.point.lat), size.height),
-    )
+private fun DrawScope.drawUser(
+    location: GeoLocation,
+    camera: MapCamera,
+    stretch: Double
+) {
+    val center =
+        Offset(
+            camera.toScreenX(WebMercator.x(location.point.lon), size.width),
+            camera.toScreenY(WebMercator.y(location.point.lat), size.height),
+        )
     val dotRadius = 8.dp.toPx()
     location.accuracyMeters?.let { acc ->
         val accPx = (acc * stretch * camera.scale).toFloat()

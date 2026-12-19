@@ -1,10 +1,10 @@
 package pkwmmap.domain.map
 
+import pkwmmap.domain.model.GeoPoint
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.ln
 import kotlin.math.tan
-import pkwmmap.domain.model.GeoPoint
 
 /** Spherical Web Mercator (EPSG:3857) in meters. OSM data and GPS fixes both use WGS84, so they line up. */
 object WebMercator {
@@ -22,4 +22,7 @@ object WebMercator {
     fun project(p: GeoPoint): MercatorPoint = MercatorPoint(x(p.lon), y(p.lat))
 }
 
-data class MercatorPoint(val x: Double, val y: Double)
+data class MercatorPoint(
+    val x: Double,
+    val y: Double
+)

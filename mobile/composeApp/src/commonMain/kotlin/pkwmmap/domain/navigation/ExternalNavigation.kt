@@ -1,12 +1,12 @@
 package pkwmmap.domain.navigation
 
-import kotlin.math.abs
-import kotlin.math.roundToLong
 import pkwmmap.domain.map.OsmData
 import pkwmmap.domain.model.GeoBounds
 import pkwmmap.domain.model.GeoPoint
 import pkwmmap.domain.model.OsmBounds
 import pkwmmap.domain.model.OsmBuilding
+import kotlin.math.abs
+import kotlin.math.roundToLong
 
 /**
  * Supported external navigation systems for guiding users who are outside `map.osm` bounds
@@ -93,11 +93,15 @@ object CampusArrivalPoint {
  * Evaluates whether a GPS coordinate lies outside the bounds of `map.osm`.
  */
 object OutOfBoundsNavigationPolicy {
-    fun isOutOfBounds(point: GeoPoint, bounds: GeoBounds?): Boolean =
-        bounds != null && !bounds.contains(point)
+    fun isOutOfBounds(
+        point: GeoPoint,
+        bounds: GeoBounds?
+    ): Boolean = bounds != null && !bounds.contains(point)
 
-    fun isOutOfBounds(point: GeoPoint, bounds: OsmBounds?): Boolean =
-        bounds != null && !bounds.contains(point)
+    fun isOutOfBounds(
+        point: GeoPoint,
+        bounds: OsmBounds?
+    ): Boolean = bounds != null && !bounds.contains(point)
 }
 
 /**

@@ -97,7 +97,9 @@ ktlint {
     filter {
         exclude("**/generated/**")
         exclude { element ->
-            element.file.path.replace('\\', '/').contains("/build/generated/")
+            element.file.path
+                .replace('\\', '/')
+                .contains("/build/generated/")
         }
     }
 }

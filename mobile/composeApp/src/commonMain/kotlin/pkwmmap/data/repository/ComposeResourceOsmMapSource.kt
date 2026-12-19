@@ -5,6 +5,5 @@ import pkwmmap.generated.resources.Res
 
 class ComposeResourceOsmMapSource : OsmMapSource {
     @OptIn(ExperimentalResourceApi::class)
-    override suspend fun loadOsmXml(): String =
-        Res.readBytes("files/map.osm").decodeToString()
+    override suspend fun loadOsmXml(): String = Res.readBytes("files/map.osm").decodeToString()
 }

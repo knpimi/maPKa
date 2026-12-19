@@ -1,6 +1,7 @@
 package pkwmmap
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -13,13 +14,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import pkwmmap.data.repository.AndroidAssetOsmMapSource
 import pkwmmap.data.repository.ComposeResourceOsmMapSource
 import pkwmmap.platform.location.AndroidGpsLocationTracker
 import pkwmmap.ui.map.CampusMapController
 import pkwmmap.ui.map.CampusMapScreen
 
 class MainActivity : ComponentActivity() {
+    @SuppressLint("RememberReturnType", "OpaqueUnitKey")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
