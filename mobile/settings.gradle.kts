@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PKWMmapFrontend"
+rootProject.name = "maPKa"
 include(":composeApp")
