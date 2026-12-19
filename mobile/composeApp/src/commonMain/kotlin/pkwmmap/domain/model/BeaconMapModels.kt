@@ -2,7 +2,7 @@ package pkwmmap.domain.model
 
 /**
  * A physical location on the indoor floorplan bound to a BLE beacon.
- * Coordinates [x] and [y] are either in meters or normalized (0.0..1.0) per the PKWMmap API contract.
+ * Coordinates [x] and [y] are either in meters or normalized (0.0..1.0) per the maPKa API contract.
  */
 data class BeaconNode(
     val id: String,

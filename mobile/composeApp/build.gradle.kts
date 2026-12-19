@@ -1,86 +1,66 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.plugin.compose")
-    id("io.gitlab.arturbosch.detekt")
-    id("org.jlleitschuh.gradle.ktlint")
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
+}
+
+kotlin {
+    androidTarget {
+        compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+    }
+    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "ComposeApp"
+            isStatic = true
+        }
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.material3)
+            implementation(compose.components.resources)
+            implementation(libs.jetbrains.lifecycle.viewmodel.compose)
+            implementation(libs.kotlinx.coroutines.core)
+        }
+        androidMain.dependencies {
+            implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.lifecycle.runtime.compose)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+    }
 }
 
 android {
     namespace = "pkwmmap"
-    compileSdk = 37
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "pkwmmap.app"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "1.0"
+        versionName = "0.1.0"
     }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-        }
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    buildFeatures {
-        compose = true
+    packaging {
+        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
-
-    lint {
-        abortOnError = true
-        warningsAsErrors = false
-        checkReleaseBuilds = false
-    }
-
-    sourceSets {
-        getByName("main") {
-            manifest.srcFile("src/androidMain/AndroidManifest.xml")
-            kotlin.directories.addAll(listOf("src/commonMain/kotlin", "src/androidMain/kotlin"))
-            res.directories.addAll(listOf("src/androidMain/res", "src/commonMain/composeResources"))
-        }
-        getByName("test") {
-            kotlin.directories.add("src/commonTest/kotlin")
-        }
+    buildTypes {
+        getByName("release") { isMinifyEnabled = false }
     }
 }
 
-detekt {
-    buildUponDefaultConfig = true
-    allRules = false
-    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
-    source.setFrom(
-        files(
-            "src/commonMain/kotlin",
-            "src/androidMain/kotlin",
-            "src/commonTest/kotlin"
-        )
-    )
-}
-
-ktlint {
-    android.set(true)
-    ignoreFailures.set(false)
-}
-
-dependencies {
-    implementation("androidx.core:core-ktx:1.18.0")
-    implementation("androidx.activity:activity-compose:1.10.1")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
-    implementation("androidx.compose.ui:ui:1.10.5")
-    implementation("androidx.compose.ui:ui-graphics:1.10.5")
-    implementation("androidx.compose.foundation:foundation:1.10.5")
-    implementation("androidx.compose.material3:material3:1.5.0-beta01")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
-
-    detektPlugins("io.nlopez.compose.rules:detekt:0.6.8")
-    ktlintRuleset("io.nlopez.compose.rules:ktlint:0.6.8")
-
-    testImplementation("junit:junit:4.13.2")
-    testImplementation(kotlin("test-junit"))
+compose.resources {
+    packageOfResClass = "pkwmmap.generated.resources"
+    generateResClass = always
 }
