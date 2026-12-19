@@ -50,9 +50,18 @@ data class BuildingInfo(
     val floors: List<FloorInfo>
 )
 
+data class RoomSearchMatch(
+    val building: BuildingInfo,
+    val floorIndex: Int,
+    val floor: FloorInfo,
+    val room: FloorRoom
+)
+
 object BuildingFloorRegistry {
 
     private val buildings: Map<String, BuildingInfo> by lazy { buildRegistry() }
+
+    fun allBuildings(): List<BuildingInfo> = buildings.values.toList()
 
     fun getBuilding(campusCode: String): BuildingInfo? = buildings[campusCode.lowercase()]
 
@@ -61,6 +70,32 @@ object BuildingFloorRegistry {
 
     fun defaultFloor(campusCode: String): FloorInfo? =
         getBuilding(campusCode)?.floors?.firstOrNull()
+
+    fun searchRooms(query: String, limit: Int = 8): List<RoomSearchMatch> {
+        val trimmed = query.trim().lowercase()
+        if (trimmed.isEmpty()) return emptyList()
+
+        val matches = mutableListOf<RoomSearchMatch>()
+        for (building in buildings.values) {
+            building.floors.forEachIndexed { floorIndex, floor ->
+                for (room in floor.rooms) {
+                    val typeLabel = roomTypePolish(room.type)
+                    val hay = "${room.name} ${room.id} ${building.name} ${building.code} ${floor.label} $typeLabel".lowercase()
+                    if (hay.contains(trimmed)) {
+                        matches.add(RoomSearchMatch(building, floorIndex, floor, room))
+                        if (matches.size >= limit) return matches
+                    }
+                }
+            }
+        }
+        return matches
+    }
+
+    fun roomTypePolish(type: String): String = when (type) {
+        "classroom" -> "Sala zajęciowa / Laboratorium"
+        "office" -> "Pokój / Dziekanat / Biuro"
+        else -> "Strefa wspólna"
+    }
 
     private fun buildRegistry(): Map<String, BuildingInfo> {
         val map = mutableMapOf<String, BuildingInfo>()
