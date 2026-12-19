@@ -4,7 +4,7 @@ Instructions for AI coding agents working in the **PKWMmap** monorepo.
 
 ## Role & Ownership Boundary
 
-We own **Frontend / Mobile (`frontend/`)** and **API Contract Docs (`docs/`)**.
+We own **Mobile (`mobile/`)**, **Frontend (`frontend/`)**, and **API Contract Docs (`docs/`)**.
 - **DO NOT** create, modify, or delete files inside `backend/` unless explicitly instructed by the user. The Go + Docker backend is developed by a separate backend team.
 - All backend integration expectations must be documented in `documentation.md` and `docs/api-contract.md`.
 
@@ -14,7 +14,7 @@ We own **Frontend / Mobile (`frontend/`)** and **API Contract Docs (`docs/`)**.
 Functional requirements and MVP milestones live in `documentation.md`, and the HTTP/JSON contract lives in `docs/api-contract.md`.
 
 Core components:
-1. **Mobile App (`frontend/`)** — Kotlin Multiplatform (KMP) + Compose Multiplatform thin client targeting **Android** (`androidMain`) and **iOS** (`iosMain`, `iosApp`).
+1. **Mobile App (`mobile/`)** — Kotlin Multiplatform (KMP) + Compose Multiplatform thin client targeting **Android** (`androidMain`) and **iOS** (`iosMain`, `iosApp`).
 2. **Backend (`backend/`)** — External Go + Docker service (owned by the backend team) providing beacon coordinates, floor maps, room details/schedules, and shortest-path routing (`GET /route`).
 
 ## Thin Mobile Client Architecture
@@ -29,7 +29,7 @@ Core components:
 ```text
 pkwmmap/
 ├── backend/          # Owned by Backend Team (DO NOT TOUCH)
-├── frontend/         # KMP Mobile App (Android & iOS)
+├── mobile/           # KMP Mobile App (Android & iOS)
 │   ├── composeApp/
 │   │   └── src/
 │   │       ├── commonMain/
