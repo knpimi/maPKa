@@ -7,6 +7,7 @@ import urllib.request
 
 MOBILE_ROLE_ID = "1557494151061180556"
 BACKEND_ROLE_ID = "1574461892108226694"
+ADMIN_PANEL_ROLE_ID = "1582811237685665912"
 
 TAG_IDS = {
     "pull_request": "1574482634346864831",  # PR
@@ -88,16 +89,29 @@ def analyze_pr(files: list[dict], pr_title: str, pr_body: str, pr_labels: set[st
     title_lower = pr_title.lower()
     body_lower = pr_body.lower()
 
-    has_frontend = any(p.startswith(("frontend/", "mobile/")) for p in paths)
-    has_backend = any(p.startswith(("backend/", "server/", "api/")) for p in paths)
-    has_ci = any(
-        p.startswith((".github/", "infra/", "deploy/"))
-        or "dockerfile" in p.lower()
-        or "docker-compose" in p.lower()
-        for p in paths
+    has_mobile = any(p.startswith("mobile/") for p in paths) or bool(
+        {"mobile", "android", "ios"} & pr_labels
     )
-    has_docs = any(p.startswith("docs/") for p in paths) or (
-        bool(paths) and all(p.lower().endswith(".md") for p in paths)
+    has_admin_panel = any(p.startswith(("frontend/", "admin/", "web/")) for p in paths) or bool(
+        {"admin-panel", "admin", "web", "frontend"} & pr_labels
+    )
+    has_frontend = has_mobile or has_admin_panel
+    has_backend = any(p.startswith(("backend/", "server/", "api/")) for p in paths) or bool(
+        {"backend", "server", "api"} & pr_labels
+    )
+    has_ci = (
+        any(
+            p.startswith((".github/", "infra/", "deploy/"))
+            or "dockerfile" in p.lower()
+            or "docker-compose" in p.lower()
+            for p in paths
+        )
+        or bool({"ci", "infra", "ci/infra", "devops"} & pr_labels)
+    )
+    has_docs = (
+        any(p.startswith("docs/") for p in paths)
+        or (bool(paths) and all(p.lower().endswith(".md") for p in paths))
+        or bool({"docs", "documentation"} & pr_labels)
     )
 
     is_breaking = (
@@ -139,14 +153,16 @@ def analyze_pr(files: list[dict], pr_title: str, pr_body: str, pr_labels: set[st
 
     tag_ids = [TAG_IDS[k] for k in candidates if TAG_IDS.get(k)][:5]
 
-    # Smart role targeting: ping only relevant teams, or both for cross-cutting/root PRs
+    # Smart role targeting: ping only relevant teams, or all teams for cross-cutting/root PRs
     roles_to_ping = []
-    if has_frontend:
+    if has_mobile:
         roles_to_ping.append(MOBILE_ROLE_ID)
+    if has_admin_panel:
+        roles_to_ping.append(ADMIN_PANEL_ROLE_ID)
     if has_backend:
         roles_to_ping.append(BACKEND_ROLE_ID)
     if not roles_to_ping:
-        roles_to_ping = [MOBILE_ROLE_ID, BACKEND_ROLE_ID]
+        roles_to_ping = [MOBILE_ROLE_ID, ADMIN_PANEL_ROLE_ID, BACKEND_ROLE_ID]
 
     return {
         "tag_ids": tag_ids,
