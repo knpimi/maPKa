@@ -1,3 +1,5 @@
-function App(){
-  return (<p>chuj nie Golab</p>)
+function App() {
+  return <p>chuj nie Golab</p>;
 }
+
+export default App;
