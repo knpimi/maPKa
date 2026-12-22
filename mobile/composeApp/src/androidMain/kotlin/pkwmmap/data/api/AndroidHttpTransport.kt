@@ -1,3 +1,5 @@
+@file:Suppress("MatchingDeclarationName")
+
 package pkwmmap.data.api
 
 import android.content.Context
@@ -39,26 +41,30 @@ private class AndroidHttpTransport : HttpTransport {
     override suspend fun get(
         url: String,
         headers: Map<String, String>,
-    ): HttpResponse = withContext(Dispatchers.IO) {
-        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 4_000
-            readTimeout = 6_000
-            setRequestProperty("Accept", "application/json")
-            setRequestProperty("Accept-Language", "pl")
-            headers.forEach { (k, v) -> setRequestProperty(k, v) }
+    ): HttpResponse =
+        withContext(Dispatchers.IO) {
+            val conn =
+                (URL(url).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 4_000
+                    readTimeout = 6_000
+                    setRequestProperty("Accept", "application/json")
+                    setRequestProperty("Accept-Language", "pl")
+                    headers.forEach { (k, v) -> setRequestProperty(k, v) }
+                }
+            try {
+                val code = conn.responseCode
+                val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+                val body =
+                    stream
+                        ?.use { input ->
+                            BufferedReader(InputStreamReader(input, Charsets.UTF_8)).readText()
+                        }.orEmpty()
+                HttpResponse(statusCode = code, body = body)
+            } finally {
+                conn.disconnect()
+            }
         }
-        try {
-            val code = conn.responseCode
-            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
-            val body = stream?.use { input ->
-                BufferedReader(InputStreamReader(input, Charsets.UTF_8)).readText()
-            }.orEmpty()
-            HttpResponse(statusCode = code, body = body)
-        } finally {
-            conn.disconnect()
-        }
-    }
 }
 
 actual fun createPlatformHttpTransport(): HttpTransport = AndroidHttpTransport()

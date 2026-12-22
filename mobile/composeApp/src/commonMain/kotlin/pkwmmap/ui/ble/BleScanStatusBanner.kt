@@ -23,10 +23,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 import pkwmmap.platform.ble.BleScanStatus
 import pkwmmap.ui.map.BleSourceMode
 import pkwmmap.ui.theme.AppColors
+import kotlin.math.roundToInt
 
 @Composable
 fun BleScanStatusBanner(
@@ -41,37 +41,42 @@ fun BleScanStatusBanner(
     modifier: Modifier = Modifier,
 ) {
     val isMock = sourceMode == BleSourceMode.MOCK
-    val needsAction = !isMock && (
-        scanStatus == BleScanStatus.MISSING_PERMISSIONS ||
-            scanStatus == BleScanStatus.BLUETOOTH_OFF ||
-            scanStatus == BleScanStatus.IDLE
-        )
+    val needsAction =
+        !isMock &&
+            (
+                scanStatus == BleScanStatus.MISSING_PERMISSIONS ||
+                    scanStatus == BleScanStatus.BLUETOOTH_OFF ||
+                    scanStatus == BleScanStatus.IDLE
+            )
 
-    val dotColor = when {
-        isMock -> AppColors.Warn
-        scanStatus == BleScanStatus.MISSING_PERMISSIONS ||
-            scanStatus == BleScanStatus.BLUETOOTH_OFF ||
-            scanStatus == BleScanStatus.NO_HARDWARE ||
-            scanStatus == BleScanStatus.ERROR -> AppColors.Error
-        detectedCount > 0 -> AppColors.Ok
-        scanStatus == BleScanStatus.SCANNING -> AppColors.CyanAccent
-        else -> AppColors.Idle
-    }
+    val dotColor =
+        when {
+            isMock -> AppColors.Warn
+            scanStatus == BleScanStatus.MISSING_PERMISSIONS ||
+                scanStatus == BleScanStatus.BLUETOOTH_OFF ||
+                scanStatus == BleScanStatus.NO_HARDWARE ||
+                scanStatus == BleScanStatus.ERROR -> AppColors.Error
+            detectedCount > 0 -> AppColors.Ok
+            scanStatus == BleScanStatus.SCANNING -> AppColors.CyanAccent
+            else -> AppColors.Idle
+        }
 
-    val title = when {
-        isMock -> "MOCK BLE (6.7 Hz) • $detectedCount iNode"
-        scanStatus == BleScanStatus.MISSING_PERMISSIONS -> "Brak uprawnień BLE — dotknij, aby włączyć"
-        scanStatus == BleScanStatus.BLUETOOTH_OFF -> "Bluetooth wyłączony — włącz BT"
-        scanStatus == BleScanStatus.NO_HARDWARE -> "Brak modułu BLE w urządzeniu"
-        scanStatus == BleScanStatus.ERROR -> "Błąd skanera BLE"
-        detectedCount > 0 -> "BLE LIVE • wykryto $detectedCount (dopas. $matchedCount)"
-        scanStatus == BleScanStatus.SCANNING -> "Skanowanie BLE (szukam iNode)..."
-        else -> "Skaner BLE gotowy — dotknij"
-    }
+    val title =
+        when {
+            isMock -> "MOCK BLE (6.7 Hz) • $detectedCount iNode"
+            scanStatus == BleScanStatus.MISSING_PERMISSIONS -> "Brak uprawnień BLE — dotknij, aby włączyć"
+            scanStatus == BleScanStatus.BLUETOOTH_OFF -> "Bluetooth wyłączony — włącz BT"
+            scanStatus == BleScanStatus.NO_HARDWARE -> "Brak modułu BLE w urządzeniu"
+            scanStatus == BleScanStatus.ERROR -> "Błąd skanera BLE"
+            detectedCount > 0 -> "BLE LIVE • wykryto $detectedCount (dopas. $matchedCount)"
+            scanStatus == BleScanStatus.SCANNING -> "Skanowanie BLE (szukam iNode)..."
+            else -> "Skaner BLE gotowy — dotknij"
+        }
 
-    val coordSubtitle = userPosition?.let { (x, y) ->
-        "Pozycja (x=${formatTwoDecimals(x)}, y=${formatTwoDecimals(y)})"
-    } ?: statusDetail
+    val coordSubtitle =
+        userPosition?.let { (x, y) ->
+            "Pozycja (x=${formatTwoDecimals(x)}, y=${formatTwoDecimals(y)})"
+        } ?: statusDetail
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -80,23 +85,26 @@ fun BleScanStatusBanner(
         border = BorderStroke(1.dp, if (needsAction) AppColors.Warn.copy(alpha = 0.7f) else AppColors.BorderSubtle),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 7.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(dotColor),
+                modifier =
+                    Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(dotColor),
             )
 
             Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(enabled = needsAction, onClick = onRequestBlePermissions),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .clickable(enabled = needsAction, onClick = onRequestBlePermissions),
             ) {
                 Text(
                     text = title,
@@ -161,11 +169,12 @@ private fun MiniToggleChip(
     onClick: () -> Unit,
 ) {
     Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(if (selected) selectedColor else Color.Transparent)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 7.dp, vertical = 4.dp),
+        modifier =
+            Modifier
+                .clip(RoundedCornerShape(6.dp))
+                .background(if (selected) selectedColor else Color.Transparent)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 7.dp, vertical = 4.dp),
     ) {
         Text(
             text = label,

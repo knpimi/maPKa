@@ -61,9 +61,10 @@ fun WmPkTopHeader(
         border = BorderStroke(1.dp, AppColors.BorderSubtle.copy(alpha = 0.65f)),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -82,10 +83,11 @@ fun WmPkTopHeader(
             Surface(
                 shape = RoundedCornerShape(8.dp),
                 color = if (isIndoor) AppColors.CyanTintBg else AppColors.SurfaceElevated,
-                border = BorderStroke(
-                    width = 1.dp,
-                    color = if (isIndoor) AppColors.CyanBorder else AppColors.BorderStrong,
-                ),
+                border =
+                    BorderStroke(
+                        width = 1.dp,
+                        color = if (isIndoor) AppColors.CyanBorder else AppColors.BorderStrong,
+                    ),
                 modifier = Modifier.clickable(onClick = onBadgeClick),
             ) {
                 Text(
@@ -105,10 +107,11 @@ fun WmPkTopHeader(
 @Composable
 private fun PkEmblem(modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(Color.White)
-            .border(1.dp, AppColors.BorderStrong, RoundedCornerShape(6.dp)),
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color.White)
+                .border(1.dp, AppColors.BorderStrong, RoundedCornerShape(6.dp)),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -148,9 +151,10 @@ fun NavigationModeSwitch(
         border = BorderStroke(1.dp, AppColors.BorderSubtle),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(3.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(3.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             ModeSegment(
@@ -179,9 +183,10 @@ private fun ModeSegment(
     val bgColor = if (selected) AppColors.SurfacePill else Color.Transparent
     val border = if (selected) BorderStroke(1.dp, AppColors.BorderStrong) else null
     Surface(
-        modifier = modifier
-            .clip(RoundedCornerShape(9.dp))
-            .clickable(onClick = onClick),
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(9.dp))
+                .clickable(onClick = onClick),
         shape = RoundedCornerShape(9.dp),
         color = bgColor,
         border = border,
@@ -194,9 +199,10 @@ private fun ModeSegment(
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 9.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 9.dp),
         )
     }
 }
@@ -214,15 +220,17 @@ fun NavigationSearchBar(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),
             color = AppColors.SurfaceCard,
-            border = BorderStroke(
-                width = 1.dp,
-                color = if (query.isNotBlank()) AppColors.CyanBorder else AppColors.BorderSubtle,
-            ),
+            border =
+                BorderStroke(
+                    width = 1.dp,
+                    color = if (query.isNotBlank()) AppColors.CyanBorder else AppColors.BorderSubtle,
+                ),
         ) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -265,10 +273,11 @@ fun NavigationSearchBar(
                         text = "✕",
                         style = MaterialTheme.typography.labelLarge,
                         color = AppColors.TextSecondary,
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .clickable { onQueryChange("") }
-                            .padding(horizontal = 4.dp, vertical = 2.dp),
+                        modifier =
+                            Modifier
+                                .clip(CircleShape)
+                                .clickable { onQueryChange("") }
+                                .padding(horizontal = 4.dp, vertical = 2.dp),
                     )
                 }
             }
@@ -306,17 +315,19 @@ private fun SearchResultsDropdown(
             )
         } else {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 220.dp)
-                    .verticalScroll(rememberScrollState()),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 220.dp)
+                        .verticalScroll(rememberScrollState()),
             ) {
                 results.forEachIndexed { idx, match ->
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSelectResult(match) }
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable { onSelectResult(match) }
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
@@ -327,8 +338,9 @@ private fun SearchResultsDropdown(
                                 color = AppColors.TextPrimary,
                             )
                             Text(
-                                text = "${match.building.name} • ${match.floor.label} • " +
-                                    BuildingFloorRegistry.roomTypePolish(match.room.type),
+                                text =
+                                    "${match.building.name} • ${match.floor.label} • " +
+                                        BuildingFloorRegistry.roomTypePolish(match.room.type),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = AppColors.TextSecondary,
                                 maxLines = 1,
@@ -368,25 +380,28 @@ fun VerticalFloorRail(
         shadowElevation = 6.dp,
     ) {
         Column(
-            modifier = Modifier
-                .heightIn(max = 176.dp)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .heightIn(max = 176.dp)
+                    .verticalScroll(rememberScrollState()),
         ) {
             indexedFloorsDesc.forEachIndexed { pos, floorIndex ->
                 val floor = floors[floorIndex]
                 val isSelected = floorIndex == selectedIndex
-                val shortLabel = when (floor.number) {
-                    0 -> "Parter"
-                    else -> "P${floor.number}"
-                }
+                val shortLabel =
+                    when (floor.number) {
+                        0 -> "Parter"
+                        else -> "P${floor.number}"
+                    }
                 val displayText = if (isSelected) "$shortLabel (Aktywne)" else shortLabel
 
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(if (isSelected) AppColors.SurfacePill else Color.Transparent)
-                        .clickable { onSelectFloor(floorIndex) }
-                        .padding(horizontal = 8.dp, vertical = 9.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .background(if (isSelected) AppColors.SurfacePill else Color.Transparent)
+                            .clickable { onSelectFloor(floorIndex) }
+                            .padding(horizontal = 8.dp, vertical = 9.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -415,9 +430,10 @@ fun MiniMapSwitchCard(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier
-            .width(104.dp)
-            .clickable(onClick = onClick),
+        modifier =
+            modifier
+                .width(104.dp)
+                .clickable(onClick = onClick),
         shape = RoundedCornerShape(12.dp),
         color = AppColors.SurfaceCard.copy(alpha = 0.94f),
         border = BorderStroke(1.dp, AppColors.BorderStrong),
@@ -429,10 +445,11 @@ fun MiniMapSwitchCard(
         ) {
             MiniMapPreviewGraphic(
                 isIndoor = isIndoor,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-                    .clip(RoundedCornerShape(8.dp)),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .clip(RoundedCornerShape(8.dp)),
             )
             Spacer(modifier = Modifier.height(5.dp))
             Text(
@@ -455,9 +472,10 @@ private fun MiniMapPreviewGraphic(
     Canvas(modifier = modifier) {
         if (isIndoor) {
             drawRect(
-                brush = Brush.linearGradient(
-                    colors = listOf(Color(0xFFE9E5D8), Color(0xFFD5E6C8)),
-                ),
+                brush =
+                    Brush.linearGradient(
+                        colors = listOf(Color(0xFFE9E5D8), Color(0xFFD5E6C8)),
+                    ),
             )
             // Stylized campus blocks & walkways
             drawRoundRect(
@@ -488,12 +506,13 @@ private fun MiniMapPreviewGraphic(
             val pinCenter = Offset(size.width * 0.52f, size.height * 0.44f)
             drawCircle(Color(0xFF1D4ED8), radius = 8.5f, center = pinCenter)
             drawCircle(Color.White, radius = 3.2f, center = pinCenter)
-            val tail = Path().apply {
-                moveTo(pinCenter.x - 6f, pinCenter.y + 4f)
-                lineTo(pinCenter.x + 6f, pinCenter.y + 4f)
-                lineTo(pinCenter.x, pinCenter.y + 15f)
-                close()
-            }
+            val tail =
+                Path().apply {
+                    moveTo(pinCenter.x - 6f, pinCenter.y + 4f)
+                    lineTo(pinCenter.x + 6f, pinCenter.y + 4f)
+                    lineTo(pinCenter.x, pinCenter.y + 15f)
+                    close()
+                }
             drawPath(tail, Color(0xFF1D4ED8))
         } else {
             drawRect(AppColors.FloorCanvasBg)

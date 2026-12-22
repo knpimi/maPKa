@@ -14,18 +14,19 @@ data class BackendBeaconDto(
     val isActive: Boolean = true,
     val notes: String? = null,
 ) {
-    fun toBeaconNode(): BeaconNode = BeaconNode(
-        id = id,
-        beaconId = id,
-        label = name.ifBlank { id },
-        x = x,
-        y = y,
-        frameType = "iNode",
-        macAddress = mac,
-        buildingId = buildingId,
-        floorId = floorId,
-        txPowerAt1m = txPower,
-    )
+    fun toBeaconNode(): BeaconNode =
+        BeaconNode(
+            id = id,
+            beaconId = id,
+            label = name.ifBlank { id },
+            x = x,
+            y = y,
+            frameType = "iNode",
+            macAddress = mac,
+            buildingId = buildingId,
+            floorId = floorId,
+            txPowerAt1m = txPower,
+        )
 }
 
 data class BackendRoutePointDto(
@@ -90,21 +91,23 @@ class PkwmBackendApi(
             )
         }
 
-        val healthOk = healthResp.isSuccess &&
-            (SimpleJson.parseObjectOrNull(healthResp.body)?.str("status") == "ok" || healthResp.body.isNotBlank())
+        val healthOk =
+            healthResp.isSuccess &&
+                (SimpleJson.parseObjectOrNull(healthResp.body)?.str("status") == "ok" || healthResp.body.isNotBlank())
 
         val beaconsResult = runCatching { getBeacons(root, floorId = floorId) }
         val beacons = beaconsResult.getOrDefault(emptyList())
-        val msg = when {
-            beaconsResult.isSuccess && beacons.isNotEmpty() ->
-                "Połączono z backendem • ${beacons.size} beacon(ów)"
-            beaconsResult.isSuccess && healthOk ->
-                "Backend /health OK • 0 beaconów w /api/v1/beacons"
-            healthOk ->
-                "Backend /health OK • brak /api/v1/beacons (404)"
-            else ->
-                "HTTP ${healthResp.statusCode} z $root"
-        }
+        val msg =
+            when {
+                beaconsResult.isSuccess && beacons.isNotEmpty() ->
+                    "Połączono z backendem • ${beacons.size} beacon(ów)"
+                beaconsResult.isSuccess && healthOk ->
+                    "Backend /health OK • 0 beaconów w /api/v1/beacons"
+                healthOk ->
+                    "Backend /health OK • brak /api/v1/beacons (404)"
+                else ->
+                    "HTTP ${healthResp.statusCode} z $root"
+            }
 
         return BackendSyncResult(
             reachable = true,
@@ -120,14 +123,15 @@ class PkwmBackendApi(
         buildingId: String? = null,
     ): List<BackendBeaconDto> {
         val root = normalizeBaseUrl(baseUrl)
-        val params = buildList {
-            if (!floorId.isNullOrBlank()) add("floor_id=${encodeQueryParam(floorId)}")
-            if (!buildingId.isNullOrBlank()) add("building_id=${encodeQueryParam(buildingId)}")
-        }
+        val params =
+            buildList {
+                if (!floorId.isNullOrBlank()) add("floor_id=${encodeQueryParam(floorId)}")
+                if (!buildingId.isNullOrBlank()) add("building_id=${encodeQueryParam(buildingId)}")
+            }
         val query = if (params.isEmpty()) "" else "?${params.joinToString("&")}"
         val resp = transport.get("$root/api/v1/beacons$query")
-        if (!resp.isSuccess) {
-            throw IllegalStateException("HTTP ${resp.statusCode} for /api/v1/beacons")
+        check(resp.isSuccess) {
+            "HTTP ${resp.statusCode} for /api/v1/beacons"
         }
         return parseBeaconsList(resp.body)
     }
@@ -174,14 +178,15 @@ class PkwmBackendApi(
         accessible: Boolean = false,
     ): BackendRouteDto? {
         val root = normalizeBaseUrl(baseUrl)
-        val params = buildList {
-            add("from_floor=${encodeQueryParam(fromFloor)}")
-            add("from_x=$fromX")
-            add("from_y=$fromY")
-            add("to_room_id=${encodeQueryParam(toRoomId)}")
-            if (!fromBuilding.isNullOrBlank()) add("from_building=${encodeQueryParam(fromBuilding)}")
-            if (accessible) add("accessible=true")
-        }
+        val params =
+            buildList {
+                add("from_floor=${encodeQueryParam(fromFloor)}")
+                add("from_x=$fromX")
+                add("from_y=$fromY")
+                add("to_room_id=${encodeQueryParam(toRoomId)}")
+                if (!fromBuilding.isNullOrBlank()) add("from_building=${encodeQueryParam(fromBuilding)}")
+                if (accessible) add("accessible=true")
+            }
         val resp = transport.get("$root/api/v1/route?${params.joinToString("&")}")
         if (!resp.isSuccess) return null
         return parseRoute(resp.body)
@@ -189,37 +194,41 @@ class PkwmBackendApi(
 
     internal fun parseBeaconsList(json: String): List<BackendBeaconDto> {
         val parsed = runCatching { SimpleJson.parse(json) }.getOrNull() ?: return emptyList()
-        val array = when (parsed) {
-            is JsonValue.Obj -> parsed.arr("beacons").orEmpty()
-            is JsonValue.Arr -> parsed.items
-            else -> emptyList()
-        }
-        return array.mapNotNull { (it as? JsonValue.Obj)?.let(::parseBeacon) }
+        val array =
+            when (parsed) {
+                is JsonValue.Obj -> parsed.arr("beacons").orEmpty()
+                is JsonValue.Arr -> parsed.items
+                else -> emptyList()
+            }
+        return array
+            .mapNotNull { (it as? JsonValue.Obj)?.let(::parseBeacon) }
             .filter { it.isActive }
     }
 
     internal fun parseRoute(json: String): BackendRouteDto? {
         val obj = SimpleJson.parseObjectOrNull(json) ?: return null
         val dest = obj.str("destination_room_id") ?: return null
-        val steps = obj.arr("steps").orEmpty().mapIndexedNotNull { idx, item ->
-            val stepObj = item as? JsonValue.Obj ?: return@mapIndexedNotNull null
-            val floorId = stepObj.str("floor_id") ?: return@mapIndexedNotNull null
-            val pts = stepObj.arr("points").orEmpty().mapNotNull { ptVal ->
-                val ptObj = ptVal as? JsonValue.Obj ?: return@mapNotNull null
-                val x = ptObj.float("x") ?: return@mapNotNull null
-                val y = ptObj.float("y") ?: return@mapNotNull null
-                BackendRoutePointDto(x = x, y = y)
+        val steps =
+            obj.arr("steps").orEmpty().mapIndexedNotNull { idx, item ->
+                val stepObj = item as? JsonValue.Obj ?: return@mapIndexedNotNull null
+                val floorId = stepObj.str("floor_id") ?: return@mapIndexedNotNull null
+                val pts =
+                    stepObj.arr("points").orEmpty().mapNotNull { ptVal ->
+                        val ptObj = ptVal as? JsonValue.Obj ?: return@mapNotNull null
+                        val x = ptObj.float("x") ?: return@mapNotNull null
+                        val y = ptObj.float("y") ?: return@mapNotNull null
+                        BackendRoutePointDto(x = x, y = y)
+                    }
+                BackendRouteStepDto(
+                    stepIndex = stepObj.int("step_index") ?: idx,
+                    buildingId = stepObj.str("building_id"),
+                    floorId = floorId,
+                    isOutdoor = stepObj.bool("is_outdoor") ?: false,
+                    transitionType = stepObj.str("transition_type"),
+                    instruction = stepObj.str("instruction").orEmpty(),
+                    points = pts,
+                )
             }
-            BackendRouteStepDto(
-                stepIndex = stepObj.int("step_index") ?: idx,
-                buildingId = stepObj.str("building_id"),
-                floorId = floorId,
-                isOutdoor = stepObj.bool("is_outdoor") ?: false,
-                transitionType = stepObj.str("transition_type"),
-                instruction = stepObj.str("instruction").orEmpty(),
-                points = pts,
-            )
-        }
         return BackendRouteDto(destinationRoomId = dest, steps = steps)
     }
 
@@ -256,10 +265,14 @@ class PkwmBackendApi(
             val sb = StringBuilder()
             for (b in value.encodeToByteArray()) {
                 val c = b.toInt() and 0xFF
-                val safe = (c in 'a'.code..'z'.code) ||
-                    (c in 'A'.code..'Z'.code) ||
-                    (c in '0'.code..'9'.code) ||
-                    c == '-'.code || c == '_'.code || c == '.'.code || c == '~'.code
+                val safe =
+                    (c in 'a'.code..'z'.code) ||
+                        (c in 'A'.code..'Z'.code) ||
+                        (c in '0'.code..'9'.code) ||
+                        c == '-'.code ||
+                        c == '_'.code ||
+                        c == '.'.code ||
+                        c == '~'.code
                 if (safe) {
                     sb.append(c.toChar())
                 } else {

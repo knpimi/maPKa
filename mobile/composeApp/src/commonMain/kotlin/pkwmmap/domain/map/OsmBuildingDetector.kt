@@ -43,12 +43,13 @@ object OsmBuildingDetector {
         if (point == null) return MapDisplayMode.OutdoorOsm
 
         if (activeBuilding != null) {
-            val expandedBounds = OsmBounds(
-                minLat = activeBuilding.bounds.minLat - STICKY_BUFFER_DEG,
-                minLon = activeBuilding.bounds.minLon - STICKY_BUFFER_DEG,
-                maxLat = activeBuilding.bounds.maxLat + STICKY_BUFFER_DEG,
-                maxLon = activeBuilding.bounds.maxLon + STICKY_BUFFER_DEG
-            )
+            val expandedBounds =
+                OsmBounds(
+                    minLat = activeBuilding.bounds.minLat - STICKY_BUFFER_DEG,
+                    minLon = activeBuilding.bounds.minLon - STICKY_BUFFER_DEG,
+                    maxLat = activeBuilding.bounds.maxLat + STICKY_BUFFER_DEG,
+                    maxLon = activeBuilding.bounds.maxLon + STICKY_BUFFER_DEG
+                )
             if (expandedBounds.contains(point)) {
                 return MapDisplayMode.IndoorBuildingPlan(activeBuilding)
             }
@@ -77,8 +78,7 @@ object OsmBuildingDetector {
         return matches.minByOrNull { boundsArea(it.bounds) }
     }
 
-    private fun boundsArea(b: OsmBounds): Double =
-        (b.maxLat - b.minLat) * (b.maxLon - b.minLon)
+    private fun boundsArea(b: OsmBounds): Double = (b.maxLat - b.minLat) * (b.maxLon - b.minLon)
 
     /**
      * Ray-casting point-in-polygon check (inclusive of polygon edges).

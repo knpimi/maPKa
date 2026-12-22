@@ -45,9 +45,14 @@ class RemoteBeaconRepository(
             }
         }
         if (floorId != null && !floorCache.containsKey(floorId.lowercase()) && result.reachable) {
-            val floorBeacons = runCatching {
-                api.getFloor(baseUrlProvider(), floorId)?.beacons?.map { it.toBeaconNode() }.orEmpty()
-            }.getOrDefault(emptyList())
+            val floorBeacons =
+                runCatching {
+                    api
+                        .getFloor(baseUrlProvider(), floorId)
+                        ?.beacons
+                        ?.map { it.toBeaconNode() }
+                        .orEmpty()
+                }.getOrDefault(emptyList())
             if (floorBeacons.isNotEmpty()) {
                 floorCache[floorId.lowercase()] = floorBeacons
             }
@@ -71,13 +76,18 @@ class RemoteBeaconRepository(
             }
         }
 
-        val remote = runCatching {
-            api.getBeacons(baseUrl = baseUrlProvider(), floorId = floorId).map { it.toBeaconNode() }
-        }.getOrElse {
+        val remote =
             runCatching {
-                api.getFloor(baseUrl = baseUrlProvider(), floorId = floorId)?.beacons?.map { it.toBeaconNode() }.orEmpty()
-            }.getOrDefault(emptyList())
-        }
+                api.getBeacons(baseUrl = baseUrlProvider(), floorId = floorId).map { it.toBeaconNode() }
+            }.getOrElse {
+                runCatching {
+                    api
+                        .getFloor(baseUrl = baseUrlProvider(), floorId = floorId)
+                        ?.beacons
+                        ?.map { it.toBeaconNode() }
+                        .orEmpty()
+                }.getOrDefault(emptyList())
+            }
 
         if (remote.isNotEmpty()) {
             floorCache[key] = remote
@@ -90,9 +100,10 @@ class RemoteBeaconRepository(
         if (!forceRefresh) {
             allCache?.let { return it }
         }
-        val remote = runCatching {
-            api.getBeacons(baseUrl = baseUrlProvider()).map { it.toBeaconNode() }
-        }.getOrDefault(emptyList())
+        val remote =
+            runCatching {
+                api.getBeacons(baseUrl = baseUrlProvider()).map { it.toBeaconNode() }
+            }.getOrDefault(emptyList())
         if (remote.isNotEmpty()) {
             allCache = remote
         }
@@ -100,7 +111,8 @@ class RemoteBeaconRepository(
     }
 
     override suspend fun getBeaconPlacement(id: String): BeaconNode? {
-        allCache?.find { it.id.equals(id, ignoreCase = true) || it.macAddress.equals(id, ignoreCase = true) }
+        allCache
+            ?.find { it.id.equals(id, ignoreCase = true) || it.macAddress.equals(id, ignoreCase = true) }
             ?.let { return it }
         return runCatching {
             api.getBeaconPlace(baseUrl = baseUrlProvider(), id = id)?.toBeaconNode()
@@ -118,46 +130,48 @@ class RemoteBeaconRepository(
  * providing normalized (0.0..1.0) iNode beacon placements for any campus floor.
  */
 class FakeBeaconRepository : BeaconRepository {
-    private val presetByFloor: Map<String, List<BeaconNode>> = mapOf(
-        "a-f1" to listOf(
-            BeaconNode(
-                id = "inode-a1-01",
-                beaconId = "INODE:D0:39:72:A1:01:01",
-                label = "iNode #01 (Korytarz Północ A-1)",
-                x = 0.52f,
-                y = 0.22f,
-                frameType = "iNode",
-                macAddress = "D0:39:72:A1:01:01",
-                buildingId = "a",
-                floorId = "a-f1",
-                txPowerAt1m = -59,
-            ),
-            BeaconNode(
-                id = "inode-a1-02",
-                beaconId = "INODE:D0:39:72:A1:01:02",
-                label = "iNode #02 (Korytarz Środek A-1)",
-                x = 0.56f,
-                y = 0.50f,
-                frameType = "iNode",
-                macAddress = "D0:39:72:A1:01:02",
-                buildingId = "a",
-                floorId = "a-f1",
-                txPowerAt1m = -59,
-            ),
-            BeaconNode(
-                id = "inode-a1-03",
-                beaconId = "INODE:D0:39:72:A1:01:03",
-                label = "iNode #03 (Korytarz Południe A-1)",
-                x = 0.52f,
-                y = 0.78f,
-                frameType = "iNode",
-                macAddress = "D0:39:72:A1:01:03",
-                buildingId = "a",
-                floorId = "a-f1",
-                txPowerAt1m = -59,
-            ),
-        ),
-    )
+    private val presetByFloor: Map<String, List<BeaconNode>> =
+        mapOf(
+            "a-f1" to
+                listOf(
+                    BeaconNode(
+                        id = "inode-a1-01",
+                        beaconId = "INODE:D0:39:72:A1:01:01",
+                        label = "iNode #01 (Korytarz Północ A-1)",
+                        x = 0.52f,
+                        y = 0.22f,
+                        frameType = "iNode",
+                        macAddress = "D0:39:72:A1:01:01",
+                        buildingId = "a",
+                        floorId = "a-f1",
+                        txPowerAt1m = -59,
+                    ),
+                    BeaconNode(
+                        id = "inode-a1-02",
+                        beaconId = "INODE:D0:39:72:A1:01:02",
+                        label = "iNode #02 (Korytarz Środek A-1)",
+                        x = 0.56f,
+                        y = 0.50f,
+                        frameType = "iNode",
+                        macAddress = "D0:39:72:A1:01:02",
+                        buildingId = "a",
+                        floorId = "a-f1",
+                        txPowerAt1m = -59,
+                    ),
+                    BeaconNode(
+                        id = "inode-a1-03",
+                        beaconId = "INODE:D0:39:72:A1:01:03",
+                        label = "iNode #03 (Korytarz Południe A-1)",
+                        x = 0.52f,
+                        y = 0.78f,
+                        frameType = "iNode",
+                        macAddress = "D0:39:72:A1:01:03",
+                        buildingId = "a",
+                        floorId = "a-f1",
+                        txPowerAt1m = -59,
+                    ),
+                ),
+        )
 
     override suspend fun getBeaconsForFloor(
         floorId: String,
@@ -207,8 +221,7 @@ class FakeBeaconRepository : BeaconRepository {
         )
     }
 
-    override suspend fun getAllBeacons(forceRefresh: Boolean): List<BeaconNode> =
-        presetByFloor.values.flatten()
+    override suspend fun getAllBeacons(forceRefresh: Boolean): List<BeaconNode> = presetByFloor.values.flatten()
 
     override suspend fun getBeaconPlacement(id: String): BeaconNode? =
         getAllBeacons().find { it.id.equals(id, ignoreCase = true) || it.macAddress.equals(id, ignoreCase = true) }

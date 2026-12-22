@@ -16,9 +16,13 @@ interface HardwareBleController {
     val includeAllBle: StateFlow<Boolean>
 
     fun setIncludeAllBle(enabled: Boolean)
+
     fun updatePlacedNodes(nodes: List<BeaconNode>)
+
     fun requestPermissionsAndStart()
+
     fun startScanning()
+
     fun stopScanning()
 }
 

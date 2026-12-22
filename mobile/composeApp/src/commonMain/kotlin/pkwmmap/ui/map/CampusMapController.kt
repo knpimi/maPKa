@@ -93,7 +93,8 @@ class CampusMapController(
                     )
                 }
                 if (_uiState.value.locationSource == LocationSourceMode.GPS &&
-                    _uiState.value.hasLocationPermission) {
+                    _uiState.value.hasLocationPermission
+                ) {
                     startGpsTracking()
                 }
             }.onFailure { error ->

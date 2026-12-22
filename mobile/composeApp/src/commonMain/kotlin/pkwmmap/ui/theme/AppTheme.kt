@@ -1,3 +1,5 @@
+@file:Suppress("MatchingDeclarationName")
+
 package pkwmmap.ui.theme
 
 import androidx.compose.material3.MaterialTheme
@@ -56,39 +58,41 @@ object AppColors {
     val DangerText = Color(0xFFFCA5A5)
 }
 
-private val darkColors = darkColorScheme(
-    primary = AppColors.CyanAccent,
-    onPrimary = Color(0xFF051828),
-    primaryContainer = AppColors.BlueSoftBg,
-    onPrimaryContainer = AppColors.TextPrimary,
-    secondary = AppColors.AmberRoute,
-    onSecondary = Color(0xFF1F1300),
-    background = AppColors.CanvasBg,
-    onBackground = AppColors.TextPrimary,
-    surface = AppColors.SurfaceCard,
-    onSurface = AppColors.TextPrimary,
-    surfaceVariant = AppColors.SurfaceElevated,
-    onSurfaceVariant = AppColors.TextSecondary,
-    outline = AppColors.BorderStrong,
-    outlineVariant = AppColors.BorderSubtle,
-    error = AppColors.Error,
-    onError = Color.White,
-)
+private val darkColors =
+    darkColorScheme(
+        primary = AppColors.CyanAccent,
+        onPrimary = Color(0xFF051828),
+        primaryContainer = AppColors.BlueSoftBg,
+        onPrimaryContainer = AppColors.TextPrimary,
+        secondary = AppColors.AmberRoute,
+        onSecondary = Color(0xFF1F1300),
+        background = AppColors.CanvasBg,
+        onBackground = AppColors.TextPrimary,
+        surface = AppColors.SurfaceCard,
+        onSurface = AppColors.TextPrimary,
+        surfaceVariant = AppColors.SurfaceElevated,
+        onSurfaceVariant = AppColors.TextSecondary,
+        outline = AppColors.BorderStrong,
+        outlineVariant = AppColors.BorderSubtle,
+        error = AppColors.Error,
+        onError = Color.White,
+    )
 
 /** Bundled Noto Sans (OFL), so text looks the same whatever system font the device uses. */
 @Composable
 fun appFontFamily(): FontFamily = FontFamily(Font(Res.font.notosans_regular))
 
-private fun typography(sans: FontFamily) = Typography(
-    titleLarge = TextStyle(fontFamily = sans, fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold),
-    titleMedium = TextStyle(fontFamily = sans, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
-    titleSmall = TextStyle(fontFamily = sans, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
-    bodyMedium = TextStyle(fontFamily = sans, fontSize = 13.sp, lineHeight = 19.sp),
-    bodySmall = TextStyle(fontFamily = sans, fontSize = 12.sp, lineHeight = 16.sp),
-    labelLarge = TextStyle(fontFamily = sans, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold),
-    labelMedium = TextStyle(fontFamily = sans, fontSize = 11.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium),
-    labelSmall = TextStyle(fontFamily = sans, fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium),
-)
+private fun typography(sans: FontFamily) =
+    Typography(
+        titleLarge = TextStyle(fontFamily = sans, fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold),
+        titleMedium = TextStyle(fontFamily = sans, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+        titleSmall = TextStyle(fontFamily = sans, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
+        bodyMedium = TextStyle(fontFamily = sans, fontSize = 13.sp, lineHeight = 19.sp),
+        bodySmall = TextStyle(fontFamily = sans, fontSize = 12.sp, lineHeight = 16.sp),
+        labelLarge = TextStyle(fontFamily = sans, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold),
+        labelMedium = TextStyle(fontFamily = sans, fontSize = 11.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium),
+        labelSmall = TextStyle(fontFamily = sans, fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium),
+    )
 
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {

@@ -57,10 +57,11 @@ private class AndroidHardwareBleController(
     }
 
     fun refreshSnapshot() {
-        _detectedBeacons.value = scanner.snapshot(
-            placedNodes = placedNodes,
-            includeAllBle = _includeAllBle.value,
-        )
+        _detectedBeacons.value =
+            scanner.snapshot(
+                placedNodes = placedNodes,
+                includeAllBle = _includeAllBle.value,
+            )
     }
 }
 
@@ -70,21 +71,23 @@ actual fun rememberHardwareBleController(): HardwareBleController {
     val scanner = remember(context) { RealBleEddystoneScanner(context) }
     var launchPermissionRequest: (() -> Unit)? = null
 
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions(),
-    ) { _ ->
-        scanner.startScanning()
-    }
+    val permissionLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.RequestMultiplePermissions(),
+        ) { _ ->
+            scanner.startScanning()
+        }
     launchPermissionRequest = {
         permissionLauncher.launch(RealBleEddystoneScanner.requiredPermissions().toTypedArray())
     }
 
-    val controller = remember(scanner) {
-        AndroidHardwareBleController(
-            scanner = scanner,
-            requestPermissions = { launchPermissionRequest?.invoke() },
-        )
-    }
+    val controller =
+        remember(scanner) {
+            AndroidHardwareBleController(
+                scanner = scanner,
+                requestPermissions = { launchPermissionRequest?.invoke() },
+            )
+        }
 
     LaunchedEffect(controller) {
         if (scanner.hasRequiredPermissions()) {

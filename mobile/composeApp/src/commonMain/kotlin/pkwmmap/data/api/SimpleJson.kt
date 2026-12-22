@@ -5,20 +5,41 @@ package pkwmmap.data.api
  * without requiring JVM/Android reflection or heavy runtime dependencies.
  */
 sealed interface JsonValue {
-    data class Obj(val entries: Map<String, JsonValue>) : JsonValue {
+    data class Obj(
+        val entries: Map<String, JsonValue>
+    ) : JsonValue {
         fun str(key: String): String? = (entries[key] as? Str)?.value
+
         fun num(key: String): Double? = (entries[key] as? Num)?.value
+
         fun int(key: String): Int? = num(key)?.toInt()
+
         fun float(key: String): Float? = num(key)?.toFloat()
+
         fun bool(key: String): Boolean? = (entries[key] as? Bool)?.value
+
+        @Suppress("MemberNameEqualsClassName")
         fun obj(key: String): Obj? = entries[key] as? Obj
+
         fun arr(key: String): List<JsonValue>? = (entries[key] as? Arr)?.items
     }
 
-    data class Arr(val items: List<JsonValue>) : JsonValue
-    data class Str(val value: String) : JsonValue
-    data class Num(val value: Double) : JsonValue
-    data class Bool(val value: Boolean) : JsonValue
+    data class Arr(
+        val items: List<JsonValue>
+    ) : JsonValue
+
+    data class Str(
+        val value: String
+    ) : JsonValue
+
+    data class Num(
+        val value: Double
+    ) : JsonValue
+
+    data class Bool(
+        val value: Boolean
+    ) : JsonValue
+
     data object Null : JsonValue
 }
 
@@ -31,10 +52,11 @@ object SimpleJson {
         return value
     }
 
-    fun parseObjectOrNull(input: String): JsonValue.Obj? =
-        runCatching { parse(input) as? JsonValue.Obj }.getOrNull()
+    fun parseObjectOrNull(input: String): JsonValue.Obj? = runCatching { parse(input) as? JsonValue.Obj }.getOrNull()
 
-    private class Reader(private val text: String) {
+    private class Reader(
+        private val text: String
+    ) {
         var pos: Int = 0
             private set
 
@@ -161,12 +183,16 @@ object SimpleJson {
                 while (pos < text.length && text[pos] in '0'..'9') pos++
             }
             val token = text.substring(start, pos)
-            val parsed = token.toDoubleOrNull()
-                ?: throw IllegalArgumentException("Invalid number '$token' at $start")
+            val parsed =
+                token.toDoubleOrNull()
+                    ?: throw IllegalArgumentException("Invalid number '$token' at $start")
             return JsonValue.Num(parsed)
         }
 
-        private fun readLiteral(literal: String, value: JsonValue): JsonValue {
+        private fun readLiteral(
+            literal: String,
+            value: JsonValue
+        ): JsonValue {
             require(text.startsWith(literal, pos)) { "Expected '$literal' at $pos" }
             pos += literal.length
             return value

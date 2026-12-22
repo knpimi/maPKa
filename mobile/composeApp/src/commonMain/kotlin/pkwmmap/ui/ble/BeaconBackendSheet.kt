@@ -1,3 +1,5 @@
+@file:Suppress("MatchingDeclarationName")
+
 package pkwmmap.ui.ble
 
 import androidx.compose.foundation.BorderStroke
@@ -38,7 +40,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.roundToInt
 import pkwmmap.data.api.BackendSyncResult
 import pkwmmap.data.api.PkwmBackendApi
 import pkwmmap.domain.model.BeaconNode
@@ -46,6 +47,7 @@ import pkwmmap.domain.model.DetectedBeacon
 import pkwmmap.domain.model.EddystoneFrame
 import pkwmmap.platform.ble.BleScanStatus
 import pkwmmap.ui.theme.AppColors
+import kotlin.math.roundToInt
 
 data class BeaconTelemetryUi(
     val displayName: String,
@@ -64,6 +66,7 @@ data class BeaconTelemetryUi(
     val statusColor: Color,
 )
 
+@Suppress("CyclomaticComplexMethod")
 fun buildRealBeaconTelemetry(
     detectedBeacons: List<DetectedBeacon>,
     backendNodes: List<BeaconNode>,
@@ -73,23 +76,26 @@ fun buildRealBeaconTelemetry(
     val backendByMac = backendNodes.mapNotNull { n -> n.macAddress?.lowercase()?.let { it to n } }.toMap()
     val backendById = backendNodes.associateBy { it.beaconId.lowercase() }
 
-    val matchedCount = detectedBeacons.count { b ->
-        backendByMac.containsKey(b.macAddress.lowercase()) || backendById.containsKey(b.beaconId.lowercase())
-    }
+    val matchedCount =
+        detectedBeacons.count { b ->
+            backendByMac.containsKey(b.macAddress.lowercase()) || backendById.containsKey(b.beaconId.lowercase())
+        }
     val strongest = detectedBeacons.firstOrNull()
-    val matchedNode = strongest?.let { b ->
-        backendByMac[b.macAddress.lowercase()] ?: backendById[b.beaconId.lowercase()]
-    }
+    val matchedNode =
+        strongest?.let { b ->
+            backendByMac[b.macAddress.lowercase()] ?: backendById[b.beaconId.lowercase()]
+        }
 
-    val (badgeText, badgeColor) = when {
-        scanStatus == BleScanStatus.MISSING_PERMISSIONS -> "• BRAK ZGODY BLE" to AppColors.Error
-        scanStatus == BleScanStatus.BLUETOOTH_OFF -> "• BLUETOOTH WYŁ." to AppColors.Error
-        scanStatus == BleScanStatus.NO_HARDWARE -> "• BRAK BLE" to AppColors.Error
-        scanStatus == BleScanStatus.ERROR -> "• BŁĄD BLE" to AppColors.Error
-        strongest != null -> "• POŁĄCZONO (${detectedBeacons.size})" to AppColors.Ok
-        scanStatus == BleScanStatus.SCANNING -> "• SKANOWANIE BLE" to AppColors.Warn
-        else -> "• BEZCZYNNOŚĆ" to AppColors.Idle
-    }
+    val (badgeText, badgeColor) =
+        when {
+            scanStatus == BleScanStatus.MISSING_PERMISSIONS -> "• BRAK ZGODY BLE" to AppColors.Error
+            scanStatus == BleScanStatus.BLUETOOTH_OFF -> "• BLUETOOTH WYŁ." to AppColors.Error
+            scanStatus == BleScanStatus.NO_HARDWARE -> "• BRAK BLE" to AppColors.Error
+            scanStatus == BleScanStatus.ERROR -> "• BŁĄD BLE" to AppColors.Error
+            strongest != null -> "• POŁĄCZONO (${detectedBeacons.size})" to AppColors.Ok
+            scanStatus == BleScanStatus.SCANNING -> "• SKANOWANIE BLE" to AppColors.Warn
+            else -> "• BEZCZYNNOŚĆ" to AppColors.Idle
+        }
 
     if (strongest == null) {
         return BeaconTelemetryUi(
@@ -111,48 +117,57 @@ fun buildRealBeaconTelemetry(
     }
 
     val rssi = strongest.rssi
-    val quality = when {
-        rssi >= -68 -> "Dobra"
-        rssi >= -80 -> "Średnia"
-        else -> "Słaba"
-    }
-    val (idLabel, idValue, secondary) = when (val frame = strongest.frame) {
-        is EddystoneFrame.IBeaconFrame -> Triple(
-            "UUID",
-            frame.uuid,
-            "Major: ${frame.major}   Minor: ${frame.minor}   (iBeacon)",
-        )
-        is EddystoneFrame.UidFrame -> Triple(
-            "Namespace",
-            frame.namespaceId,
-            "Instance: ${frame.instanceId}   (Eddystone UID)",
-        )
-        is EddystoneFrame.UrlFrame -> Triple(
-            "URL",
-            frame.url,
-            "Typ ramki: Eddystone URL",
-        )
-        is EddystoneFrame.InodeFrame -> Triple(
-            "Ramka iNode",
-            frame.manufacturerHex.ifBlank { strongest.beaconId },
-            "Nazwa BLE: ${frame.deviceName}   (iNode)",
-        )
-        is EddystoneFrame.TlmFrame -> Triple(
-            "Telemetria",
-            "${frame.batteryMv} mV / ${formatOneDecimal(frame.temperatureCelsius.toDouble())} °C",
-            "PDU: ${frame.pduCount}",
-        )
-        is EddystoneFrame.UnknownFrame -> Triple(
-            "ID",
-            strongest.beaconId,
-            "Ramka: ${frame.frameTypeLabel}",
-        )
-    }
+    val quality =
+        when {
+            rssi >= -68 -> "Dobra"
+            rssi >= -80 -> "Średnia"
+            else -> "Słaba"
+        }
+    val (idLabel, idValue, secondary) =
+        when (val frame = strongest.frame) {
+            is EddystoneFrame.IBeaconFrame ->
+                Triple(
+                    "UUID",
+                    frame.uuid,
+                    "Major: ${frame.major}   Minor: ${frame.minor}   (iBeacon)",
+                )
+            is EddystoneFrame.UidFrame ->
+                Triple(
+                    "Namespace",
+                    frame.namespaceId,
+                    "Instance: ${frame.instanceId}   (Eddystone UID)",
+                )
+            is EddystoneFrame.UrlFrame ->
+                Triple(
+                    "URL",
+                    frame.url,
+                    "Typ ramki: Eddystone URL",
+                )
+            is EddystoneFrame.InodeFrame ->
+                Triple(
+                    "Ramka iNode",
+                    frame.manufacturerHex.ifBlank { strongest.beaconId },
+                    "Nazwa BLE: ${frame.deviceName}   (iNode)",
+                )
+            is EddystoneFrame.TlmFrame ->
+                Triple(
+                    "Telemetria",
+                    "${frame.batteryMv} mV / ${formatOneDecimal(frame.temperatureCelsius.toDouble())} °C",
+                    "PDU: ${frame.pduCount}",
+                )
+            is EddystoneFrame.UnknownFrame ->
+                Triple(
+                    "ID",
+                    strongest.beaconId,
+                    "Ramka: ${frame.frameTypeLabel}",
+                )
+        }
 
-    val batteryLabel = strongest.telemetry?.let { tlm ->
-        val volts = tlm.batteryMv / 1000.0
-        "${formatOneDecimal(volts)} V"
-    } ?: "—"
+    val batteryLabel =
+        strongest.telemetry?.let { tlm ->
+            val volts = tlm.batteryMv / 1000.0
+            "${formatOneDecimal(volts)} V"
+        } ?: "—"
 
     val displayName = matchedNode?.let { "${it.label} (${strongest.label})" } ?: strongest.label
 
@@ -174,6 +189,7 @@ fun buildRealBeaconTelemetry(
     )
 }
 
+@Suppress("LongParameterList")
 @Composable
 fun BeaconBackendBottomSheet(
     telemetry: BeaconTelemetryUi,
@@ -190,7 +206,7 @@ fun BeaconBackendBottomSheet(
     expanded: Boolean,
     showBeaconList: Boolean,
     handoffText: String,
-    onToggleExpanded: () -> Unit,
+    onToggleExpand: () -> Unit,
     onScanBleClick: () -> Unit,
     onToggleIncludeAllBle: (Boolean) -> Unit,
     onRouteClick: () -> Unit,
@@ -209,18 +225,20 @@ fun BeaconBackendBottomSheet(
         shadowElevation = 12.dp,
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
-            SheetDragHandle(onClick = onToggleExpanded)
+            SheetDragHandle(onClick = onToggleExpand)
 
             Spacer(modifier = Modifier.height(6.dp))
 
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onToggleExpanded),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onToggleExpand),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
@@ -327,19 +345,21 @@ private fun BackendStatusRow(
     onConfigureClick: () -> Unit,
     onRefreshClick: () -> Unit,
 ) {
-    val dotColor = when {
-        isSyncing -> AppColors.Warn
-        sync == null -> AppColors.Idle
-        sync.reachable && sync.healthOk -> AppColors.Ok
-        sync.reachable -> AppColors.Warn
-        else -> AppColors.Error
-    }
-    val summary = when {
-        isSyncing -> "Łączenie z $baseUrl..."
-        sync == null -> "Backend: $baseUrl"
-        sync.reachable -> "${sync.statusMessage} • dopas. $matchedCount"
-        else -> sync.statusMessage
-    }
+    val dotColor =
+        when {
+            isSyncing -> AppColors.Warn
+            sync == null -> AppColors.Idle
+            sync.reachable && sync.healthOk -> AppColors.Ok
+            sync.reachable -> AppColors.Warn
+            else -> AppColors.Error
+        }
+    val summary =
+        when {
+            isSyncing -> "Łączenie z $baseUrl..."
+            sync == null -> "Backend: $baseUrl"
+            sync.reachable -> "${sync.statusMessage} • dopas. $matchedCount"
+            else -> sync.statusMessage
+        }
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -348,17 +368,19 @@ private fun BackendStatusRow(
         border = BorderStroke(1.dp, AppColors.BorderSubtle),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 6.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(dotColor),
+                modifier =
+                    Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(dotColor),
             )
             Text(
                 text = summary,
@@ -366,30 +388,33 @@ private fun BackendStatusRow(
                 color = AppColors.TextSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(onClick = onConfigureClick),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .clickable(onClick = onConfigureClick),
             )
             Text(
                 text = "Odśwież",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = AppColors.CyanAccent,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .clickable(onClick = onRefreshClick)
-                    .padding(horizontal = 5.dp, vertical = 2.dp),
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable(onClick = onRefreshClick)
+                        .padding(horizontal = 5.dp, vertical = 2.dp),
             )
             Text(
                 text = "URL",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.TextPrimary,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(AppColors.SurfaceElevated)
-                    .clickable(onClick = onConfigureClick)
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(AppColors.SurfaceElevated)
+                        .clickable(onClick = onConfigureClick)
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
             )
         }
     }
@@ -398,17 +423,19 @@ private fun BackendStatusRow(
 @Composable
 private fun SheetDragHandle(onClick: () -> Unit) {
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 2.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(vertical = 2.dp),
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            modifier = Modifier
-                .size(width = 40.dp, height = 4.dp)
-                .clip(CircleShape)
-                .background(AppColors.BorderStrong),
+            modifier =
+                Modifier
+                    .size(width = 40.dp, height = 4.dp)
+                    .clip(CircleShape)
+                    .background(AppColors.BorderStrong),
         )
     }
 }
@@ -418,16 +445,18 @@ private fun StatusPill(
     text: String,
     accent: Color,
 ) {
-    val bg = when (accent) {
-        AppColors.Ok -> AppColors.GreenConnectedBg
-        AppColors.Error -> AppColors.DangerBg
-        else -> AppColors.SurfaceElevated
-    }
-    val border = when (accent) {
-        AppColors.Ok -> AppColors.GreenConnectedBorder
-        AppColors.Error -> AppColors.DangerBorder
-        else -> AppColors.BorderStrong
-    }
+    val bg =
+        when (accent) {
+            AppColors.Ok -> AppColors.GreenConnectedBg
+            AppColors.Error -> AppColors.DangerBg
+            else -> AppColors.SurfaceElevated
+        }
+    val border =
+        when (accent) {
+            AppColors.Ok -> AppColors.GreenConnectedBorder
+            AppColors.Error -> AppColors.DangerBorder
+            else -> AppColors.BorderStrong
+        }
 
     Surface(
         shape = RoundedCornerShape(8.dp),
@@ -540,10 +569,11 @@ private fun HandoffBanner(text: String) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
-                modifier = Modifier
-                    .size(16.dp)
-                    .clip(CircleShape)
-                    .background(AppColors.TextSecondary),
+                modifier =
+                    Modifier
+                        .size(16.dp)
+                        .clip(CircleShape)
+                        .background(AppColors.TextSecondary),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -581,11 +611,12 @@ private fun DetectedBeaconsMiniList(
         border = BorderStroke(1.dp, AppColors.CyanBorder.copy(alpha = 0.6f)),
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 150.dp)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 10.dp, vertical = 7.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 150.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 10.dp, vertical = 7.dp),
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Row(
@@ -602,10 +633,11 @@ private fun DetectedBeaconsMiniList(
                 Surface(
                     shape = RoundedCornerShape(6.dp),
                     color = if (includeAllBle) AppColors.CyanTintBg else AppColors.SurfaceElevated,
-                    border = BorderStroke(
-                        width = 1.dp,
-                        color = if (includeAllBle) AppColors.CyanBorder else AppColors.BorderStrong,
-                    ),
+                    border =
+                        BorderStroke(
+                            width = 1.dp,
+                            color = if (includeAllBle) AppColors.CyanBorder else AppColors.BorderStrong,
+                        ),
                     modifier = Modifier.clickable { onToggleIncludeAllBle(!includeAllBle) },
                 ) {
                     Text(
@@ -625,8 +657,9 @@ private fun DetectedBeaconsMiniList(
                 )
             } else {
                 detectedBeacons.forEach { beacon ->
-                    val inBackend = backendMacs.contains(beacon.macAddress.lowercase()) ||
-                        backendIds.contains(beacon.beaconId.lowercase())
+                    val inBackend =
+                        backendMacs.contains(beacon.macAddress.lowercase()) ||
+                            backendIds.contains(beacon.beaconId.lowercase())
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -634,8 +667,9 @@ private fun DetectedBeaconsMiniList(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "${beacon.label} [${beacon.frame.frameTypeLabel}]" +
-                                    if (inBackend) " ✓" else "",
+                                text =
+                                    "${beacon.label} [${beacon.frame.frameTypeLabel}]" +
+                                        if (inBackend) " ✓" else "",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = if (inBackend) AppColors.Ok else AppColors.TextPrimary,
                                 maxLines = 1,
@@ -667,11 +701,12 @@ private fun BottomActionsRow(
     onRouteClick: () -> Unit,
     onReportIssueClick: () -> Unit,
 ) {
-    val routeLabel = when {
-        targetRoomName == null -> "Wybierz salę"
-        routeActive -> "Ukryj trasę ($targetRoomName)"
-        else -> "Wyznacz Trasę do $targetRoomName"
-    }
+    val routeLabel =
+        when {
+            targetRoomName == null -> "Wybierz salę"
+            routeActive -> "Ukryj trasę ($targetRoomName)"
+            else -> "Wyznacz Trasę do $targetRoomName"
+        }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -714,9 +749,10 @@ private fun ActionOutlineButton(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick),
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(10.dp))
+                .clickable(onClick = onClick),
         shape = RoundedCornerShape(10.dp),
         color = bg,
         border = BorderStroke(1.dp, border),
@@ -756,8 +792,9 @@ private fun BackendConfigDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Podaj adres serwera Go (np. http://192.168.1.50:8080 w Wi-Fi " +
-                        "lub http://127.0.0.1:8080 z `adb reverse tcp:8080 tcp:8080`).",
+                    text =
+                        "Podaj adres serwera Go (np. http://192.168.1.50:8080 w Wi-Fi " +
+                            "lub http://127.0.0.1:8080 z `adb reverse tcp:8080 tcp:8080`).",
                     style = MaterialTheme.typography.bodySmall,
                     color = AppColors.TextSecondary,
                 )
@@ -838,9 +875,10 @@ private fun ReportIssueDialog(
         },
         text = {
             Text(
-                text = "Aplikacja mobilna działa jako cienki klient read-only (GET). " +
-                    "Zgłoszenia awarii nadajników ($beaconName, $buildingName) " +
-                    "obsługuje administrator systemu PKWMmap.",
+                text =
+                    "Aplikacja mobilna działa jako cienki klient read-only (GET). " +
+                        "Zgłoszenia awarii nadajników ($beaconName, $buildingName) " +
+                        "obsługuje administrator systemu PKWMmap.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.TextSecondary,
             )

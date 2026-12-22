@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -44,12 +43,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.painterResource
 import pkwmmap.data.repository.BuildingFloorRegistry
 import pkwmmap.data.repository.FloorInfo
@@ -78,9 +75,10 @@ fun IndoorBuildingPlaceholder(
     val currentFloor = buildingInfo.floors[selectedFloorIndex]
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(Color(0xFFF6F7FB))
+        modifier =
+            modifier
+                .fillMaxSize()
+                .background(Color(0xFFF6F7FB))
     ) {
         FloorSelector(
             buildingName = buildingInfo.name,
@@ -90,9 +88,10 @@ fun IndoorBuildingPlaceholder(
         )
 
         Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
         ) {
             FloorPlanView(
                 floor = currentFloor,
@@ -124,9 +123,10 @@ private fun FloorSelector(
         shadowElevation = 4.dp
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp)
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
             Text(
                 text = buildingName,
@@ -136,9 +136,10 @@ private fun FloorSelector(
             )
             Spacer(modifier = Modifier.height(6.dp))
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 floors.forEachIndexed { index, floor ->
@@ -152,12 +153,13 @@ private fun FloorSelector(
                                 fontWeight = if (index == selectedIndex) FontWeight.Bold else FontWeight.Normal
                             )
                         },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Color.White,
-                            selectedLabelColor = Color(0xFF0D47A1),
-                            containerColor = Color(0x33FFFFFF),
-                            labelColor = Color.White
-                        )
+                        colors =
+                            FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Color.White,
+                                selectedLabelColor = Color(0xFF0D47A1),
+                                containerColor = Color(0x33FFFFFF),
+                                labelColor = Color.White
+                            )
                     )
                 }
             }
@@ -176,83 +178,85 @@ private fun FloorPlanView(
     var containerSize by remember { mutableStateOf(IntSize.Zero) }
     var selectedRoom by remember { mutableStateOf<FloorRoom?>(null) }
 
-    val density = LocalDensity.current
-
     Box(
-        modifier = modifier
-            .background(Color(0xFFF0EDE6))
-            .onSizeChanged { containerSize = it }
-            .pointerInput(floor) {
-                detectTransformGestures { _, pan, zoom, _ ->
-                    scale = (scale * zoom).coerceIn(0.8f, 5f)
-                    offsetX += pan.x
-                    offsetY += pan.y
-                }
-            }
-            .pointerInput(floor) {
-                detectTapGestures(
-                    onDoubleTap = {
-                        scale = if (scale > 1.5f) 1f else 2.5f
-                        offsetX = 0f
-                        offsetY = 0f
-                    },
-                    onTap = { tapOffset ->
-                        if (containerSize.width <= 0 || containerSize.height <= 0) return@detectTapGestures
-                        val normX = ((tapOffset.x - offsetX) / scale) / containerSize.width
-                        val normY = ((tapOffset.y - offsetY) / scale) / containerSize.height
-                        val hitRoom = floor.rooms.find { room ->
-                            val dx = room.x - normX
-                            val dy = room.y - normY
-                            dx * dx + dy * dy < 0.0015f
-                        }
-                        selectedRoom = if (hitRoom == selectedRoom) null else hitRoom
+        modifier =
+            modifier
+                .background(Color(0xFFF0EDE6))
+                .onSizeChanged { containerSize = it }
+                .pointerInput(floor) {
+                    detectTransformGestures { _, pan, zoom, _ ->
+                        scale = (scale * zoom).coerceIn(0.8f, 5f)
+                        offsetX += pan.x
+                        offsetY += pan.y
                     }
-                )
-            }
+                }.pointerInput(floor) {
+                    detectTapGestures(
+                        onDoubleTap = {
+                            scale = if (scale > 1.5f) 1f else 2.5f
+                            offsetX = 0f
+                            offsetY = 0f
+                        },
+                        onTap = { tapOffset ->
+                            if (containerSize.width <= 0 || containerSize.height <= 0) return@detectTapGestures
+                            val normX = ((tapOffset.x - offsetX) / scale) / containerSize.width
+                            val normY = ((tapOffset.y - offsetY) / scale) / containerSize.height
+                            val hitRoom =
+                                floor.rooms.find { room ->
+                                    val dx = room.x - normX
+                                    val dy = room.y - normY
+                                    dx * dx + dy * dy < 0.0015f
+                                }
+                            selectedRoom = if (hitRoom == selectedRoom) null else hitRoom
+                        }
+                    )
+                }
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer(
-                    scaleX = scale,
-                    scaleY = scale,
-                    translationX = offsetX,
-                    translationY = offsetY
-                )
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .graphicsLayer(
+                        scaleX = scale,
+                        scaleY = scale,
+                        translationX = offsetX,
+                        translationY = offsetY
+                    )
         ) {
             Image(
                 painter = painterResource(floor.drawable),
                 contentDescription = "Plan ${floor.label}",
-                modifier = Modifier
-                    .fillMaxSize()
-                    .drawWithContent {
-                        drawContent()
-                        val w = size.width
-                        val h = size.height
-                        for (room in floor.rooms) {
-                            val cx = room.x * w
-                            val cy = room.y * h
-                            val isSelected = room == selectedRoom
-                            val dotRadius = if (isSelected) 8f else 5f
-                            val dotColor = when (room.type) {
-                                "classroom" -> Color(0xFF1565C0)
-                                "office" -> Color(0xFF2E7D32)
-                                else -> Color(0xFFE65100)
-                            }
-                            drawCircle(
-                                color = if (isSelected) Color(0xFFFF6F00) else dotColor,
-                                radius = dotRadius / scale,
-                                center = Offset(cx, cy)
-                            )
-                            if (isSelected) {
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .drawWithContent {
+                            drawContent()
+                            val w = size.width
+                            val h = size.height
+                            for (room in floor.rooms) {
+                                val cx = room.x * w
+                                val cy = room.y * h
+                                val isSelected = room == selectedRoom
+                                val dotRadius = if (isSelected) 8f else 5f
+                                val dotColor =
+                                    when (room.type) {
+                                        "classroom" -> Color(0xFF1565C0)
+                                        "office" -> Color(0xFF2E7D32)
+                                        else -> Color(0xFFE65100)
+                                    }
                                 drawCircle(
-                                    color = Color(0x44FF6F00),
-                                    radius = 18f / scale,
+                                    color = if (isSelected) Color(0xFFFF6F00) else dotColor,
+                                    radius = dotRadius / scale,
                                     center = Offset(cx, cy)
                                 )
+                                if (isSelected) {
+                                    drawCircle(
+                                        color = Color(0x44FF6F00),
+                                        radius = 18f / scale,
+                                        center = Offset(cx, cy)
+                                    )
+                                }
                             }
-                        }
-                    },
+                        },
                 contentScale = ContentScale.Fit
             )
         }
@@ -260,16 +264,18 @@ private fun FloorPlanView(
         if (selectedRoom != null) {
             RoomInfoBubble(
                 room = selectedRoom!!,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp)
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(16.dp)
             )
         }
 
         Surface(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(8.dp),
+            modifier =
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(8.dp),
             color = Color(0xCC000000),
             shape = RoundedCornerShape(8.dp)
         ) {
@@ -298,16 +304,18 @@ private fun RoomInfoBubble(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val dotColor = when (room.type) {
-                "classroom" -> Color(0xFF1565C0)
-                "office" -> Color(0xFF2E7D32)
-                else -> Color(0xFFE65100)
-            }
+            val dotColor =
+                when (room.type) {
+                    "classroom" -> Color(0xFF1565C0)
+                    "office" -> Color(0xFF2E7D32)
+                    else -> Color(0xFFE65100)
+                }
             Box(
-                modifier = Modifier
-                    .size(12.dp)
-                    .clip(CircleShape)
-                    .background(dotColor)
+                modifier =
+                    Modifier
+                        .size(12.dp)
+                        .clip(CircleShape)
+                        .background(dotColor)
             )
             Spacer(modifier = Modifier.width(10.dp))
             Column {
@@ -317,11 +325,12 @@ private fun RoomInfoBubble(
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF263238)
                 )
-                val typeLabel = when (room.type) {
-                    "classroom" -> "Sala zajęciowa"
-                    "office" -> "Pokój / biuro"
-                    else -> "Inne"
-                }
+                val typeLabel =
+                    when (room.type) {
+                        "classroom" -> "Sala zajęciowa"
+                        "office" -> "Pokój / biuro"
+                        else -> "Inne"
+                    }
                 Text(
                     text = typeLabel,
                     style = MaterialTheme.typography.bodySmall,
@@ -347,9 +356,10 @@ private fun BottomBar(
         shadowElevation = 6.dp
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -361,9 +371,10 @@ private fun BottomBar(
             if (locationSource == LocationSourceMode.SIMULATED) {
                 Button(
                     onClick = onStepOutside,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF455A64)
-                    ),
+                    colors =
+                        ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF455A64)
+                        ),
                     shape = RoundedCornerShape(8.dp)
                 ) {
                     Text(text = "Wyjdź z budynku")
@@ -389,10 +400,11 @@ private fun NoBuildingDataFallback(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(Color(0xFFF6F7FB))
-            .padding(20.dp),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .background(Color(0xFFF6F7FB))
+                .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {

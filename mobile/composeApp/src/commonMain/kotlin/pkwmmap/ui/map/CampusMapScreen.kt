@@ -54,6 +54,7 @@ import pkwmmap.ui.theme.AppColors
  * (Real BLE / Mock toggle), cached [pkwmmap.data.repository.BeaconRepository], indoor floor plans,
  * outdoor OSM campus view, and backend beacon diagnostics.
  */
+@Suppress("LongParameterList", "LongMethod", "CyclomaticComplexMethod", "UnusedParameter")
 @Composable
 fun CampusMapScreen(
     uiState: CampusMapUiState,
@@ -118,47 +119,56 @@ fun CampusMapScreen(
         )
     }
 
-    val telemetry = remember(
-        positioning.detectedBeacons,
-        positioning.floorBeacons,
-        positioning.scanStatus,
-        positioning.scanStatusDetail,
-    ) {
-        buildRealBeaconTelemetry(
-            detectedBeacons = positioning.detectedBeacons,
-            backendNodes = positioning.floorBeacons,
-            scanStatus = positioning.scanStatus,
-            scanStatusDetail = positioning.scanStatusDetail,
-        )
-    }
+    val telemetry =
+        remember(
+            positioning.detectedBeacons,
+            positioning.floorBeacons,
+            positioning.scanStatus,
+            positioning.scanStatusDetail,
+        ) {
+            buildRealBeaconTelemetry(
+                detectedBeacons = positioning.detectedBeacons,
+                backendNodes = positioning.floorBeacons,
+                scanStatus = positioning.scanStatus,
+                scanStatusDetail = positioning.scanStatusDetail,
+            )
+        }
 
-    val currentFloorRoutePoints = remember(positioning.activeRoute, currentFloor.id) {
-        positioning.activeRoute?.steps
-            ?.filter { it.floorId.equals(currentFloor.id, ignoreCase = true) }
-            ?.flatMap { step -> step.points.map { pt -> pt.x to pt.y } }
-            ?.takeIf { it.size >= 2 }
-    }
+    val currentFloorRoutePoints =
+        remember(positioning.activeRoute, currentFloor.id) {
+            positioning.activeRoute
+                ?.steps
+                ?.filter { it.floorId.equals(currentFloor.id, ignoreCase = true) }
+                ?.flatMap { step -> step.points.map { pt -> pt.x to pt.y } }
+                ?.takeIf { it.size >= 2 }
+        }
 
     val searchResults = remember(searchQuery) { BuildingFloorRegistry.searchRooms(searchQuery) }
-    val modeBadgeText = when {
-        isIndoor && positioning.bleSourceMode == BleSourceMode.MOCK -> "TRYB: WEWNĄTRZ (Mock BLE)"
-        isIndoor -> "TRYB: WEWNĄTRZ (iNode BLE)"
-        else -> "TRYB: ZEWNĄTRZ (GPS)"
-    }
-    val handoffText = when {
-        isIndoor && positioning.userPosition != null ->
-            "Pozycja BLE aktywna • ${positioning.matchedBeaconCount} dopas. iNode (${activeBuilding.name})"
-        isIndoor && positioning.detectedBeacons.isNotEmpty() ->
-            "Wykryto ${positioning.detectedBeacons.size} BLE — zarejestruj ich MAC w backendzie dla pozycji (x, y)"
-        isIndoor ->
-            "Automatyczny Handoff: GPS → BLE (${activeBuilding.name})"
-        !uiState.hasLocationPermission ->
-            "GPS: dotknij badge'a trybu, aby przyznać uprawnienia"
-        else ->
-            "GPS aktywny • Wejdź do budynku dla handoffu BLE"
-    }
+    val modeBadgeText =
+        when {
+            isIndoor && positioning.bleSourceMode == BleSourceMode.MOCK -> "TRYB: WEWNĄTRZ (Mock BLE)"
+            isIndoor -> "TRYB: WEWNĄTRZ (iNode BLE)"
+            else -> "TRYB: ZEWNĄTRZ (GPS)"
+        }
+    val handoffText =
+        when {
+            isIndoor && positioning.userPosition != null ->
+                "Pozycja BLE aktywna • ${positioning.matchedBeaconCount} dopas. iNode (${activeBuilding.name})"
+            isIndoor && positioning.detectedBeacons.isNotEmpty() ->
+                "Wykryto ${positioning.detectedBeacons.size} BLE — zarejestruj ich MAC w backendzie dla pozycji (x, y)"
+            isIndoor ->
+                "Automatyczny Handoff: GPS → BLE (${activeBuilding.name})"
+            !uiState.hasLocationPermission ->
+                "GPS: dotknij badge'a trybu, aby przyznać uprawnienia"
+            else ->
+                "GPS aktywny • Wejdź do budynku dla handoffu BLE"
+        }
 
-    fun switchToIndoor(building: BuildingInfo = activeBuilding, floorIdx: Int = safeFloorIndex, room: FloorRoom? = selectedRoom) {
+    fun switchToIndoor(
+        building: BuildingInfo = activeBuilding,
+        floorIdx: Int = safeFloorIndex,
+        room: FloorRoom? = selectedRoom
+    ) {
         activeBuilding = building
         val clamped = floorIdx.coerceIn(0, building.floors.lastIndex.coerceAtLeast(0))
         selectedFloorIndex = clamped
@@ -177,10 +187,11 @@ fun CampusMapScreen(
     }
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(AppColors.CanvasBg)
-            .safeDrawingPadding(),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .background(AppColors.CanvasBg)
+                .safeDrawingPadding(),
     ) {
         WmPkTopHeader(
             modeBadgeText = modeBadgeText,
@@ -197,9 +208,10 @@ fun CampusMapScreen(
         )
 
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             NavigationModeSwitch(
@@ -242,10 +254,11 @@ fun CampusMapScreen(
         }
 
         Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp),
         ) {
             when {
                 uiState.isLoading && !isIndoor -> LoadingContent()
@@ -291,10 +304,11 @@ fun CampusMapScreen(
                 }
                 uiState.mapData != null -> {
                     Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(AppColors.FloorCanvasBg),
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(AppColors.FloorCanvasBg),
                     ) {
                         OsmMapCanvas(
                             mapData = uiState.mapData,
@@ -306,9 +320,10 @@ fun CampusMapScreen(
                         MiniMapSwitchCard(
                             isIndoor = false,
                             onClick = { switchToIndoor() },
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(10.dp),
+                            modifier =
+                                Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(10.dp),
                         )
                     }
                 }
@@ -317,9 +332,10 @@ fun CampusMapScreen(
             if (uiState.isOutOfMapBounds && !isIndoor) {
                 OutOfBoundsNoticeBanner(
                     onClick = onOpenOutOfBoundsDialog,
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .padding(horizontal = 8.dp, vertical = 8.dp),
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
                 )
             }
         }
@@ -341,7 +357,7 @@ fun CampusMapScreen(
             expanded = sheetExpanded,
             showBeaconList = showBeaconList,
             handoffText = handoffText,
-            onToggleExpanded = { sheetExpanded = !sheetExpanded },
+            onToggleExpand = { sheetExpanded = !sheetExpanded },
             onScanBleClick = {
                 if (positioning.bleSourceMode == BleSourceMode.REAL_BLE) {
                     bleController.requestPermissionsAndStart()
@@ -441,9 +457,10 @@ private fun ErrorContent(
     modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .padding(24.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(

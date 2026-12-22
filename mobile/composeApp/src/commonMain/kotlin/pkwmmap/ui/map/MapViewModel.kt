@@ -4,11 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.hypot
-import kotlin.math.sin
-import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -38,6 +33,11 @@ import pkwmmap.domain.positioning.BeaconTrilaterator
 import pkwmmap.domain.positioning.RssiDistanceEstimator
 import pkwmmap.generated.resources.Res
 import pkwmmap.platform.ble.BleScanStatus
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
+import kotlin.random.Random
 
 sealed interface MapUiState {
     data object Loading : MapUiState
@@ -81,21 +81,22 @@ class MapViewModel(
     private val mockTickIntervalMillis: Long = 150L,
     private val externalScope: CoroutineScope? = null,
 ) : ViewModel() {
-
     private val scope: CoroutineScope get() = externalScope ?: viewModelScope
 
     private val _state = MutableStateFlow<MapUiState>(MapUiState.Loading)
     val state: StateFlow<MapUiState> = _state.asStateFlow()
 
-    private val _positioning = MutableStateFlow(
-        IndoorPositioningUiState(backendBaseUrl = PkwmBackendApi.normalizeBaseUrl(initialBaseUrl)),
-    )
+    private val _positioning =
+        MutableStateFlow(
+            IndoorPositioningUiState(backendBaseUrl = PkwmBackendApi.normalizeBaseUrl(initialBaseUrl)),
+        )
     val positioning: StateFlow<IndoorPositioningUiState> = _positioning.asStateFlow()
 
-    private val remoteBeaconRepository = RemoteBeaconRepository(
-        api = backendApi,
-        baseUrlProvider = { _positioning.value.backendBaseUrl },
-    )
+    private val remoteBeaconRepository =
+        RemoteBeaconRepository(
+            api = backendApi,
+            baseUrlProvider = { _positioning.value.backendBaseUrl },
+        )
 
     private var mockLoopJob: Job? = null
     private var lastRealStatus: BleScanStatus = BleScanStatus.IDLE
@@ -116,17 +117,19 @@ class MapViewModel(
     @Suppress("TooGenericExceptionCaught")
     private fun loadMapScene() {
         scope.launch {
-            _state.value = try {
-                val scene = withContext(Dispatchers.Default) {
-                    val xml = Res.readBytes("files/map.osm").decodeToString()
-                    MapSceneBuilder.build(OsmParser.parse(xml))
+            _state.value =
+                try {
+                    val scene =
+                        withContext(Dispatchers.Default) {
+                            val xml = Res.readBytes("files/map.osm").decodeToString()
+                            MapSceneBuilder.build(OsmParser.parse(xml))
+                        }
+                    MapUiState.Ready(scene)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    MapUiState.Error(e.message ?: "Nie udało się wczytać mapy")
                 }
-                MapUiState.Ready(scene)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                MapUiState.Error(e.message ?: "Nie udało się wczytać mapy")
-            }
         }
     }
 
@@ -190,11 +193,12 @@ class MapViewModel(
                 remoteBeaconRepository.clearCache()
             }
             val syncResult = remoteBeaconRepository.sync(floorId = floorId)
-            val floorNodes = if (_positioning.value.bleSourceMode == BleSourceMode.REAL_BLE) {
-                remoteBeaconRepository.getBeaconsForFloor(floorId)
-            } else {
-                fakeBeaconRepository.getBeaconsForFloor(floorId)
-            }
+            val floorNodes =
+                if (_positioning.value.bleSourceMode == BleSourceMode.REAL_BLE) {
+                    remoteBeaconRepository.getBeaconsForFloor(floorId)
+                } else {
+                    fakeBeaconRepository.getBeaconsForFloor(floorId)
+                }
             _positioning.update {
                 it.copy(
                     backendSync = syncResult,
@@ -232,21 +236,24 @@ class MapViewModel(
         val current = _positioning.value
         val start = current.userPosition ?: (0.5f to 0.5f)
         scope.launch {
-            val remote = runCatching {
-                backendApi.getRoute(
-                    baseUrl = current.backendBaseUrl,
-                    fromFloor = current.activeFloorId,
-                    fromX = start.first,
-                    fromY = start.second,
-                    toRoomId = roomId,
-                    fromBuilding = buildingCode.lowercase(),
-                )
-            }.getOrNull()
-            val instruction = remote?.steps
-                ?.firstOrNull { it.floorId.equals(current.activeFloorId, ignoreCase = true) }
-                ?.instruction
-                ?: remote?.steps?.firstOrNull()?.instruction
-                ?: "Trasa podglądowa do $roomDisplayName (brak /api/v1/route na backendzie)"
+            val remote =
+                runCatching {
+                    backendApi.getRoute(
+                        baseUrl = current.backendBaseUrl,
+                        fromFloor = current.activeFloorId,
+                        fromX = start.first,
+                        fromY = start.second,
+                        toRoomId = roomId,
+                        fromBuilding = buildingCode.lowercase(),
+                    )
+                }.getOrNull()
+            val instruction =
+                remote
+                    ?.steps
+                    ?.firstOrNull { it.floorId.equals(current.activeFloorId, ignoreCase = true) }
+                    ?.instruction
+                    ?: remote?.steps?.firstOrNull()?.instruction
+                    ?: "Trasa podglądowa do $roomDisplayName (brak /api/v1/route na backendzie)"
             _positioning.update {
                 it.copy(
                     activeRoute = remote,
@@ -274,13 +281,14 @@ class MapViewModel(
         val current = _positioning.value
         val floorNodes = current.floorBeacons
         val matchedCount = countMatchedBeacons(detected, floorNodes)
-        val nextPosition = BeaconTrilaterator.estimateNormalizedPosition(
-            detectedBeacons = detected,
-            placedNodes = floorNodes,
-            floorId = current.activeFloorId,
-            previousPosition = current.userPosition,
-            smoothingAlpha = 0.35f,
-        )
+        val nextPosition =
+            BeaconTrilaterator.estimateNormalizedPosition(
+                detectedBeacons = detected,
+                placedNodes = floorNodes,
+                floorId = current.activeFloorId,
+                previousPosition = current.userPosition,
+                smoothingAlpha = 0.35f,
+            )
         _positioning.update {
             it.copy(
                 scanStatus = status,
@@ -294,24 +302,25 @@ class MapViewModel(
 
     private fun startMockPositioningLoop() {
         stopMockPositioningLoop()
-        mockLoopJob = scope.launch {
-            var tick = 0L
-            while (isActive && _positioning.value.bleSourceMode == BleSourceMode.MOCK) {
-                val floorId = _positioning.value.activeFloorId
-                val nodes = fakeBeaconRepository.getBeaconsForFloor(floorId)
-                if (_positioning.value.floorBeacons != nodes) {
-                    _positioning.update { it.copy(floorBeacons = nodes) }
+        mockLoopJob =
+            scope.launch {
+                var tick = 0L
+                while (isActive && _positioning.value.bleSourceMode == BleSourceMode.MOCK) {
+                    val floorId = _positioning.value.activeFloorId
+                    val nodes = fakeBeaconRepository.getBeaconsForFloor(floorId)
+                    if (_positioning.value.floorBeacons != nodes) {
+                        _positioning.update { it.copy(floorBeacons = nodes) }
+                    }
+                    val simulated = buildMockBleSnapshot(nodes = nodes, tick = tick)
+                    applyBleSnapshot(
+                        status = BleScanStatus.SCANNING,
+                        statusDetail = "Symulacja BLE (~6.7 Hz, ${nodes.size} iNode)",
+                        detected = simulated,
+                    )
+                    tick++
+                    delay(mockTickIntervalMillis)
                 }
-                val simulated = buildMockBleSnapshot(nodes = nodes, tick = tick)
-                applyBleSnapshot(
-                    status = BleScanStatus.SCANNING,
-                    statusDetail = "Symulacja BLE (~6.7 Hz, ${nodes.size} iNode)",
-                    detected = simulated,
-                )
-                tick++
-                delay(mockTickIntervalMillis)
             }
-        }
     }
 
     private fun stopMockPositioningLoop() {
@@ -328,34 +337,38 @@ class MapViewModel(
         val simY = (0.50 + 0.24 * sin(phase)).toFloat().coerceIn(0.15f, 0.85f)
         val spanMeters = 25.0
 
-        return nodes.map { node ->
-            val distMeters = (hypot((simX - node.x).toDouble(), (simY - node.y).toDouble()) * spanMeters)
-                .coerceAtLeast(0.6)
-            val txAt0m = RssiDistanceEstimator.txPowerAt1mTo0m(node.txPowerAt1m)
-            val baseRssi = RssiDistanceEstimator.rssiForDistanceMeters(distMeters, txAt0m)
-            val noisyRssi = (baseRssi + mockRandom.nextInt(-2, 3)).coerceIn(-98, -35)
-            val estDist = RssiDistanceEstimator.estimateDistanceMeters(noisyRssi, txAt0m)
-            DetectedBeacon(
-                beaconId = node.beaconId,
-                macAddress = node.macAddress ?: node.beaconId,
-                label = node.label,
-                rssi = noisyRssi,
-                txPowerAt0m = txAt0m,
-                estimatedDistanceMeters = estDist,
-                frame = EddystoneFrame.InodeFrame(
-                    deviceName = node.label,
-                    manufacturerHex = "0x9082:MOCK",
-                ),
-                telemetry = EddystoneFrame.TlmFrame(
-                    version = 0,
-                    batteryMv = 3010,
-                    temperatureCelsius = 22.4f,
-                    pduCount = 1000L + tick,
-                    uptimeSeconds = tick,
-                ),
-                lastSeenMillis = tick * mockTickIntervalMillis,
-            )
-        }.sortedByDescending { it.rssi }
+        return nodes
+            .map { node ->
+                val distMeters =
+                    (hypot((simX - node.x).toDouble(), (simY - node.y).toDouble()) * spanMeters)
+                        .coerceAtLeast(0.6)
+                val txAt0m = RssiDistanceEstimator.txPowerAt1mTo0m(node.txPowerAt1m)
+                val baseRssi = RssiDistanceEstimator.rssiForDistanceMeters(distMeters, txAt0m)
+                val noisyRssi = (baseRssi + mockRandom.nextInt(-2, 3)).coerceIn(-98, -35)
+                val estDist = RssiDistanceEstimator.estimateDistanceMeters(noisyRssi, txAt0m)
+                DetectedBeacon(
+                    beaconId = node.beaconId,
+                    macAddress = node.macAddress ?: node.beaconId,
+                    label = node.label,
+                    rssi = noisyRssi,
+                    txPowerAt0m = txAt0m,
+                    estimatedDistanceMeters = estDist,
+                    frame =
+                        EddystoneFrame.InodeFrame(
+                            deviceName = node.label,
+                            manufacturerHex = "0x9082:MOCK",
+                        ),
+                    telemetry =
+                        EddystoneFrame.TlmFrame(
+                            version = 0,
+                            batteryMv = 3010,
+                            temperatureCelsius = 22.4f,
+                            pduCount = 1000L + tick,
+                            uptimeSeconds = tick,
+                        ),
+                    lastSeenMillis = tick * mockTickIntervalMillis,
+                )
+            }.sortedByDescending { it.rssi }
     }
 
     private fun countMatchedBeacons(
