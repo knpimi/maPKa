@@ -243,9 +243,7 @@ class RealBleEddystoneScanner(
         }
 
         // 3. Check iNode BLE beacons by name or Elsat/iNode manufacturer ID
-        val isInodeMfg =
-            (0x9082..0x908F).any { record.getManufacturerSpecificData(it) != null } ||
-                (0x8290..0x829F).any { record.getManufacturerSpecificData(it) != null }
+        val isInodeMfg = hasInodeManufacturerData(record.manufacturerSpecificData)
         if (deviceName.contains("inode", ignoreCase = true) || isInodeMfg) {
             val beaconId = "INODE:$mac"
             discoveredBeacons[beaconId] =
@@ -265,6 +263,17 @@ class RealBleEddystoneScanner(
                     lastSeenMillis = now
                 )
         }
+    }
+
+    private fun hasInodeManufacturerData(sparse: android.util.SparseArray<ByteArray>?): Boolean {
+        if (sparse == null) return false
+        for (i in 0 until sparse.size()) {
+            val companyId = sparse.keyAt(i)
+            if (EddystonePacketParser.isInodeManufacturerId(companyId)) {
+                return true
+            }
+        }
+        return false
     }
 
     private fun handleEddystoneData(

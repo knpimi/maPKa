@@ -68,6 +68,7 @@ Aby przyszli administratorzy systemu mogli zarządzać kampusem bez ingerencji p
 
 ## Dodatkowe featury (jak zostanie czas)
 - **TTS** – głosowe kierowanie dla osób ze znacznymi problemami wzrokowymi (aplikacja odczytuje pole `instruction` zwracane przez backend dla kolejnych kroków w `GET /api/v1/route`).
+- **Lokalizacja GSM / GPS (fallback na zewnątrz)** – w przypadku niewystarczających lub nieprawidłowych danych z beaconów BLE (np. gdy użytkownik znajduje się na zewnątrz poza budynkami), aplikacja wykorzystuje lokalizację z sieci GSM / GPS do określenia położenia na kampusie oraz wyznaczenia trasy do odpowiedniego budynku.
 - **Webowy Panel Administracyjny (Map Editor)** – prosty interfejs przeglądarkowy korzystający z `/api/v1/admin/*`, umożliwiający klikanie na planie piętra w celu umieszczania/przesuwania beaconów, pokoi i węzłów/krawędzi grafu nawigacji oraz wgrywania nowych planów pięter i plików CSV z harmonogramami.
 - **Trasy dostępne (Accessibility / Wheelchair mode)** – przełącznik w aplikacji wysyłający `accessible=true` do `GET /api/v1/route`, preferujący windy i podjazdy zamiast schodów.
 - **Wielojęzyczność (`Accept-Language`)** – obsługa języka angielskiego (np. dla studentów Erasmus) w instrukcjach tras i opisach pokoi.

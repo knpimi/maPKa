@@ -3,6 +3,7 @@ package pkwmmap.platform.ble
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
+import pkwmmap.domain.model.EddystoneFrame
 import platform.CoreBluetooth.CBAdvertisementDataLocalNameKey
 import platform.CoreBluetooth.CBAdvertisementDataManufacturerDataKey
 import platform.CoreBluetooth.CBAdvertisementDataServiceDataKey
@@ -12,7 +13,6 @@ import platform.CoreBluetooth.CBUUID
 import platform.Foundation.NSData
 import platform.Foundation.NSNumber
 import platform.posix.memcpy
-import pkwmmap.domain.model.EddystoneFrame
 
 internal data class IosBleAdvertisement(
     val peripheralUuid: String,
