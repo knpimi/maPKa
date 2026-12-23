@@ -12,6 +12,7 @@ We own **Mobile (`mobile/`)**, **Frontend (`frontend/`)**, and **API Contract Do
 
 **maPKa** is an indoor/campus navigation system based on **iNode BLE beacons**.
 Functional requirements and MVP milestones live in `documentation.md`, and the HTTP/JSON contract lives in `docs/api-contract.md`.
+UI/UX design reference (read-only): [maPKa Figma Design](https://www.figma.com/design/wZh48QjlhyLXJu3EsRwkCz/maPKa?node-id=1-801) (pages: `admin web panel` and `mobile user app`).
 
 Core components:
 1. **Mobile App (`mobile/`)** — Kotlin Multiplatform (KMP) + Compose Multiplatform thin client targeting **Android** (`androidMain`) and **iOS** (`iosMain`, `iosApp`).

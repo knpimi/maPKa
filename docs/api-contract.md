@@ -312,6 +312,8 @@ Computes the shortest walkable path from the user's current position to a target
 ```json
 {
   "destination_room_id": "A104",
+  "total_distance_meters": 145,
+  "estimated_duration_seconds": 180,
   "steps": [
     {
       "step_index": 0,
@@ -319,6 +321,7 @@ Computes the shortest walkable path from the user's current position to a target
       "floor_id": "a-f0",
       "is_outdoor": false,
       "transition_type": "stairs",
+      "distance_meters": 28,
       "instruction": "Idź do klatki schodowej lub windy na środku korytarza",
       "points": [
         { "x": 0.52, "y": 0.48 },
@@ -331,6 +334,7 @@ Computes the shortest walkable path from the user's current position to a target
       "floor_id": "a-f1",
       "is_outdoor": false,
       "transition_type": "walk",
+      "distance_meters": 52,
       "instruction": "Na 1. piętrze idź korytarzem w górę planu do sali A104 po lewej",
       "points": [
         { "x": 0.45, "y": 0.51 },
@@ -343,6 +347,7 @@ Computes the shortest walkable path from the user's current position to a target
 }
 ```
 > `transition_type` (optional): one of `"walk" | "stairs" | "elevator" | "ramp" | "connector" | "outdoor"`. Allows the UI to render appropriate icons/badges and support accessibility routing without breaking schema changes.
+> `total_distance_meters`, `estimated_duration_seconds`, and per-step `distance_meters` are optional numeric summary fields used by the mobile turn-by-turn UI to display ETA and segment lengths.
 
 ---
 
@@ -466,6 +471,52 @@ All mutating endpoints (`POST`, `PUT`, `PATCH`, `DELETE`) — including `POST /a
 Authorization: Bearer <admin_jwt_or_api_token>
 ```
 Unauthenticated requests must return `401 Unauthorized`; insufficient privileges must return `403 Forbidden`.
+
+The admin web panel supports **two authentication flows** (both producing a `Bearer` credential sent in `Authorization`):
+
+#### 2a. `POST /api/v1/admin/login` *(Public — Admin Account Sign-In)*
+Authenticates an administrator account with email & password and returns a signed Bearer JWT.
+
+**Request Body**:
+```json
+{
+  "email": "admin@mech.pk.edu.pl",
+  "password": "secret-password",
+  "remember_me": true
+}
+```
+
+**Response `200 OK`**:
+```json
+{
+  "access_token": "<signed_jwt>",
+  "token_type": "Bearer",
+  "expires_at": "2026-10-08T10:00:00Z",
+  "admin": {
+    "id": "adm-01",
+    "email": "admin@mech.pk.edu.pl",
+    "name": "Jakub M."
+  }
+}
+```
+Invalid credentials return `401 UNAUTHORIZED` using the standard error envelope.
+
+#### 2b. `GET /api/v1/admin/auth/me` *(Protected — Session / API Token Verification)*
+Validates either a login JWT (`auth_type: "session"`) or a static admin API token (`auth_type: "api_token"`) so the admin panel can verify active credentials on startup or direct Bearer token sign-in.
+
+**Response `200 OK`**:
+```json
+{
+  "auth_type": "session",
+  "admin": {
+    "id": "adm-01",
+    "email": "admin@mech.pk.edu.pl",
+    "name": "Jakub M."
+  }
+}
+```
+
+> **Immediate Persistence & Dataset Versioning**: Every successful admin mutation (`POST`, `PUT`, `PATCH`, `DELETE`) persists immediately and automatically increments `data_version` (exposed via `GET /api/v1/meta`). No separate draft/publish workflow is required.
 
 ### 3. Recommended Admin CRUD & Bulk Import Endpoints
 These endpoints power Swagger UI, automated university scripts, or a future **Web Admin Map Editor**:
