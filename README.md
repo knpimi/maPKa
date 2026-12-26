@@ -116,3 +116,4 @@ Projekt można otworzyć w Android Studio (dla Androida) lub w Xcode (`mobile/io
 
 - [`documentation.md`](documentation.md) — wymagania projektowe i podział na MVP.
 - [`docs/api-contract.md`](docs/api-contract.md) — specyfikacja REST API, układ współrzędnych `(x, y)` (`0.0..1.0`), wymiary grafik pięter oraz przykładowe odpowiedzi JSON dla zespołu backendowego i mobilnego.
+- [Makiety UI w Figmie (read-only)](https://www.figma.com/design/wZh48QjlhyLXJu3EsRwkCz/maPKa?node-id=1-801) — projekt interfejsu dla aplikacji mobilnej (`mobile/`) i panelu administracyjnego (`frontend/`).
