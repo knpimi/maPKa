@@ -50,7 +50,7 @@ case "$MODE" in
         setup_android_sdk
         cd "$FRONTEND_DIR"
         echo "==> Running ktlintCheck & detekt (+ Compose Rules)..."
-        ./gradlew :composeApp:ktlintCheck :composeApp:detekt --parallel --build-cache --no-daemon --stacktrace "$@"
+        ./gradlew :composeApp:ktlintCheck :composeApp:detekt --parallel --build-cache --no-daemon --continue --stacktrace "$@"
         ;;
     lint)
         setup_android_sdk
@@ -77,6 +77,7 @@ case "$MODE" in
             --parallel \
             --build-cache \
             --no-daemon \
+            --continue \
             --stacktrace \
             "$@"
         ;;

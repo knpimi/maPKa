@@ -3,6 +3,8 @@ package pkwmmap.platform.ble
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import pkwmmap.domain.model.BeaconNode
+import pkwmmap.domain.model.DetectedBeacon
 import platform.CoreBluetooth.CBCentralManager
 import platform.CoreBluetooth.CBCentralManagerDelegateProtocol
 import platform.CoreBluetooth.CBCentralManagerScanOptionAllowDuplicatesKey
@@ -21,8 +23,6 @@ import platform.CoreBluetooth.CBManagerStateUnsupported
 import platform.CoreBluetooth.CBPeripheral
 import platform.Foundation.NSNumber
 import platform.darwin.NSObject
-import pkwmmap.domain.model.BeaconNode
-import pkwmmap.domain.model.DetectedBeacon
 
 /**
  * Real iOS CoreBluetooth BLE scanner for Eddystone (0xFEAA), iBeacon (when exposed),

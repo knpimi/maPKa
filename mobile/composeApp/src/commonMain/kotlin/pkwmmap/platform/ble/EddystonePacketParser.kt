@@ -68,7 +68,15 @@ object EddystonePacketParser {
         )
     }
 
-    fun isInodeManufacturerId(companyId: Int): Boolean = companyId in 0x9082..0x908F || companyId in 0x8290..0x829F
+    fun isInodeManufacturerId(companyId: Int): Boolean {
+        val low = companyId and 0xFF
+        val high = (companyId ushr 8) and 0xFF
+        // Elsat iNode Care/Nav/Energy/Beacon use 0x908x..0x90Bx (or byte-swapped 0x8x90..0xBx90)
+        return (high == 0x90 && low in 0x80..0xBF) ||
+            (low == 0x90 && high in 0x80..0xBF) ||
+            companyId in 0x9082..0x908F ||
+            companyId in 0x8290..0x829F
+    }
 
     fun formatManufacturerHex(
         companyId: Int,

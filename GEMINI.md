@@ -1,4 +1,4 @@
-# GEMINI.md — PKWMmap
+# GEMINI.md — maPKa
 
 @AGENTS.md
 

@@ -32,7 +32,7 @@ object BeaconTrilaterator {
     }
 
     /**
-     * Estimates normalized user (x, y) coordinates in `0.0..1.0` per the PKWMmap API contract,
+     * Estimates normalized user (x, y) coordinates in `0.0..1.0` per the maPKa API contract,
      * optionally filtering placed beacons to [floorId].
      */
     fun estimateNormalizedPosition(

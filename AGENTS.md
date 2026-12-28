@@ -1,6 +1,6 @@
-# AGENTS.md — PKWMmap (Frontend / Mobile)
+# AGENTS.md — maPKa (Frontend / Mobile)
 
-Instructions for AI coding agents working in the **PKWMmap** monorepo.
+Instructions for AI coding agents working in the **maPKa** monorepo.
 
 ## Role & Ownership Boundary
 
@@ -10,8 +10,9 @@ We own **Mobile (`mobile/`)**, **Frontend (`frontend/`)**, and **API Contract Do
 
 ## Project Overview
 
-**PKWMmap** is an indoor/campus navigation system based on **iNode BLE beacons**.
+**maPKa** is an indoor/campus navigation system based on **iNode BLE beacons**.
 Functional requirements and MVP milestones live in `documentation.md`, and the HTTP/JSON contract lives in `docs/api-contract.md`.
+UI/UX design reference (read-only): [maPKa Figma Design](https://www.figma.com/design/wZh48QjlhyLXJu3EsRwkCz/maPKa?node-id=1-801) (pages: `admin web panel` and `mobile user app`).
 
 Core components:
 1. **Mobile App (`mobile/`)** — Kotlin Multiplatform (KMP) + Compose Multiplatform thin client targeting **Android** (`androidMain`) and **iOS** (`iosMain`, `iosApp`).
@@ -27,7 +28,7 @@ Core components:
 ## Repository Structure
 
 ```text
-pkwmmap/
+maPKa/
 ├── backend/          # Owned by Backend Team (DO NOT TOUCH)
 ├── mobile/           # KMP Mobile App (Android & iOS)
 │   ├── composeApp/

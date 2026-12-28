@@ -7,7 +7,7 @@ import kotlin.math.pow
  * Estimates physical distance from BLE RSSI and calibrated Tx power.
  *
  * Eddystone specifies Tx Power at 0m, which is roughly 41 dBm higher than the 1m reference RSSI.
- * The PKWMmap backend API (`tx_power`) provides calibrated RSSI at 1m (e.g. -59 dBm).
+ * The maPKa backend API (`tx_power`) provides calibrated RSSI at 1m (e.g. -59 dBm).
  */
 object RssiDistanceEstimator {
     private const val ONE_METER_PATH_LOSS_DB = 41.0
