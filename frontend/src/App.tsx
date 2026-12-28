@@ -1,5 +1,11 @@
+import { AdminLayout } from "./layout/AdminLayout";
+
 function App() {
-  return <p>chuj nie Golab</p>;
+  return (
+    <>
+      <AdminLayout currentPath="/"></AdminLayout>
+    </>
+  );
 }
 
 export default App;

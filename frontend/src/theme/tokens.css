@@ -1,0 +1,96 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces & borders (Figma 0:1 Light default) */
+  --bg-canvas: #ebf4fe;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f4f8fd;
+  --border-subtle: #d0dfef;
+
+  /* Typography */
+  --text-primary: #0f2544;
+  --text-muted: #4b6280;
+  --font-sans: "Work Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Brand */
+  --brand-navy: #003571;
+  --brand-accent: #0693e3;
+
+  /* Semantic statuses */
+  --status-success: #059669;
+  --status-warning: #b45309;
+  --status-danger: #b91c1c;
+
+  /* Header chrome (exact Figma 0:1 values) */
+  --header-height: 64px;
+  --header-text: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.92);
+  --header-tint: #d7e9ff;
+  --header-border: rgba(255, 255, 255, 0.22);
+  --header-search-border: rgba(255, 255, 255, 0.26);
+  --header-hover: rgba(255, 255, 255, 0.12);
+  --header-surface: rgba(255, 255, 255, 0.12);
+  --header-active-bg: #d7e9ff;
+  --header-active-text: #003571;
+  --header-brand-badge-bg: rgba(215, 233, 255, 0.18);
+  --header-badge-bg: rgba(255, 255, 255, 0.16);
+  --header-badge-text: #d7e9ff;
+  --header-status-bg: #ecfdf5;
+  --header-status-text: #059669;
+  --header-status-dot: #059669;
+
+  /* Focus & elevation */
+  --focus-ring: #0693e3;
+  --focus-ring-on-dark: #7dd3fc;
+  --shadow-sm: 0 1px 2px rgba(0, 53, 113, 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces & borders (high-contrast dark mode) */
+  --bg-canvas: #0b1220;
+  --bg-surface: #111c30;
+  --bg-surface-soft: #182640;
+  --border-subtle: #273a5c;
+
+  /* Typography */
+  --text-primary: #f1f5f9;
+  --text-muted: #9fb2cc;
+  --font-sans: "Work Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Brand */
+  --brand-navy: #061f3f;
+  --brand-accent: #38bdf8;
+
+  /* Semantic statuses */
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+
+  /* Header chrome */
+  --header-height: 64px;
+  --header-text: #f8fafc;
+  --header-muted: rgba(248, 250, 252, 0.9);
+  --header-tint: #d7e9ff;
+  --header-border: rgba(255, 255, 255, 0.22);
+  --header-search-border: rgba(255, 255, 255, 0.26);
+  --header-hover: rgba(255, 255, 255, 0.12);
+  --header-surface: rgba(255, 255, 255, 0.1);
+  --header-active-bg: #d7e9ff;
+  --header-active-text: #003571;
+  --header-brand-badge-bg: rgba(215, 233, 255, 0.18);
+  --header-badge-bg: rgba(255, 255, 255, 0.16);
+  --header-badge-text: #d7e9ff;
+  --header-status-bg: rgba(5, 150, 105, 0.2);
+  --header-status-text: #4ade80;
+  --header-status-dot: #4ade80;
+
+  /* Focus & elevation */
+  --focus-ring: #38bdf8;
+  --focus-ring-on-dark: #7dd3fc;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
